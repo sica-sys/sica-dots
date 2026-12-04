@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# 🟩 cmatrix aux couleurs de la Cava : tape simplement « cmatrix » dans n'importe quel terminal.
+# (change temporairement le vert du terminal pour la couleur Cava, puis le remet à la sortie)
+SELF=$(readlink -f "$0"); REAL=
+for p in $(type -ap cmatrix); do [ "$(readlink -f "$p")" != "$SELF" ] && { REAL=$p; break; }; done
+[ -z "$REAL" ] && { echo "cmatrix n'est pas installé : sudo apt install cmatrix"; exit 1; }
+for a in "$@"; do [ "$a" = "-h" ] || [ "$a" = "-V" ] && exec "$REAL" "$@"; done
+HEX=$(python3 -c "import sys; sys.path.insert(0,'$HOME/.config/hypr/UserScripts'); import CouleurCava as c; print('%02x/%02x/%02x' % tuple(c.accent()))" 2>/dev/null)
+if [ -n "$HEX" ]; then
+  printf '\e]4;2;rgb:%s\a\e]4;10;rgb:%s\a' "$HEX" "$HEX"
+  trap 'printf "\e]104;2;10\a"' EXIT INT TERM
+fi
+"$REAL" -b -C green "$@"

@@ -12,7 +12,9 @@ lance() { setsid -f "$@" >/dev/null 2>&1; }
 ws()    { hyprctl dispatch "hl.dsp.focus({ workspace = $1 })" >/dev/null 2>&1; sleep 0.4; }
 # kitty de démo (classe demo-NOM, fermé tout seul à la fin) : kit NOM [commande…]
 KB="$HOME/.local/kitty.app/bin/kitty"; [ -x "$KB" ] || KB=kitty          # ton Kitty 0.49 (shaders), pas l'ancien
-kit()   { local c="$1"; shift; setsid -f "$KB" --class "demo-$c" "$@" >/dev/null 2>&1; sleep 0.7; }
+kit()   { local c="$1"; shift
+          [ "$1" = btop ] && set -- "$HOME/.config/hypr/UserScripts/bin/btop" "${@:2}"   # le btop aux couleurs Cava (pas le btop d'origine et son vieux thème)
+          setsid -f "$KB" --class "demo-$c" "$@" >/dev/null 2>&1; sleep 0.7; }
 ferme_kits() { pkill -f -- '--class demo-' 2>/dev/null; sleep 0.3; }
 # ouvre un menu, le laisse visible N secondes puis le ferme : vu N commande…
 vu()    { local n="$1"; shift; lance "$@"; sleep "$n"; ferme; }
@@ -57,3 +59,16 @@ clic_sur() { local n="$1"; shift; curseur "$n"; sleep 0.6; lance "$@"; }        
 # --- Waybar : changer de disposition pour de vrai (remise comme avant à la fin)
 waybar_style() { local c="$H/waybar/configs/$1"; [ -e "$c" ] || return 0
                  ln -sf "$c" "$H/waybar/config"; "$S/Refresh.sh" >/dev/null 2>&1 & sleep 2.5; }
+# --- clavier (wtype) : taper du texte dans la fenêtre active, comme si on écrivait
+tape()   { wtype -d "${2:-45}" -- "$1"; }               # tape "texte" [délai ms entre les lettres]
+touche() { local k; for k in "$@"; do wtype -k "$k"; sleep 0.12; done; }   # touche Return Down Escape…
+ferme_py() { pkill -f "UserScripts/$1" 2>/dev/null; sleep 0.3; }           # fermer une fenêtre Python (Notes.py, Resume.py…)
+# --- garder une copie d'un fichier pendant la démo, puis le remettre : garde FICHIER … / rend
+garde()  { local f; for f in "$@"; do [ -e "$f" ] && cp -a "$f" "$RUN/garde-$(echo "$f" | md5sum | cut -c1-12)"; echo "$f" >> "$RUN/garde.liste"; done; }
+rend()   { local f c; [ -f "$RUN/garde.liste" ] || return 0
+           while read -r f; do c="$RUN/garde-$(echo "$f" | md5sum | cut -c1-12)"
+             if [ -e "$c" ]; then cp -a "$c" "$f"; rm -f "$c"; else rm -f "$f"; fi; done < "$RUN/garde.liste"; rm -f "$RUN/garde.liste"; }
+# --- IA locale : charger le modèle avant la démo (sinon 20-30 s d'attente à l'écran)
+ia_prete() { local m; m=$(cat "$HOME/.config/ia-locale/modele" 2>/dev/null); m=${m:-gemma3:4b}
+             curl -s --max-time 90 http://127.0.0.1:11434/api/generate -d "{\"model\":\"$m\",\"keep_alive\":\"15m\"}" >/dev/null 2>&1; true; }
+ferme_ia() { pkill -f 'UserScripts/IA.py' 2>/dev/null; sleep 0.3; }

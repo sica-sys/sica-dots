@@ -20,11 +20,13 @@ selected_row=0
 for i in "${!themes[@]}"; do
   [[ "${themes[$i]}" == "$current" ]] && selected_row="$i"
 done
+entete=("❓  Comment ça marche ?"); [[ -n "${MENU_RETOUR:-}" ]] && entete+=("↩️  Retour")
+selected_row=$(( selected_row + ${#entete[@]} ))
 
 "$config_home/hypr/scripts/RofiFocusedWallpaperLink.sh" >/dev/null 2>&1 || true
 
 choice="$(
-  printf '%s\n' "${themes[@]}" |
+  printf '%s\n' "${entete[@]}" "${themes[@]}" |
     rofi -dmenu -i -no-custom -p "Neovim · Lualine" \
       -config "$rofi_theme" \
       -mesg "Thème actuel : $current | Le choix sera mémorisé" \
@@ -32,6 +34,10 @@ choice="$(
 )" || exit 0
 
 [[ -n "$choice" ]] || exit 0
+case "$choice" in
+  "❓"*) setsid -f python3 "$HOME/.config/hypr/UserScripts/Guide.py" perso >/dev/null 2>&1; exit 0 ;;
+  "↩️"*) setsid -f bash -c "${MENU_RETOUR:-true}" >/dev/null 2>&1; exit 0 ;;
+esac
 grep -Fxq -- "$choice" "$theme_list" || exit 1
 
 mkdir -p "$nvim_dir"

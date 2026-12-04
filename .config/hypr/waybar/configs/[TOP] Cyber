@@ -23,8 +23,8 @@
 "margin-left": 8,
 "margin-right": 8,
 
-"modules-left": ["custom/menu", "custom/separator#blank_2", "custom/cyber_menu", "custom/cyber_net", "custom/cyber_thm", "custom/cyber_ip"],
-"modules-center": ["group/heure", "clock#date"],
-"modules-right": ["custom/cava_mviz", "custom/separator#blank_2", "pulseaudio", "cpu", "temperature", "battery", "custom/separator#blank_2", "custom/nightlight", "custom/power"],
+"modules-left": ["custom/hypr_layout", "custom/menu", "custom/separator#blank_2", "custom/cyber_menu", "custom/cyber_bulle", "custom/cyber_lab", "custom/cyber_coffre", "custom/cyber_net", "custom/cyber_thm", "custom/cyber_ip"],
+"modules-center": ["group/heure", "hyprland/workspaces#roman", "clock#date"],
+"modules-right": ["custom/cava_mviz", "custom/separator#blank_2", "custom/dictee", "group/usage", "custom/cyber_pomo", "pulseaudio", "cpu", "temperature", "battery", "custom/separator#blank_2", "custom/nightlight", "custom/power"],
 
 }

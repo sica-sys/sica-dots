@@ -6,4 +6,5 @@ if echo "$CUR" | grep -q Cyber; then
 else
   ln -sf "$W/configs/[TOP] Cyber" "$W/config"; notify-send Waybar "Cyber"
 fi
-pkill waybar; sleep 0.4; waybar -c "$W/config" -s "$W/style.css" & disown
+# relance par WaybarStartup.sh : il applique le filtre du tiroir (sinon les éléments masqués réapparaissent)
+setsid -f "$HOME/.config/hypr/scripts/WaybarStartup.sh" --restart >/dev/null 2>&1

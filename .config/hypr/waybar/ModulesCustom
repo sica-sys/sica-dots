@@ -19,13 +19,14 @@
 },
 
 "custom/weather2": {
-    "exec": "waybar-weather",
-    "restart-interval": 60,
+    // 🌦️ UserScripts/Meteo.py : « ⛅ 5° » + infobulle en français (journée + 4 prochains jours) · ville : ~/.config/meteo/lieu · clic = MeteoPoste.py
+    "exec": "python3 /home/USER/.config/hypr/UserScripts/Meteo.py waybar",
+    "interval": 900,
+    "signal": 21,          // 27/11 : sans internet, Meteo.py redemande la météo 1 min plus tard (au lieu d'attendre 15 min)
+    "on-click": "python3 /home/USER/.config/hypr/UserScripts/MeteoPoste.py",   // 27/11 : clic = fenêtre Météo « Premium & immersif » (survol = infobulle)
     "return-type": "json",
     "hide-empty-text": true,
-    "on-click": "$HOME/.config/hypr/UserScripts/AgendaMeteo.sh meteo",
-    "on-click-right": "pkill -USR1 waybar-weather"
-    // "on-click": "flatpak run io.github.amit9838.mousam"
+    "tooltip": true
 },
 
 "custom/hyprpicker": {
@@ -98,6 +99,16 @@
 	"tooltip-format": "Check KooL Dots update\nIf available",
 },
 
+// [Sica] 👁 Veille bloquée : même état que la tuile du Panneau (UserScripts/Veille.sh, signal 19)
+"custom/veille": {
+	"format": "{}",
+	"return-type": "json",
+	"exec": "$HOME/.config/hypr/UserScripts/Veille.sh status",
+	"interval": 30,
+	"signal": 19,
+	"on-click": "$HOME/.config/hypr/UserScripts/Veille.sh toggle"
+},
+
 // Hypridle inhibitor
 "custom/hypridle": {
 	"format": "󱫗 ",
@@ -167,7 +178,7 @@
 },
 // This is a custom cava visualizer
 "custom/cava_mviz": {
-    "on-click-middle": "$HOME/.config/hypr/UserScripts/BureauMenu.sh",
+    "on-click-middle": "python3 $HOME/.config/hypr/UserScripts/Bureau.py",
     "on-click-right": "playerctl -p mpv,%any play-pause",
     "on-click": "python3 $HOME/.config/hypr/UserScripts/NowPlaying.py",
 	"exec": "python3 $HOME/.config/hypr/UserScripts/CavaTooltip.py",
@@ -215,7 +226,7 @@
 "custom/swaync": {
 	"tooltip": true,
 	"tooltip-format": "Left Click: Launch Notification Center\nRight Click: Do not Disturb",
-	"format": "{} {icon} ",
+	"format": "{icon} ",   // [Sica] icône seule (le nombre retiré pour gagner de la place)
 	"format-icons": {
 		"notification": "<span foreground='red'><sup></sup></span>",
 		"none": "",
@@ -325,9 +336,24 @@
 	"tooltip": false
 },
 
-"custom/cyber_menu": { "exec":"echo 🛡️", "interval":99999, "on-click":"/home/hote/.config/hypr/UserScripts/CyberMenu.sh", "tooltip-format":"Boîte à outils cyber" },
+"custom/cyber_menu": { "exec":"echo 🛡️", "interval":99999, "on-click":"/home/USER/.config/hypr/UserScripts/CyberMenu.sh", "tooltip-format":"Boîte à outils cyber" },
 "custom/cyber_net": { "exec":"echo 📡", "interval":9999, "on-click":"kitty -e mtr 1.1.1.1", "on-click-right":"wireshark", "tooltip-format":"Réseau : clic=mtr, droit=Wireshark" },
-"custom/cyber_nord": { "exec":"echo '🟦 Nord'", "interval":99999, "on-click":"/home/hote/.config/hypr/UserScripts/CyberNord.sh", "tooltip-format":"NordVPN on/off" },
-"custom/cyber_thm": { "exec":"/home/hote/.config/hypr/UserScripts/CyberTHMStatus.sh", "return-type":"json", "interval":5, "signal":9, "on-click":"/home/hote/.config/hypr/UserScripts/CyberTHM.sh", "tooltip":true },
-"custom/cyber_ip": { "exec":"/home/hote/.config/hypr/UserScripts/CyberStatus.sh", "return-type":"json", "interval":5, "on-click":"/home/hote/.config/hypr/UserScripts/CyberCopyIP.sh", "tooltip-format":"IP / VPN - clic = copier" }
+"custom/cyber_nord": { "exec":"echo '🟦 Nord'", "interval":99999, "on-click":"/home/USER/.config/hypr/UserScripts/CyberNord.sh", "tooltip-format":"NordVPN on/off" },
+"custom/cyber_thm": { "exec":"/home/USER/.config/hypr/UserScripts/CyberTHMStatus.sh", "return-type":"json", "interval":5, "signal":9, "on-click":"/home/USER/.config/hypr/UserScripts/CyberHub.sh", "on-click-right":"/home/USER/.config/hypr/UserScripts/CyberTHM.sh", "tooltip":true },
+"custom/cyber_lab": { "exec":"/home/USER/.config/hypr/UserScripts/Lab.sh etat", "return-type":"json", "interval":15, "signal":20, "on-click":"/home/USER/.config/hypr/UserScripts/Lab.sh clic", "on-click-right":"/home/USER/.config/hypr/UserScripts/Lab.sh menu", "tooltip":true },
+"custom/cyber_bulle": { "exec":"/home/USER/.config/hypr/UserScripts/Bulle.sh etat", "return-type":"json", "interval":10, "signal":12, "on-click":"/home/USER/.config/hypr/UserScripts/Bulle.sh ouvrir", "on-click-right":"/home/USER/.config/hypr/UserScripts/Bulle.sh menu", "tooltip":true },
+"custom/cyber_coffre": { "exec":"bash /home/USER/.config/hypr/UserScripts/Coffre.sh etat", "return-type":"json", "interval":10, "signal":13, "on-click":"bash /home/USER/.config/hypr/UserScripts/Coffre.sh clic", "on-click-right":"bash /home/USER/.config/hypr/UserScripts/Coffre.sh menu", "tooltip":true },
+"custom/cyber_ip": { "exec":"/home/USER/.config/hypr/UserScripts/CyberStatus.sh", "return-type":"json", "interval":5, "on-click":"/home/USER/.config/hypr/UserScripts/CyberCopyIP.sh", "tooltip-format":"IP / VPN - clic = copier" },
+"custom/cyber_pomo": { "exec":"bash /home/USER/.config/hypr/UserScripts/CyberPomo.sh", "return-type":"json", "interval":1, "on-click":"bash /home/USER/.config/hypr/UserScripts/CyberPomo.sh clic", "on-click-right":"python3 /home/USER/.config/hypr/UserScripts/Pomodoro.py menu", "tooltip":true },
+"custom/rec": { "exec":"/home/USER/.config/hypr/UserScripts/Presentation.sh rec", "return-type":"json", "interval":1, "on-click":"/home/USER/.config/hypr/UserScripts/Presentation.sh clic", "on-click-right":"python3 /home/USER/.config/hypr/UserScripts/Pomodoro.py menu", "tooltip":true },
+"custom/majs": { "exec":"/home/USER/.config/hypr/UserScripts/MisesAJour.sh etat", "return-type":"json", "interval":600, "signal":11, "on-click":"/home/USER/.config/hypr/UserScripts/BilanSante.sh", "on-click-right":"/home/USER/.config/hypr/UserScripts/BureauMenu.sh sante", "tooltip":true },
+"custom/epingle": { "exec":"python3 /home/USER/.config/hypr/UserScripts/Epingle.py waybar", "return-type":"json", "interval":5, "signal":14, "on-click":"python3 /home/USER/.config/hypr/UserScripts/Epingle.py liste", "on-click-right":"python3 /home/USER/.config/hypr/UserScripts/Epingle.py menu", "tooltip":true },
+"custom/ecran": { "exec":"python3 /home/USER/.config/hypr/UserScripts/TempsEcran.py waybar", "return-type":"json", "interval":30, "signal":15, "on-click":"python3 /home/USER/.config/hypr/UserScripts/TempsEcran.py panneau", "on-click-right":"python3 /home/USER/.config/hypr/UserScripts/TempsEcran.py menu", "tooltip":true },
+"custom/panneau": { "exec":"python3 /home/USER/.config/hypr/UserScripts/Panneau.py waybar", "return-type":"json", "interval":30, "on-click":"python3 /home/USER/.config/hypr/UserScripts/Panneau.py", "tooltip":true },
+"custom/signal": { "exec":"python3 /home/USER/.config/hypr/UserScripts/Signal.py waybar", "return-type":"json", "interval":5, "signal":18, "on-click":"python3 /home/USER/.config/hypr/UserScripts/Signal.py fenetre", "on-click-right":"python3 /home/USER/.config/hypr/UserScripts/Signal.py menu", "tooltip":true },
+"custom/dictee": { "exec":"python3 /home/USER/.config/hypr/UserScripts/Dictee.py waybar", "return-type":"json", "interval":2, "signal":16, "on-click":"python3 /home/USER/.config/hypr/UserScripts/Dictee.py basculer", "on-click-right":"python3 /home/USER/.config/hypr/UserScripts/Dictee.py menu", "tooltip":true },
+"image#claude": { "path":"/home/USER/.config/hypr/UserScripts/icones/claude-code.png", "size":16, "tooltip":false, "on-click":"python3 /home/USER/.config/hypr/UserScripts/UsageClaude.py fenetre", "on-click-right":"python3 /home/USER/.config/hypr/UserScripts/UsageClaude.py menu" },
+"group/usage": { "orientation":"inherit", "modules":["image#claude","custom/usage"] },
+"custom/usage": { "exec":"python3 /home/USER/.config/hypr/UserScripts/UsageClaude.py waybar", "return-type":"json", "interval":120, "signal":17, "on-click":"python3 /home/USER/.config/hypr/UserScripts/UsageClaude.py fenetre", "on-click-right":"python3 /home/USER/.config/hypr/UserScripts/UsageClaude.py menu", "tooltip":true },
+"custom/tiroir": { "format":"󰅀", "tooltip":true, "tooltip-format":"Éléments de la barre\nClic : masquer ou montrer · clic droit : menu", "on-click":"python3 /home/USER/.config/hypr/UserScripts/Tiroir.py tiroir", "on-click-right":"python3 /home/USER/.config/hypr/UserScripts/Tiroir.py menu" }
 }

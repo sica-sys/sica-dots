@@ -1,0 +1,6 @@
+[Unit]
+Description=Compter les mises à jour apt + Flatpak (sans rien installer)
+
+[Service]
+Type=oneshot
+ExecStart=%h/.config/hypr/UserScripts/MisesAJour.sh verifier

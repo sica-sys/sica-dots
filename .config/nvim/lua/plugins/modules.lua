@@ -12,8 +12,6 @@ end
 return {
   { "folke/which-key.nvim", event = "VeryLazy", enabled = on("which-key"), opts = { spec = require("mydash.wkfr") },
     keys = { { "<leader>?", function() require("which-key").show({ global = false }) end, desc = "Raccourcis du buffer" } } },
-  { "ThePrimeagen/vim-be-good", cmd = "VimBeGood", enabled = on("vim-be-good"),
-    keys = { { "<leader>vg", "<cmd>VimBeGood<cr>", desc = "Jeu vim-be-good" } } },
   { "alex-popov-tech/store.nvim", cmd = "Store", enabled = on("store"),
     dependencies = { { "OXY2DEV/markview.nvim", opts = {} } }, opts = {},
     keys = { { "<leader>S", function() vim.cmd("tabnew") vim.cmd("Store") end, desc = "Catalogue de plugins" } } },
@@ -85,15 +83,4 @@ return {
     } },
   { "OXY2DEV/markview.nvim", lazy = false, opts = {},
     keys = { { "<leader>m", "<cmd>Markview toggle<cr>", desc = "Rendu Markdown" } } },
-  { "Eandrju/cellular-automaton.nvim", cmd = "CellularAutomaton", enabled = on("cellular-automaton"),
-    keys = {
-      { "<leader>cr", "<cmd>CellularAutomaton make_it_rain<cr>", desc = "Le texte fond comme de la pluie" },
-      { "<leader>cg", "<cmd>CellularAutomaton game_of_life<cr>", desc = "Jeu de la vie" },
-    } },
-  { "tamton-aquib/duck.nvim", enabled = on("duck"),
-    keys = {
-      { "<leader>dd", function() require("duck").hatch("🦆", 10) end, desc = "Faire apparaître un canard" },
-      { "<leader>dk", function() require("duck").cook() end, desc = "Retirer un canard" },
-      { "<leader>da", function() require("duck").cook_all() end, desc = "Retirer tous les canards" },
-    } },
 }

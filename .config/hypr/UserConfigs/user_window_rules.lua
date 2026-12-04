@@ -152,6 +152,53 @@ apply_window_rule({ name = "agenda-meteo-gsimplecal", match = { class = "^([Gg]s
 -- agenda-gui (fenêtres GTK agenda / météo)
 apply_window_rule({ name = "agenda-gui-mini", match = { class = "^(agenda-mini)$" }, float = true, size = "320 340", move = "43% 5%" })
 apply_window_rule({ name = "agenda-gui-grand", match = { class = "^(agenda-grand)$", title = "^(Agenda)$" }, float = true, center = true, size = "1100 720" })
+apply_window_rule({ name = "agenda-gui-ajout", match = { class = "^(agenda-ajout)$" }, float = true, center = true, size = "540 400" })
+apply_window_rule({ name = "candidatures", match = { class = "^(candidatures)$" }, float = true, center = true, size = "1000 700" })
+apply_window_rule({ name = "pitch", match = { class = "^(pitch)$" }, float = true, center = true, size = "900 640" })
+apply_window_rule({ name = "intros-sica", match = { class = "^(intros-sica)$" }, float = true, center = true, size = "1280 860" })
+apply_window_rule({ name = "intros-progression", match = { class = "^(intros-progression)$" }, float = true, center = true, size = "560 220" })
+apply_window_rule({ name = "batteries", match = { class = "^(batteries)$" }, float = true, center = true, size = "900 560" })
+apply_window_rule({ name = "certificats", match = { class = "^(certificats)$" }, float = true, center = true, size = "980 760" })
+apply_window_rule({ name = "lettre", match = { class = "^(lettre)$" }, float = true, center = true, size = "980 760" })
+apply_window_rule({ name = "resume-jour", match = { class = "^(resume-jour)$" }, float = true, center = true, size = "920 820" })
+-- 🫧 fenêtres de la bulle deb (Bubbles) : bordure orange « zone de test » + tag bulle
+-- (pcall : si cette version de Hyprland refuse une option, le reste de la config se charge quand même)
+pcall(apply_window_rule, { name = "bulle-deb", match = { class = "^(org\\.chromium\\.guest_os\\..*)$" },
+  border_color = "rgb(ff9f1c) rgb(8a5a1a)", border_size = 3, tag = "+bulle" })
+apply_window_rule({ name = "ia-locale", match = { class = "^(ia-locale)$" }, float = true, center = true, size = "680 620" })
+apply_window_rule({ name = "atelier-code", match = { class = "^(atelier-code)$" }, float = true, center = true, size = "1200 820" })
+apply_window_rule({ name = "arc-academy", match = { class = "^(arct)$" }, float = true, center = true, size = "1000 640" })
+apply_window_rule({ name = "gameshell", match = { class = "^(gameshell)$" }, float = true, center = true, size = "1000 640" })
+apply_window_rule({ name = "atelier-reseau", match = { class = "^(atelier-reseau)$" }, float = true, center = true, size = "1040 740" })
+apply_window_rule({ name = "telecharger-sica", match = { class = "^(telecharger-sica)$" }, float = true, center = true, size = "880 780" })   -- ⬇️ Télécharger
+apply_window_rule({ name = "ia-sica", match = { class = "^(ia-sica)$" }, float = true, center = true, size = "1040 700" })   -- 🤖 IA locale (Super+Alt+I)
+apply_window_rule({ name = "traduire-sica", match = { class = "^(traduire-sica)$" }, float = true, center = true, size = "1000 720" })   -- 🌐 Traduire (Super+Ctrl+T)
+apply_window_rule({ name = "recherche-sica", match = { class = "^(recherche-sica)$" }, float = true, center = true, size = "940 640" })   -- 🔎 Recherche (Super+S)
+apply_window_rule({ name = "espaces-sica", match = { class = "^(espaces-sica)$" }, float = true, center = true, size = "980 660" })   -- 🗂️ Espaces spéciaux (Super+Shift+Z)
+apply_window_rule({ name = "notes-sica", match = { class = "^(notes-sica)$" }, float = true, center = true, size = "1000 680" })   -- 📝 Notes (Super+O)
+apply_window_rule({ name = "aide-sica", match = { class = "^(aide-sica)$" }, float = true, center = true, size = "1040 720" })   -- ❓ Aide-mémoire (Super+H)
+apply_window_rule({ name = "epingle-sica", match = { class = "^(epingle-sica)$" }, float = true, center = true, size = "980 660" })   -- 📌 Tâche épinglée (Super+Alt+P)
+apply_window_rule({ name = "detourer-sica", match = { class = "^(detourer-sica)$" }, float = true, center = true, size = "1080 720" })   -- ✂️ Détourer au clic
+apply_window_rule({ name = "bureau-sica", match = { class = "^(bureau-sica)$" }, float = true, center = true, size = "1040 640" })   -- 🏠 Bureau (Super+Z)
+apply_window_rule({ name = "atelier-revisions", match = { class = "^(atelier-revisions)$" }, float = true, center = true, size = "1100 760" })
+apply_window_rule({ name = "atelier-progres", match = { class = "^(atelier-progres)$" }, float = true, center = true, size = "980 820" })
+apply_window_rule({ name = "atelier-crypto", match = { class = "^(atelier-crypto)$" }, float = true, center = true, size = "1100 760" })
+apply_window_rule({ name = "atelier-web", match = { class = "^(atelier-web)$" }, float = true, center = true, size = "1120 780" })
+apply_window_rule({ name = "atelier-logs", match = { class = "^(atelier-logs)$" }, float = true, center = true, size = "1160 780" })
+apply_window_rule({ name = "atelier-ctf", match = { class = "^(atelier-ctf)$" }, float = true, center = true, size = "1100 780" })
+apply_window_rule({ name = "atelier-defi", match = { class = "^(atelier-defi)$" }, float = true, center = true, size = "840 900" })
+apply_window_rule({ name = "atelier-entretien", match = { class = "^(atelier-entretien)$" }, float = true, center = true, size = "1120 800" })
+apply_window_rule({ name = "modeles-ia", match = { class = "^(modeles-ia)$" }, float = true, center = true, size = "900 420" })
+-- 🌫️ zones floues en direct (Flou.sh) : flottantes, épinglées, sans bordure ni ombre
+pcall(apply_window_rule, { name = "flou-zone", match = { class = "^(flou-zone)$" }, float = true, pin = true, no_initial_focus = true,
+  border_size = 0, no_shadow = true, no_anim = true })
+apply_window_rule({ name = "carnet-calcul", match = { class = "^(carnet-calcul)$" }, float = true, center = true, size = "900 620" })
+apply_window_rule({ name = "note-rapide", match = { class = "^(note-rapide)$" }, float = true, center = true, size = "640 230" })
+apply_window_rule({ name = "guide", match = { class = "^(guide)$" }, float = true, center = true, size = "1000 680" })
+apply_window_rule({ name = "bloc-notes", match = { class = "^(bloc-notes)$" }, float = true, center = true, size = "920 600" })
+apply_window_rule({ name = "page-sante", match = { class = "^(sante)$" }, float = true, center = true, size = "1040 720" })
+pcall(apply_window_rule, { name = "ffprogress", match = { class = "^(ffprogress)$" }, float = true, center = true, size = "480 340" })   -- fenêtre de progression ffmpeg
+pcall(apply_window_rule, { name = "ffinfos", match = { class = "^(ffinfos)$" }, float = true, center = true, size = "680 720" })   -- page « Infos d'une vidéo »
 apply_window_rule({ name = "agenda-gui-meteo", match = { class = "^(meteo-carte)$" }, float = true, center = true, size = "720 340" })
 
 -- superprod-verre (Super Productivity transparent + flou)
@@ -159,3 +206,30 @@ apply_window_rule({ name = "superprod-verre", match = { class = "^(.*[Ss]uper.?[
 
 -- thunderbird-verre (Thunderbird : transparent + flou)
 apply_window_rule({ name = "thunderbird-verre", match = { class = "^(.*[Tt]hunderbird.*)$" }, opacity = "0.92 0.85" })
+
+-- 🍎 Bad Apple : la vidéo en caractères (BadApple.py) dans une grande fenêtre Kitty, l'écran ne se met pas en veille
+pcall(apply_window_rule, { name = "badapple", match = { class = "^(badapple)$" }, float = true, center = true,
+  size = "(monitor_w*0.92) (monitor_h*0.9)", idle_inhibit = "focus" })
+
+-- 🖥️ Clishe : fenêtre Kitty flottante pour parler à ton terminal en langage normal (Clishe.sh)
+pcall(apply_window_rule, { name = "clishe", match = { class = "^(clishe)$" }, float = true, center = true, size = "1000 640" })
+
+pcall(apply_window_rule, { name = "btop-centre", match = { class = "^(btop-centre)$" }, float = true, center = true, size = "1000 640" })
+
+-- 📊 Cava en petite fenêtre (CavaMini.sh) : flottante, épinglée, en bas à droite, comme la mini fenêtre YouTube
+pcall(apply_window_rule, { name = "cava-mini", match = { class = "^(cava-mini)$" }, float = true, pin = true, no_initial_focus = true,
+  size = "640 200", move = "(monitor_w-window_w-20) (monitor_h-window_h-20)" })
+
+-- 🎬 Mes séries (Series.py) : fenêtre flottante au centre
+pcall(apply_window_rule, { name = "series", match = { class = "^(series)$" }, float = true, center = true, size = "1140 640", no_anim = true })
+
+-- 🔤 Texte stylé (TexteStyle.py) : fenêtre flottante au centre
+pcall(apply_window_rule, { name = "texte-style", match = { class = "^(texte-style)$" }, float = true, center = true, size = "880 700" })
+
+-- 🍩 Filee (menu donut au curseur, geste Ctrl+glisser Wayland) : flottant, collé au curseur, sans bordure/ombre/flou
+pcall(apply_window_rule, { name = "filee-donut", match = { title = "^(Filee Donut)$" },
+  float = true, move = "cursor -50% -50%", border_size = 0, no_shadow = true, no_blur = true })
+
+
+
+

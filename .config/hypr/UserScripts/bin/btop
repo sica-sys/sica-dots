@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# 📊 btop aux couleurs de la Cava : tape simplement « btop » dans n'importe quel terminal (fond transparent).
+# Écrit le thème ~/.config/btop/themes/cava.theme (couleur Cava du moment) et le sélectionne dans btop.conf.
+SELF=$(readlink -f "$0"); REAL=
+for p in $(type -ap btop); do [ "$(readlink -f "$p")" != "$SELF" ] && { REAL=$p; break; }; done
+[ -z "$REAL" ] && { echo "btop n'est pas installé : sudo apt install btop"; exit 1; }
+for a in "$@"; do case "$a" in -h|--help|-v|--version) exec "$REAL" "$@";; esac; done
+python3 - <<'PY' 2>/dev/null
+import os, sys, re
+sys.path.insert(0, os.path.expanduser("~/.config/hypr/UserScripts"))
+import CouleurCava as c
+r, g, b = c.accent()
+def mix(t, k):  # k=0 → couleur, 1 → t
+    return "#%02x%02x%02x" % tuple(int(x + (t - x) * k) for x in (r, g, b))
+acc, clair, doux, sombre = mix(255, 0), mix(255, .45), mix(0, .45), mix(0, .72)
+th = f'''theme[main_bg]="#000000"
+theme[main_fg]="{clair}"
+theme[title]="{acc}"
+theme[hi_fg]="{acc}"
+theme[selected_bg]="{doux}"
+theme[selected_fg]="#ffffff"
+theme[inactive_fg]="{sombre}"
+theme[graph_text]="{clair}"
+theme[meter_bg]="{sombre}"
+theme[proc_misc]="{acc}"
+theme[cpu_box]="{acc}"
+theme[mem_box]="{acc}"
+theme[net_box]="{acc}"
+theme[proc_box]="{acc}"
+theme[div_line]="{doux}"
+'''
+for p in ("temp", "cpu", "free", "cached", "available", "used", "download", "upload"):
+    th += f'theme[{p}_start]="{doux}"\ntheme[{p}_mid]="{acc}"\ntheme[{p}_end]="{clair}"\n'
+d = os.path.expanduser("~/.config/btop"); os.makedirs(d + "/themes", exist_ok=True)
+open(d + "/themes/cava.theme", "w").write(th)
+conf = d + "/btop.conf"
+s = open(conf).read() if os.path.exists(conf) else ""
+if s and not os.path.exists(conf + ".sica-bak"): open(conf + ".sica-bak", "w").write(s)
+def put(s, k, v):
+    line = f'{k} = {v}'
+    return re.sub(rf'^{k}\s*=.*$', line, s, flags=re.M) if re.search(rf'^{k}\s*=', s, flags=re.M) else s + ("\n" if s and not s.endswith("\n") else "") + line + "\n"
+s = put(s, "color_theme", '"cava"'); s = put(s, "theme_background", "False")
+open(conf, "w").write(s)
+PY
+exec "$REAL" "$@"

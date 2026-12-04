@@ -683,7 +683,7 @@ EOF
       printf "[ SUPER+SHIFT+E to return to main menu ]\n"
     } | rofi -i -dmenu -config "$rofi_theme" \
       -mesg "$category" \
-      -theme-str 'listview { lines: 8; }'
+      -theme-str 'window { width: 820px; } listview { columns: 1; lines: 14; } element-icon { enabled: false; }'
   )
   [[ -z "$sub_choice" ]] && return
   [[ "$sub_choice" == "[ SUPER+SHIFT+E to return to main menu ]" ]] && return
@@ -750,7 +750,7 @@ main() {
   choice=$(
     show_main_menu | rofi -i -dmenu -config "$rofi_theme" \
       -mesg "Left: Categories • Right: Quick Links" \
-      -theme-str 'listview { columns: 2; lines: 5; }'
+      -theme-str 'window { width: 820px; } listview { columns: 1; lines: 14; } element-icon { enabled: false; }'
   )
 
   case "$choice" in

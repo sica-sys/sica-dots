@@ -1,0 +1,1523 @@
+{
+ "version": 1,
+ "langage": "python",
+ "niveaux": [
+  {
+   "id": "n1",
+   "titre": "Niveau 1 · Premiers pas",
+   "lecons": [
+    "l01",
+    "l02",
+    "l03",
+    "l04",
+    "l05",
+    "l06",
+    "l07",
+    "l08",
+    "l09"
+   ]
+  },
+  {
+   "id": "n2",
+   "titre": "Niveau 2 · Ranger des choses",
+   "lecons": [
+    "l10",
+    "l11",
+    "l12",
+    "l13",
+    "l14",
+    "l15",
+    "l16",
+    "l17",
+    "l18",
+    "l19"
+   ]
+  },
+  {
+   "id": "n3",
+   "titre": "Niveau 3 · Cyber avec Python",
+   "bientot": [
+    "Tester un port",
+    "Hacher un mot de passe",
+    "Dates et heures",
+    "Bash et JavaScript : les mêmes idées"
+   ]
+  }
+ ],
+ "lecons": [
+  {
+   "id": "l01",
+   "titre": "Afficher un message",
+   "duree": 8,
+   "comprendre": [
+    "Un programme, c'est une liste d'ordres que l'ordinateur suit dans l'ordre, de haut en bas.",
+    "Le premier ordre à connaître : print(...). Il affiche à l'écran ce que tu mets entre les parenthèses.",
+    "Un texte s'écrit toujours entre guillemets : \"Bonjour\". Les guillemets disent à Python : « ceci est du texte, ne cherche pas à le comprendre »."
+   ],
+   "schema": [
+    {
+     "etiquette": "print",
+     "valeur": "( \"Bonjour\" )",
+     "note": "← l'ordre, puis ce qu'il doit afficher"
+    }
+   ],
+   "mot": {
+    "q": "À quoi sert print(...) en Python ?",
+    "a": "À afficher à l'écran ce qu'il y a entre les parenthèses."
+   },
+   "regarder": {
+    "code": "print(\"Bonjour\")\nprint(\"Je m'appelle Sica\")\n",
+    "explication": "Deux ordres print = deux lignes affichées, dans l'ordre."
+   },
+   "changer": {
+    "consigne": "Change le texte entre guillemets par ce que tu veux, puis lance.",
+    "code": "print(\"⟦Bonjour⟧\")\n",
+    "verif": {
+     "change": true
+    }
+   },
+   "completer": {
+    "consigne": "Complète pour que le programme affiche : Salut",
+    "code": "print(___)\n",
+    "sortie": "Salut",
+    "indice": "Un texte va entre guillemets.",
+    "erreurs": [
+     {
+      "si": "^Salut$",
+      "msg": "Presque ! Sans guillemets, Python ne sait pas que c'est du texte : écris \"Salut\"."
+     }
+    ]
+   },
+   "quiz": {
+    "question": "Que fait print(\"2+2\") ?",
+    "choix": [
+     "Il affiche 4",
+     "Il affiche 2+2",
+     "Il fait une erreur"
+    ],
+    "bon": 1,
+    "explication": "Avec des guillemets, c'est du texte : Python l'affiche tel quel, sans calculer."
+   },
+   "atoi": {
+    "consigne": "Écris un programme qui affiche deux lignes : ton prénom, puis ta ville.",
+    "depart": "# ✏️ ligne 1 : ton prénom\n\n# ✏️ ligne 2 : ta ville\n",
+    "verif": {
+     "code": "print\\(.*\\)[\\s\\S]*print\\(.*\\)",
+     "lignes": 2
+    },
+    "indices": [
+     "Il faut deux print, un par ligne.",
+     "Exemple de forme : print(\"…\") puis print(\"…\") sur la ligne d'après."
+    ],
+    "solution": "print(\"Sica\")\nprint(\"Paris\")\n",
+    "explication": [
+     "ligne 1 : affiche le prénom",
+     "ligne 2 : affiche la ville, sur une nouvelle ligne"
+    ]
+   },
+   "defis": []
+  },
+  {
+   "id": "l02",
+   "titre": "Les commentaires #",
+   "duree": 6,
+   "comprendre": [
+    "Une ligne qui commence par # est un commentaire : Python l'ignore complètement.",
+    "Les commentaires servent à toi, pour expliquer ton code ou te laisser des notes. C'est comme écrire au crayon dans la marge.",
+    "Astuce : mettre # devant une ligne de code la « désactive » sans l'effacer."
+   ],
+   "schema": [
+    {
+     "etiquette": "#",
+     "valeur": "une note pour moi",
+     "note": "← Python ne lit pas cette ligne"
+    }
+   ],
+   "mot": {
+    "q": "Que fait Python avec une ligne qui commence par # ?",
+    "a": "Il l'ignore : c'est un commentaire, une note pour les humains."
+   },
+   "regarder": {
+    "code": "# ceci est une note, elle ne s'affiche pas\nprint(\"Ligne 1\")\n# print(\"Ligne 2\")\nprint(\"Ligne 3\")\n",
+    "explication": "La ligne 2 a un # devant : elle est désactivée, donc on ne voit que Ligne 1 et Ligne 3."
+   },
+   "changer": {
+    "consigne": "Enlève le # devant print(\"Ligne 2\") (efface juste le #), puis lance.",
+    "code": "print(\"Ligne 1\")\n⟦# ⟧print(\"Ligne 2\")\n",
+    "verif": {
+     "sortie": "Ligne 1\nLigne 2"
+    }
+   },
+   "completer": {
+    "consigne": "Ajoute ce qu'il faut au début pour que la ligne 2 ne s'affiche PAS. Résultat attendu : Bonjour",
+    "code": "print(\"Bonjour\")\n___print(\"Au revoir\")\n",
+    "sortie": "Bonjour",
+    "indice": "Le symbole qui transforme une ligne en note.",
+    "erreurs": []
+   },
+   "quiz": {
+    "question": "Combien de lignes affiche ce programme ?\n# print(\"A\")\nprint(\"B\")",
+    "choix": [
+     "0",
+     "1",
+     "2"
+    ],
+    "bon": 1,
+    "explication": "La première ligne est un commentaire, seule print(\"B\") s'exécute."
+   },
+   "atoi": {
+    "consigne": "Écris un commentaire qui explique ton programme, puis un print qui affiche : Je code !",
+    "depart": "# ✏️ ton commentaire ici\n\n# ✏️ ton print ici\n",
+    "verif": {
+     "sortie": "Je code !",
+     "code": "(?m)^\\s*#\\s*\\S"
+    },
+    "indices": [
+     "Un commentaire = # puis ta phrase.",
+     "Le print : print(\"Je code !\")"
+    ],
+    "solution": "# mon premier programme commenté\nprint(\"Je code !\")\n",
+    "explication": [
+     "ligne 1 : une note, ignorée par Python",
+     "ligne 2 : affiche le texte"
+    ]
+   },
+   "defis": []
+  },
+  {
+   "id": "l03",
+   "titre": "Les variables : des boîtes",
+   "duree": 10,
+   "comprendre": [
+    "Une variable, c'est une boîte avec une étiquette. Tu mets une valeur dedans, et plus tard tu l'appelles par son étiquette au lieu de réécrire la valeur.",
+    "Le signe = ne veut pas dire « égal » comme en maths. Il veut dire « range ça dans la boîte ».",
+    "Un texte se met entre guillemets, un nombre s'écrit sans guillemets."
+   ],
+   "schema": [
+    {
+     "etiquette": "prenom",
+     "valeur": "\"Sica\"",
+     "note": "← l'étiquette, c'est le nom de la variable"
+    },
+    {
+     "etiquette": "age",
+     "valeur": "28",
+     "note": "← un nombre s'écrit sans guillemets"
+    }
+   ],
+   "mot": {
+    "q": "Qu'est-ce qu'une variable en Python ?",
+    "a": "Une boîte nommée qui garde une valeur (prenom = \"Sica\")."
+   },
+   "regarder": {
+    "code": "prenom = \"Sica\"\nage = 28\nprint(prenom)\nprint(age)\n",
+    "explication": "print(prenom) affiche ce qu'il y a dans la boîte, pas le mot « prenom »."
+   },
+   "changer": {
+    "consigne": "Mets ton âge à la place de 28, puis lance.",
+    "code": "prenom = \"Sica\"\nage = ⟦28⟧\nprint(prenom)\nprint(age)\n",
+    "verif": {
+     "change": true
+    }
+   },
+   "completer": {
+    "consigne": "Complète pour que le programme affiche : Paris",
+    "code": "ville = ___\nprint(ville)\n",
+    "sortie": "Paris",
+    "indice": "Regarde l'étape 1 : \"Sica\" était entre guillemets.",
+    "erreurs": [
+     {
+      "si": "^Paris$",
+      "msg": "Presque ! Sans guillemets, Python cherche une boîte nommée Paris. Écris \"Paris\"."
+     }
+    ]
+   },
+   "quiz": {
+    "question": "Que va afficher :\nx = 5\nprint(\"x\")",
+    "choix": [
+     "5",
+     "x",
+     "rien, il y a une erreur"
+    ],
+    "bon": 1,
+    "explication": "Avec des guillemets, c'est le texte \"x\", pas la boîte x."
+   },
+   "atoi": {
+    "consigne": "Crée une variable ville avec ta ville, puis affiche-la.",
+    "depart": "# 1) crée la boîte ville\nville = \"\"\n# 2) affiche ce qu'il y a dedans\n",
+    "verif": {
+     "code": "print\\(\\s*ville\\s*\\)",
+     "non_vide": true
+    },
+    "indices": [
+     "Mets ta ville entre les guillemets : ville = \"Paris\"",
+     "Pour afficher une boîte : print(nom_de_la_boîte)"
+    ],
+    "solution": "ville = \"Paris\"\nprint(ville)\n",
+    "explication": [
+     "ligne 1 : on range \"Paris\" dans la boîte ville",
+     "ligne 2 : on affiche ce qu'il y a dans la boîte"
+    ]
+   },
+   "defis": [
+    "Bases"
+   ]
+  },
+  {
+   "id": "l04",
+   "titre": "Nombres et calculs",
+   "duree": 10,
+   "comprendre": [
+    "Python sait calculer comme une calculatrice : + plus, - moins, * fois, / divisé.",
+    "Pas de guillemets autour des nombres : 2 + 3 donne 5, mais \"2\" + \"3\" colle les textes et donne 23.",
+    "Tu peux ranger un résultat dans une variable : total = 12 * 3."
+   ],
+   "schema": [
+    {
+     "etiquette": "total",
+     "valeur": "12 * 3",
+     "note": "← Python calcule d'abord, puis range 36 dans la boîte"
+    }
+   ],
+   "mot": {
+    "q": "Quels sont les 4 signes de calcul en Python ?",
+    "a": "+ (plus), - (moins), * (fois), / (divisé)."
+   },
+   "regarder": {
+    "code": "prix = 12\nquantite = 3\ntotal = prix * quantite\nprint(total)\n",
+    "explication": "Python calcule 12 × 3 et range 36 dans total, puis l'affiche."
+   },
+   "changer": {
+    "consigne": "Change la quantité (3) par un autre nombre, puis lance.",
+    "code": "prix = 12\nquantite = ⟦3⟧\nprint(prix * quantite)\n",
+    "verif": {
+     "change": true
+    }
+   },
+   "completer": {
+    "consigne": "Complète avec le bon signe pour afficher : 20",
+    "code": "print(4 ___ 5)\n",
+    "sortie": "20",
+    "indice": "Le signe « fois » en Python, c'est l'étoile.",
+    "erreurs": [
+     {
+      "si": "^x$",
+      "msg": "En Python, « fois » s'écrit avec une étoile * , pas avec x."
+     }
+    ]
+   },
+   "quiz": {
+    "question": "Que donne print(\"2\" + \"3\") ?",
+    "choix": [
+     "5",
+     "23",
+     "une erreur"
+    ],
+    "bon": 1,
+    "explication": "Avec des guillemets ce sont des textes : + les colle l'un après l'autre."
+   },
+   "atoi": {
+    "consigne": "Tu as 3 cours de 2 heures. Range 3 dans cours, 2 dans heures, puis affiche le total d'heures.",
+    "depart": "cours = \nheures = \n# ✏️ affiche le total\n",
+    "verif": {
+     "sortie": "6"
+    },
+    "indices": [
+     "cours = 3 et heures = 2 (sans guillemets).",
+     "Le total : print(cours * heures)"
+    ],
+    "solution": "cours = 3\nheures = 2\nprint(cours * heures)\n",
+    "explication": [
+     "ligne 1 et 2 : on range les nombres",
+     "ligne 3 : on multiplie et on affiche 6"
+    ]
+   },
+   "defis": [
+    "Maths"
+   ]
+  },
+  {
+   "id": "l05",
+   "titre": "Coller du texte (f-string)",
+   "duree": 10,
+   "comprendre": [
+    "Souvent, on veut mélanger du texte et des variables : « Bonjour Sica, tu as 28 ans ».",
+    "Le plus simple : mettre un f juste avant les guillemets, et les variables entre accolades { }.",
+    "f\"Bonjour {prenom}\" remplace {prenom} par ce qu'il y a dans la boîte."
+   ],
+   "schema": [
+    {
+     "etiquette": "f\"…\"",
+     "valeur": "Bonjour {prenom}",
+     "note": "← le f active les { } : Python y met la valeur"
+    }
+   ],
+   "mot": {
+    "q": "Comment afficher la variable prenom au milieu d'une phrase ?",
+    "a": "Avec une f-string : print(f\"Bonjour {prenom}\")."
+   },
+   "regarder": {
+    "code": "prenom = \"Sica\"\nage = 28\nprint(f\"Bonjour {prenom}, tu as {age} ans\")\n",
+    "explication": "Les { } sont remplacées par les valeurs des boîtes."
+   },
+   "changer": {
+    "consigne": "Change le prénom dans la boîte, puis lance.",
+    "code": "prenom = \"⟦Sica⟧\"\nprint(f\"Bonjour {prenom} !\")\n",
+    "verif": {
+     "change": true
+    }
+   },
+   "completer": {
+    "consigne": "Complète pour afficher : Bienvenue à Paris",
+    "code": "ville = \"Paris\"\nprint(f\"Bienvenue à ___\")\n",
+    "sortie": "Bienvenue à Paris",
+    "indice": "Le nom de la boîte, entre accolades.",
+    "erreurs": [
+     {
+      "si": "^ville$",
+      "msg": "Il faut des accolades autour : {ville}"
+     }
+    ]
+   },
+   "quiz": {
+    "question": "Que manque-t-il ici ? print(\"Bonjour {prenom}\")",
+    "choix": [
+     "un f avant les guillemets",
+     "des parenthèses",
+     "rien, c'est bon"
+    ],
+    "bon": 0,
+    "explication": "Sans le f, Python affiche {prenom} tel quel."
+   },
+   "atoi": {
+    "consigne": "Avec prenom et ville, affiche une phrase du style : Sica habite à Paris",
+    "depart": "prenom = \"Sica\"\nville = \"Paris\"\n# ✏️ ta phrase avec une f-string\n",
+    "verif": {
+     "code": "f[\\\"'].*\\{prenom\\}.*\\{ville\\}",
+     "non_vide": true
+    },
+    "indices": [
+     "Commence par print(f\"…\")",
+     "Dedans : {prenom} habite à {ville}"
+    ],
+    "solution": "prenom = \"Sica\"\nville = \"Paris\"\nprint(f\"{prenom} habite à {ville}\")\n",
+    "explication": [
+     "les { } prennent les valeurs des deux boîtes"
+    ]
+   },
+   "defis": [
+    "Texte"
+   ]
+  },
+  {
+   "id": "l06",
+   "titre": "Demander quelque chose (input)",
+   "duree": 10,
+   "comprendre": [
+    "input(\"question\") pose une question et attend que tu tapes une réponse.",
+    "La réponse est toujours du TEXTE. On la range dans une variable pour s'en servir après.",
+    "Dans l'atelier, tes réponses se tapent dans la case « Saisie » (une ligne par réponse)."
+   ],
+   "schema": [
+    {
+     "etiquette": "nom",
+     "valeur": "input(\"Ton nom ? \")",
+     "note": "← ce que tu tapes arrive dans la boîte nom"
+    }
+   ],
+   "mot": {
+    "q": "Que renvoie input(...) en Python ?",
+    "a": "Le texte tapé par l'utilisateur (toujours du texte)."
+   },
+   "regarder": {
+    "code": "nom = input(\"Ton prénom ? \")\nprint(f\"Salut {nom} !\")\n",
+    "saisie": "Sica\n",
+    "explication": "La saisie « Sica » est rangée dans nom, puis affichée."
+   },
+   "changer": {
+    "consigne": "Change la question posée, puis lance (la saisie est déjà remplie).",
+    "code": "ville = input(\"⟦Ta ville ? ⟧\")\nprint(ville)\n",
+    "saisie": "Paris\n",
+    "verif": {
+     "change_code": true
+    }
+   },
+   "completer": {
+    "consigne": "Complète pour ranger la réponse dans la boîte age. Saisie : 28 → attendu : J'ai 28 ans",
+    "code": "age = ___(\"Ton âge ? \")\nprint(f\"J'ai {age} ans\")\n",
+    "saisie": "28\n",
+    "sortie": "Ton âge ? J'ai 28 ans",
+    "indice": "Le mot qui pose une question.",
+    "erreurs": []
+   },
+   "quiz": {
+    "question": "Si on tape 5 dans input(), Python reçoit :",
+    "choix": [
+     "le nombre 5",
+     "le texte \"5\"",
+     "rien"
+    ],
+    "bon": 1,
+    "explication": "input donne toujours du texte. Pour un nombre il faudra int(...) (niveau 2)."
+   },
+   "atoi": {
+    "consigne": "Demande le prénom avec input, puis affiche : Bonjour <prénom>",
+    "depart": "# ✏️ 1) demande le prénom\n\n# ✏️ 2) affiche Bonjour …\n",
+    "saisie": "Sica\n",
+    "verif": {
+     "code": "input\\(",
+     "contient": "Bonjour Sica"
+    },
+    "indices": [
+     "prenom = input(\"Ton prénom ? \")",
+     "print(f\"Bonjour {prenom}\")"
+    ],
+    "solution": "prenom = input(\"Ton prénom ? \")\nprint(f\"Bonjour {prenom}\")\n",
+    "explication": [
+     "ligne 1 : la réponse va dans prenom",
+     "ligne 2 : on l'affiche dans la phrase"
+    ]
+   },
+   "defis": [
+    "Entrée utilisateur"
+   ]
+  },
+  {
+   "id": "l07",
+   "titre": "Si… sinon (if / else)",
+   "duree": 12,
+   "comprendre": [
+    "if permet de choisir : « si c'est vrai, fais ceci, sinon fais cela ».",
+    "Après if, une question qui répond vrai ou faux (age >= 18), puis deux-points :",
+    "Les lignes qui dépendent du if sont décalées de 4 espaces. Ce décalage (l'indentation) est obligatoire en Python."
+   ],
+   "schema": [
+    {
+     "etiquette": "if",
+     "valeur": "age >= 18 :",
+     "note": "← si c'est vrai, Python fait les lignes décalées en dessous"
+    }
+   ],
+   "mot": {
+    "q": "À quoi sert if / else ?",
+    "a": "À faire un choix : si la condition est vraie on fait le bloc du if, sinon celui du else."
+   },
+   "regarder": {
+    "code": "age = 20\nif age >= 18:\n    print(\"Majeur\")\nelse:\n    print(\"Mineur\")\n",
+    "explication": "20 >= 18 est vrai, donc seule la ligne Majeur s'affiche."
+   },
+   "changer": {
+    "consigne": "Change l'âge pour obtenir « Mineur », puis lance.",
+    "code": "age = ⟦20⟧\nif age >= 18:\n    print(\"Majeur\")\nelse:\n    print(\"Mineur\")\n",
+    "verif": {
+     "sortie": "Mineur"
+    }
+   },
+   "completer": {
+    "consigne": "Complète le mot qui manque. Attendu : Il fait froid",
+    "code": "temperature = 5\nif temperature > 15:\n    print(\"Il fait bon\")\n___:\n    print(\"Il fait froid\")\n",
+    "sortie": "Il fait froid",
+    "indice": "Le mot qui veut dire « sinon ».",
+    "erreurs": [
+     {
+      "si": "(?i)^sinon$",
+      "msg": "Bonne idée ! En Python, « sinon » s'écrit else."
+     }
+    ]
+   },
+   "quiz": {
+    "question": "Que manque-t-il ? if age > 18 print(\"ok\")",
+    "choix": [
+     "les deux-points : et le décalage",
+     "des guillemets autour de age",
+     "rien"
+    ],
+    "bon": 0,
+    "explication": "Toujours : if condition: puis à la ligne, 4 espaces avant le code."
+   },
+   "atoi": {
+    "consigne": "Si note >= 10, affiche Reçu, sinon affiche Recalé. Teste avec note = 12.",
+    "depart": "note = 12\n# ✏️ ton if / else\n",
+    "verif": {
+     "sortie": "Reçu",
+     "code": "if[\\s\\S]*else"
+    },
+    "indices": [
+     "if note >= 10:  puis à la ligne     print(\"Reçu\")",
+     "else:  puis à la ligne     print(\"Recalé\")"
+    ],
+    "solution": "note = 12\nif note >= 10:\n    print(\"Reçu\")\nelse:\n    print(\"Recalé\")\n",
+    "explication": [
+     "12 >= 10 est vrai → Reçu",
+     "le else ne sert que si c'est faux"
+    ]
+   },
+   "defis": [
+    "Conditions"
+   ]
+  },
+  {
+   "id": "l08",
+   "titre": "Répéter (for)",
+   "duree": 12,
+   "comprendre": [
+    "for permet de répéter des lignes sans les recopier.",
+    "for i in range(3): répète 3 fois. La boîte i prend tour à tour 0, puis 1, puis 2.",
+    "Comme pour if : deux-points à la fin, et les lignes répétées sont décalées de 4 espaces."
+   ],
+   "schema": [
+    {
+     "etiquette": "for i",
+     "valeur": "in range(3) :",
+     "note": "← i vaut 0, puis 1, puis 2"
+    }
+   ],
+   "mot": {
+    "q": "Que fait for i in range(3): ?",
+    "a": "Il répète les lignes décalées 3 fois, avec i = 0, 1 puis 2."
+   },
+   "regarder": {
+    "code": "for i in range(3):\n    print(\"Bonjour\")\n",
+    "explication": "La ligne décalée est faite 3 fois."
+   },
+   "changer": {
+    "consigne": "Change le nombre de répétitions, puis lance.",
+    "code": "for i in range(⟦3⟧):\n    print(\"Hop\")\n",
+    "verif": {
+     "change": true
+    }
+   },
+   "completer": {
+    "consigne": "Complète pour compter 1, 2, 3. Attendu sur 3 lignes : 1 2 3",
+    "code": "for i in range(1, 4):\n    print(___)\n",
+    "sortie": "1\n2\n3",
+    "indice": "Affiche la boîte qui change à chaque tour.",
+    "erreurs": [
+     {
+      "si": "^\"i\"$",
+      "msg": "Sans guillemets : on veut la valeur de la boîte i, pas la lettre i."
+     }
+    ]
+   },
+   "quiz": {
+    "question": "Combien de fois s'affiche Salut ?\nfor i in range(5):\n    print(\"Salut\")",
+    "choix": [
+     "4",
+     "5",
+     "6"
+    ],
+    "bon": 1,
+    "explication": "range(5) donne 0, 1, 2, 3, 4 : cinq tours."
+   },
+   "atoi": {
+    "consigne": "Affiche la table de 2 : 2, 4, 6, 8, 10 (une valeur par ligne).",
+    "depart": "# ✏️ une boucle for\n",
+    "verif": {
+     "sortie": "2\n4\n6\n8\n10",
+     "code": "for\\s"
+    },
+    "indices": [
+     "for i in range(1, 6):",
+     "à chaque tour : print(i * 2)"
+    ],
+    "solution": "for i in range(1, 6):\n    print(i * 2)\n",
+    "explication": [
+     "i vaut 1 à 5",
+     "on affiche i fois 2"
+    ]
+   },
+   "defis": [
+    "Boucles"
+   ]
+  },
+  {
+   "id": "l09",
+   "titre": "🎓 Mini-projet : ton profil",
+   "duree": 15,
+   "comprendre": [
+    "Tu connais maintenant print, les variables, les calculs, les f-strings, input, if et for. On assemble tout !",
+    "Le mini-projet : un programme qui demande ton prénom et ton âge, puis affiche un petit profil.",
+    "Pas de piège : chaque morceau, tu l'as déjà fait dans une leçon."
+   ],
+   "schema": [
+    {
+     "etiquette": "projet",
+     "valeur": "input + f-string + if",
+     "note": "← tout ce que tu as appris au niveau 1"
+    }
+   ],
+   "mot": {
+    "q": "Comment transformer le texte \"28\" en nombre ?",
+    "a": "Avec int(...) : age = int(\"28\") donne le nombre 28."
+   },
+   "regarder": {
+    "code": "prenom = input(\"Prénom ? \")\nage = int(input(\"Âge ? \"))\nprint(f\"{prenom}, {age} ans\")\nif age >= 18:\n    print(\"Majeur ✔\")\n",
+    "saisie": "Sica\n28\n",
+    "explication": "int(...) transforme le texte tapé en nombre, pour pouvoir le comparer avec 18."
+   },
+   "changer": {
+    "consigne": "Change le message affiché pour les majeurs, puis lance.",
+    "code": "age = 28\nif age >= 18:\n    print(\"⟦Majeur ✔⟧\")\n",
+    "verif": {
+     "change": true
+    }
+   },
+   "completer": {
+    "consigne": "Complète pour transformer la saisie en nombre. Saisie : 30 → attendu : Âge ? 31",
+    "code": "age = ___(input(\"Âge ? \"))\nprint(age + 1)\n",
+    "saisie": "30\n",
+    "sortie": "Âge ? 31",
+    "indice": "Le mot vu dans le mot du jour de cette leçon.",
+    "erreurs": []
+   },
+   "quiz": {
+    "question": "Pourquoi écrire int(input(...)) pour un âge ?",
+    "choix": [
+     "Pour pouvoir calculer et comparer",
+     "Pour aller plus vite",
+     "C'est obligatoire pour tout"
+    ],
+    "bon": 0,
+    "explication": "input donne du texte ; int le transforme en nombre, avec lequel on peut faire age + 1 ou age >= 18."
+   },
+   "atoi": {
+    "consigne": "Ton profil : demande prénom et âge, affiche « <prénom> a <âge> ans », puis « Majeur » ou « Mineur ».",
+    "depart": "# ✏️ 1) demande le prénom\n\n# ✏️ 2) demande l'âge (en nombre)\n\n# ✏️ 3) affiche le profil\n\n# ✏️ 4) Majeur ou Mineur\n",
+    "saisie": "Sica\n28\n",
+    "verif": {
+     "contient": "Sica a 28 ans",
+     "code": "if[\\s\\S]*else"
+    },
+    "indices": [
+     "prenom = input(\"Prénom ? \") puis age = int(input(\"Âge ? \"))",
+     "print(f\"{prenom} a {age} ans\") puis un if age >= 18: … else: …"
+    ],
+    "solution": "prenom = input(\"Prénom ? \")\nage = int(input(\"Âge ? \"))\nprint(f\"{prenom} a {age} ans\")\nif age >= 18:\n    print(\"Majeur\")\nelse:\n    print(\"Mineur\")\n",
+    "explication": [
+     "lignes 1-2 : on pose les questions",
+     "ligne 3 : la phrase avec la f-string",
+     "lignes 4-7 : le choix Majeur / Mineur"
+    ]
+   },
+   "defis": []
+  },
+  {
+   "id": "l10",
+   "titre": "Les listes",
+   "duree": 10,
+   "comprendre": [
+    "Une liste range plusieurs valeurs dans une seule boîte, dans l'ordre : [\"nmap\", \"git\", \"ssh\"].",
+    "Chaque valeur a une place, un numéro (on dit « index »). On compte à partir de 0 : le premier est liste[0].",
+    "len(liste) donne le nombre d'éléments, et liste[-1] donne le dernier."
+   ],
+   "schema": [
+    {
+     "etiquette": "outils",
+     "valeur": "[ \"nmap\", \"git\", \"ssh\" ]",
+     "note": "← une boîte, 3 valeurs"
+    },
+    {
+     "etiquette": "outils[0]",
+     "valeur": "\"nmap\"",
+     "note": "← on compte à partir de 0"
+    }
+   ],
+   "mot": {
+    "q": "En Python, quel est l'index du premier élément d'une liste ?",
+    "a": "0 : on compte à partir de zéro (liste[0])."
+   },
+   "regarder": {
+    "code": "outils = [\"nmap\", \"wireshark\", \"hydra\"]\nprint(outils[0])\nprint(outils[-1])\nprint(len(outils))\n",
+    "explication": "outils[0] = le premier, outils[-1] = le dernier, len = combien il y en a (3)."
+   },
+   "changer": {
+    "consigne": "Change le numéro entre crochets (0, 1 ou 2), puis lance.",
+    "code": "outils = [\"nmap\", \"wireshark\", \"hydra\"]\nprint(outils[⟦0⟧])\n",
+    "verif": {
+     "change": true
+    }
+   },
+   "completer": {
+    "consigne": "Complète pour afficher le nombre d'éléments. Attendu : 3",
+    "code": "ports = [22, 80, 443]\nprint(___(ports))\n",
+    "sortie": "3",
+    "indice": "La fonction qui mesure la longueur (en anglais : length).",
+    "erreurs": [
+     {
+      "si": "^(length|size|count)$",
+      "msg": "En Python, c'est len (le raccourci de length)."
+     }
+    ]
+   },
+   "quiz": {
+    "question": "jours = [\"lun\", \"mar\", \"mer\"] : que donne jours[1] ?",
+    "choix": [
+     "lun",
+     "mar",
+     "Une erreur"
+    ],
+    "bon": 1,
+    "explication": "On compte à partir de 0 : jours[0] = lun, jours[1] = mar."
+   },
+   "atoi": {
+    "consigne": "Crée une liste de 3 commandes Linux que tu connais, affiche la dernière, puis combien il y en a.",
+    "depart": "# ✏️ 1) la liste\n\n# ✏️ 2) la dernière\n\n# ✏️ 3) combien il y en a\n",
+    "verif": {
+     "code": "\\[[^\\]]*,[^\\]]*,[^\\]]*\\][\\s\\S]*len\\(",
+     "lignes": 2
+    },
+    "indices": [
+     "commandes = [\"ls\", \"cd\", \"grep\"]",
+     "print(commandes[-1]) puis print(len(commandes))"
+    ],
+    "solution": "commandes = [\"ls\", \"cd\", \"grep\"]\nprint(commandes[-1])\nprint(len(commandes))\n",
+    "explication": [
+     "ligne 1 : la liste de 3 commandes",
+     "ligne 2 : [-1] = la dernière",
+     "ligne 3 : len compte les éléments"
+    ]
+   },
+   "defis": [
+    "Listes"
+   ]
+  },
+  {
+   "id": "l11",
+   "titre": "Remplir et parcourir une liste",
+   "duree": 12,
+   "comprendre": [
+    "Une liste peut grandir : liste.append(valeur) ajoute une valeur à la fin.",
+    "for x in liste: passe sur chaque élément, un par un : à chaque tour, x prend la valeur suivante.",
+    "C'est le for du niveau 1, mais sur une liste au lieu de range(...)."
+   ],
+   "schema": [
+    {
+     "etiquette": "ports.append(443)",
+     "valeur": "[22, 80] → [22, 80, 443]",
+     "note": "← ajouté à la fin"
+    },
+    {
+     "etiquette": "for p in ports:",
+     "valeur": "p = 22, puis 80, puis 443",
+     "note": "← un tour par élément"
+    }
+   ],
+   "mot": {
+    "q": "Comment ajouter une valeur à la fin d'une liste en Python ?",
+    "a": "liste.append(valeur)"
+   },
+   "regarder": {
+    "code": "ports = [22, 80]\nports.append(443)\nfor p in ports:\n    print(f\"Port {p} à tester\")\n",
+    "explication": "append ajoute 443 à la fin ; la boucle affiche une ligne par port."
+   },
+   "changer": {
+    "consigne": "Change le nom du serveur ajouté, puis lance.",
+    "code": "serveurs = [\"web\"]\nserveurs.append(\"⟦lab⟧\")\nfor s in serveurs:\n    print(s)\n",
+    "verif": {
+     "change": true
+    }
+   },
+   "completer": {
+    "consigne": "Complète pour ajouter « ssh ». Attendu : ['git', 'ssh']",
+    "code": "outils = [\"git\"]\noutils.___(\"ssh\")\nprint(outils)\n",
+    "sortie": "['git', 'ssh']",
+    "indice": "Le mot du jour de cette leçon.",
+    "erreurs": [
+     {
+      "si": "^(add|push)$",
+      "msg": "En Python, pour une liste, c'est append (push, c'est JavaScript)."
+     }
+    ]
+   },
+   "quiz": {
+    "question": "Combien de lignes affiche : for x in [1, 2, 3]: print(x) ?",
+    "choix": [
+     "1",
+     "3",
+     "Une erreur"
+    ],
+    "bon": 1,
+    "explication": "Un tour par élément : 3 éléments → 3 lignes."
+   },
+   "atoi": {
+    "consigne": "Pars d'une liste vide, ajoute « web », « bdd » et « lab » avec append, puis affiche-les un par ligne avec for.",
+    "depart": "serveurs = []\n# ✏️ 1) ajoute les 3 serveurs\n\n# ✏️ 2) affiche-les avec for\n",
+    "verif": {
+     "sortie": "web\nbdd\nlab",
+     "code": "append[\\s\\S]*for\\s"
+    },
+    "indices": [
+     "serveurs.append(\"web\") (et pareil pour les 2 autres)",
+     "for s in serveurs: puis, décalé, print(s)"
+    ],
+    "solution": "serveurs = []\nserveurs.append(\"web\")\nserveurs.append(\"bdd\")\nserveurs.append(\"lab\")\nfor s in serveurs:\n    print(s)\n",
+    "explication": [
+     "ligne 1 : une liste vide",
+     "lignes 2-4 : on ajoute à la fin",
+     "lignes 5-6 : un print par serveur"
+    ]
+   },
+   "defis": []
+  },
+  {
+   "id": "l12",
+   "titre": "Dictionnaires",
+   "duree": 12,
+   "comprendre": [
+    "Un dictionnaire range des paires clé → valeur, comme un annuaire : {22: \"ssh\", 80: \"http\"}.",
+    "On cherche avec la clé entre crochets : services[22] donne \"ssh\". Ici, pas de numéro de place : c'est la clé qui compte.",
+    "for cle, valeur in dico.items(): passe sur chaque paire."
+   ],
+   "schema": [
+    {
+     "etiquette": "services",
+     "valeur": "{ 22: \"ssh\", 80: \"http\" }",
+     "note": "← clé : valeur"
+    },
+    {
+     "etiquette": "services[22]",
+     "valeur": "\"ssh\"",
+     "note": "← on cherche par la clé"
+    }
+   ],
+   "mot": {
+    "q": "Dans un dictionnaire Python, comment lit-on la valeur de la clé 22 ?",
+    "a": "dico[22] : la clé entre crochets."
+   },
+   "regarder": {
+    "code": "services = {22: \"ssh\", 80: \"http\", 443: \"https\"}\nprint(services[22])\nfor port, nom in services.items():\n    print(port, \"=\", nom)\n",
+    "explication": "services[22] cherche la clé 22 ; .items() donne chaque paire port / nom."
+   },
+   "changer": {
+    "consigne": "Change la clé cherchée (22 ou 80), puis lance.",
+    "code": "services = {22: \"ssh\", 80: \"http\"}\nprint(services[⟦22⟧])\n",
+    "verif": {
+     "change": true
+    }
+   },
+   "completer": {
+    "consigne": "Complète pour afficher la ville de Sica. Attendu : Paris",
+    "code": "villes = {\"Sica\": \"Paris\", \"Moussa\": \"Lyon\"}\nprint(villes[___])\n",
+    "sortie": "Paris",
+    "indice": "La clé est un texte : entre guillemets.",
+    "erreurs": [
+     {
+      "si": "^Sica$",
+      "msg": "La clé est un texte : écris \"Sica\" avec les guillemets."
+     },
+     {
+      "si": "^0$",
+      "msg": "Pas de numéro dans un dictionnaire : on cherche par la clé, ici \"Sica\"."
+     }
+    ]
+   },
+   "quiz": {
+    "question": "d = {\"a\": 1, \"b\": 2} : que donne d[\"b\"] ?",
+    "choix": [
+     "1",
+     "2",
+     "\"b\""
+    ],
+    "bon": 1,
+    "explication": "La clé \"b\" est rangée avec la valeur 2."
+   },
+   "atoi": {
+    "consigne": "Crée un dictionnaire prénom → ville pour 3 personnes, puis affiche « <prénom> habite à <ville> » pour chacune avec une boucle.",
+    "depart": "# ✏️ 1) le dictionnaire\n\n# ✏️ 2) la boucle\n",
+    "verif": {
+     "code": "\\{[\\s\\S]*:[\\s\\S]*\\}[\\s\\S]*for\\s[\\s\\S]*items\\(",
+     "contient": "habite à",
+     "lignes": 3
+    },
+    "indices": [
+     "villes = {\"Sica\": \"Paris\", \"Awa\": \"Lyon\", \"Moussa\": \"Lille\"}",
+     "for prenom, ville in villes.items(): puis print(f\"{prenom} habite à {ville}\")"
+    ],
+    "solution": "villes = {\"Sica\": \"Paris\", \"Awa\": \"Lyon\", \"Moussa\": \"Lille\"}\nfor prenom, ville in villes.items():\n    print(f\"{prenom} habite à {ville}\")\n",
+    "explication": [
+     "ligne 1 : 3 paires prénom → ville",
+     "ligne 2 : .items() donne chaque paire",
+     "ligne 3 : la phrase avec une f-string"
+    ]
+   },
+   "defis": [
+    "Dictionnaires"
+   ]
+  },
+  {
+   "id": "l13",
+   "titre": "Fonctions",
+   "duree": 12,
+   "comprendre": [
+    "Une fonction, c'est un bout de code avec un nom, qu'on peut relancer autant de fois qu'on veut.",
+    "def nom(parametre): crée la fonction. Le code décalé dessous, c'est ce qu'elle fait.",
+    "Le paramètre est une boîte remplie au moment de l'appel : saluer(\"Sica\") met \"Sica\" dans prenom.",
+    "Créer une fonction ne lance rien : il faut l'appeler, avec son nom et des parenthèses."
+   ],
+   "schema": [
+    {
+     "etiquette": "def saluer(prenom):",
+     "valeur": "print(…)",
+     "note": "← on crée (rien ne se passe encore)"
+    },
+    {
+     "etiquette": "saluer(\"Sica\")",
+     "valeur": "prenom = \"Sica\"",
+     "note": "← on appelle : le code s'exécute"
+    }
+   ],
+   "mot": {
+    "q": "Quel mot sert à créer une fonction en Python ?",
+    "a": "def (de « define », définir)."
+   },
+   "regarder": {
+    "code": "def saluer(prenom):\n    print(f\"Bonjour {prenom} 👋\")\n\nsaluer(\"Sica\")\nsaluer(\"Moussa\")\n",
+    "explication": "Une seule fonction, appelée 2 fois avec 2 prénoms différents."
+   },
+   "changer": {
+    "consigne": "Change le prénom donné à la fonction, puis lance.",
+    "code": "def saluer(prenom):\n    print(f\"Bonjour {prenom} 👋\")\n\nsaluer(\"⟦Sica⟧\")\n",
+    "verif": {
+     "change": true
+    }
+   },
+   "completer": {
+    "consigne": "Complète pour créer la fonction. Attendu : Salut !",
+    "code": "___ dire_salut():\n    print(\"Salut !\")\n\ndire_salut()\n",
+    "sortie": "Salut !",
+    "indice": "Le mot du jour de cette leçon.",
+    "erreurs": [
+     {
+      "si": "^(function|func|fn)$",
+      "msg": "Ça, c'est dans d'autres langages : en Python, c'est def."
+     }
+    ]
+   },
+   "quiz": {
+    "question": "Que fait ce code ?  def f(): print(\"A\")  (et rien d'autre)",
+    "choix": [
+     "Il affiche A",
+     "Rien : la fonction n'est jamais appelée",
+     "Une erreur"
+    ],
+    "bon": 1,
+    "explication": "def crée la fonction, mais sans f() elle ne s'exécute pas."
+   },
+   "atoi": {
+    "consigne": "Crée une fonction alerte(message) qui affiche ⚠️ suivi du message, puis appelle-la 2 fois avec 2 messages différents.",
+    "depart": "# ✏️ 1) la fonction\n\n# ✏️ 2) deux appels\n",
+    "verif": {
+     "code": "def\\s+alerte\\(",
+     "contient": "⚠️",
+     "lignes": 2
+    },
+    "indices": [
+     "def alerte(message): puis, décalé : print(f\"⚠️ {message}\")",
+     "alerte(\"Disque presque plein\") puis un 2e appel"
+    ],
+    "solution": "def alerte(message):\n    print(f\"⚠️ {message}\")\n\nalerte(\"Disque presque plein\")\nalerte(\"Connexion SSH refusée\")\n",
+    "explication": [
+     "lignes 1-2 : la fonction et ce qu'elle fait",
+     "lignes 4-5 : deux appels, deux messages"
+    ]
+   },
+   "defis": [
+    "Fonctions"
+   ]
+  },
+  {
+   "id": "l14",
+   "titre": "Fonctions qui renvoient",
+   "duree": 12,
+   "comprendre": [
+    "print affiche, mais le résultat est perdu. return renvoie le résultat à celui qui a appelé la fonction.",
+    "On peut alors le ranger dans une variable, le réutiliser, le comparer…",
+    "Dès que Python lit return, il sort de la fonction."
+   ],
+   "schema": [
+    {
+     "etiquette": "def double(n):",
+     "valeur": "return n * 2",
+     "note": "← renvoie le résultat"
+    },
+    {
+     "etiquette": "x = double(5)",
+     "valeur": "x = 10",
+     "note": "← le résultat arrive dans x"
+    }
+   ],
+   "mot": {
+    "q": "À quoi sert return dans une fonction ?",
+    "a": "À renvoyer un résultat à celui qui appelle la fonction (pour le ranger dans une variable)."
+   },
+   "regarder": {
+    "code": "def total_heures(cours, duree):\n    return cours * duree\n\nh = total_heures(3, 2)\nprint(f\"{h} heures de cours\")\nprint(total_heures(5, 2) + h)\n",
+    "explication": "Le résultat (6) va dans h ; on peut même additionner deux appels (10 + 6)."
+   },
+   "changer": {
+    "consigne": "Change le nombre de cours, puis lance.",
+    "code": "def total_heures(cours, duree):\n    return cours * duree\n\nprint(total_heures(⟦3⟧, 2))\n",
+    "verif": {
+     "change": true
+    }
+   },
+   "completer": {
+    "consigne": "Complète pour que la fonction renvoie le carré. Attendu : 16",
+    "code": "def carre(n):\n    ___ n * n\n\nprint(carre(4))\n",
+    "sortie": "16",
+    "indice": "Le mot du jour de cette leçon.",
+    "erreurs": [
+     {
+      "si": "^print$",
+      "msg": "Avec print, la fonction affiche mais ne renvoie rien : il faut return."
+     }
+    ]
+   },
+   "quiz": {
+    "question": "def f(): return 5   puis   x = f()   : que vaut x ?",
+    "choix": [
+     "5",
+     "None",
+     "f"
+    ],
+    "bon": 0,
+    "explication": "return 5 renvoie 5, qui arrive dans x."
+   },
+   "atoi": {
+    "consigne": "Crée est_majeur(age) qui renvoie True si age >= 18, sinon False. Affiche le résultat pour 15 puis pour 20.",
+    "depart": "# ✏️ 1) la fonction (avec return)\n\n# ✏️ 2) affiche pour 15 et pour 20\n",
+    "verif": {
+     "sortie": "False\nTrue",
+     "code": "return"
+    },
+    "indices": [
+     "def est_majeur(age): puis, décalé : return age >= 18",
+     "print(est_majeur(15)) puis print(est_majeur(20))"
+    ],
+    "solution": "def est_majeur(age):\n    return age >= 18\n\nprint(est_majeur(15))\nprint(est_majeur(20))\n",
+    "explication": [
+     "ligne 2 : age >= 18 vaut déjà True ou False : on le renvoie",
+     "lignes 4-5 : on affiche ce qui est renvoyé"
+    ]
+   },
+   "defis": []
+  },
+  {
+   "id": "l15",
+   "titre": "Lire et écrire un fichier",
+   "duree": 12,
+   "comprendre": [
+    "Un programme oublie tout quand il s'arrête. Pour garder des données, on les écrit dans un fichier.",
+    "with open(\"notes.txt\", \"w\") as f: ouvre le fichier pour écrire. \"w\" efface d'abord, \"a\" ajoute à la fin. Le fichier se referme tout seul à la fin du bloc.",
+    "Sans lettre, on lit : for ligne in f: lit ligne par ligne, f.read() lit tout, f.readlines() donne la liste des lignes. .strip() enlève le retour à la ligne.",
+    "\\n dans un texte = « retour à la ligne »."
+   ],
+   "schema": [
+    {
+     "etiquette": "open(\"f.txt\", \"w\")",
+     "valeur": "écrire",
+     "note": "← efface d'abord"
+    },
+    {
+     "etiquette": "open(\"f.txt\", \"a\")",
+     "valeur": "ajouter",
+     "note": "← à la fin, sans effacer"
+    },
+    {
+     "etiquette": "open(\"f.txt\")",
+     "valeur": "lire",
+     "note": ""
+    }
+   ],
+   "mot": {
+    "q": "Que fait le mode \"a\" dans open(fichier, \"a\") ?",
+    "a": "Il ajoute à la fin du fichier, sans effacer ce qu'il y a déjà."
+   },
+   "regarder": {
+    "code": "with open(\"notes.txt\", \"w\") as f:\n    f.write(\"ssh\\n\")\n    f.write(\"nginx\\n\")\n\nwith open(\"notes.txt\") as f:\n    for ligne in f:\n        print(ligne.strip())\n",
+    "explication": "On écrit 2 lignes (\\n = retour à la ligne), puis on relit le fichier ligne par ligne."
+   },
+   "changer": {
+    "consigne": "Change le texte écrit dans le fichier, puis lance.",
+    "code": "with open(\"notes.txt\", \"w\") as f:\n    f.write(\"⟦ssh⟧\\n\")\n\nwith open(\"notes.txt\") as f:\n    print(f.read())\n",
+    "verif": {
+     "change": true
+    }
+   },
+   "completer": {
+    "consigne": "Complète pour ouvrir le fichier en ajout (sans effacer). Attendu : a puis b",
+    "code": "with open(\"log.txt\", \"w\") as f:\n    f.write(\"a\\n\")\nwith open(\"log.txt\", ___) as f:\n    f.write(\"b\\n\")\nwith open(\"log.txt\") as f:\n    print(f.read().strip())\n",
+    "sortie": "a\nb",
+    "indice": "La lettre du mot du jour, entre guillemets.",
+    "erreurs": [
+     {
+      "si": "^\"w\"$",
+      "msg": "\"w\" efface tout avant d'écrire : on perdrait « a ». Il faut le mode ajout."
+     },
+     {
+      "si": "^a$",
+      "msg": "Le mode est un texte : \"a\" avec les guillemets."
+     }
+    ]
+   },
+   "quiz": {
+    "question": "Tu ouvres un fichier existant avec \"w\" puis tu écris. Que devient l'ancien contenu ?",
+    "choix": [
+     "Il est gardé",
+     "Il est effacé",
+     "Une erreur"
+    ],
+    "bon": 1,
+    "explication": "\"w\" repart d'un fichier vide. Pour garder, c'est \"a\"."
+   },
+   "atoi": {
+    "consigne": "Écris 3 tâches dans todo.txt, puis relis le fichier en numérotant les lignes : 1. …, 2. …, 3. …",
+    "depart": "# ✏️ 1) écrire les 3 tâches\n\n# ✏️ 2) relire en numérotant\n",
+    "verif": {
+     "code": "open\\([\\s\\S]*write[\\s\\S]*open\\(",
+     "contient": "3. ",
+     "lignes": 3
+    },
+    "indices": [
+     "with open(\"todo.txt\", \"w\") as f: puis f.write(\"réviser Linux\\n\") (×3)",
+     "n = 1, puis for ligne in f: print(f\"{n}. {ligne.strip()}\") et n = n + 1"
+    ],
+    "solution": "with open(\"todo.txt\", \"w\") as f:\n    f.write(\"réviser Linux\\n\")\n    f.write(\"finir Bandit\\n\")\n    f.write(\"lancer le lab\\n\")\n\nn = 1\nwith open(\"todo.txt\") as f:\n    for ligne in f:\n        print(f\"{n}. {ligne.strip()}\")\n        n = n + 1\n",
+    "explication": [
+     "lignes 1-4 : on écrit 3 lignes",
+     "ligne 6 : un compteur qui commence à 1",
+     "lignes 7-10 : on relit, on affiche le numéro, puis on l'augmente"
+    ]
+   },
+   "defis": [
+    "Fichiers"
+   ]
+  },
+  {
+   "id": "l16",
+   "titre": "Gérer les erreurs",
+   "duree": 12,
+   "comprendre": [
+    "Quand quelque chose rate (du texte au lieu d'un nombre, un fichier absent…), Python s'arrête avec une erreur.",
+    "try: essaie un bloc de code. Si une erreur arrive, Python saute dans except: au lieu de planter.",
+    "On peut viser une erreur précise : except ValueError (mauvaise valeur), except FileNotFoundError (fichier absent)."
+   ],
+   "schema": [
+    {
+     "etiquette": "try:",
+     "valeur": "int(\"abc\")",
+     "note": "← ça rate…"
+    },
+    {
+     "etiquette": "except ValueError:",
+     "valeur": "print(\"Pas un nombre\")",
+     "note": "← …on rattrape au lieu de planter"
+    }
+   ],
+   "mot": {
+    "q": "En Python, quel bloc rattrape une erreur au lieu de planter ?",
+    "a": "try: … except: … (try essaie, except rattrape)."
+   },
+   "regarder": {
+    "code": "try:\n    port = int(\"abc\")\n    print(\"Port :\", port)\nexcept ValueError:\n    print(\"Ce n'est pas un nombre\")\nprint(\"Le programme continue ✔\")\n",
+    "explication": "int(\"abc\") rate → on saute dans except, et le programme ne plante pas."
+   },
+   "changer": {
+    "consigne": "Remplace abc par un nombre (par exemple 41), puis lance.",
+    "code": "texte = \"⟦abc⟧\"\ntry:\n    print(int(texte) + 1)\nexcept ValueError:\n    print(\"Ce n'est pas un nombre\")\n",
+    "verif": {
+     "change": true
+    }
+   },
+   "completer": {
+    "consigne": "Complète pour rattraper le fichier absent. Attendu : Fichier introuvable",
+    "code": "try:\n    open(\"absent.txt\")\n___ FileNotFoundError:\n    print(\"Fichier introuvable\")\n",
+    "sortie": "Fichier introuvable",
+    "indice": "Le mot qui rattrape, juste après try.",
+    "erreurs": [
+     {
+      "si": "^catch$",
+      "msg": "catch, c'est JavaScript : en Python, c'est except."
+     }
+    ]
+   },
+   "quiz": {
+    "question": "Si rien ne rate dans le bloc try, le bloc except…",
+    "choix": [
+     "s'exécute quand même",
+     "ne s'exécute pas",
+     "fait une erreur"
+    ],
+    "bon": 1,
+    "explication": "except ne sert que s'il y a une erreur."
+   },
+   "atoi": {
+    "consigne": "Demande un âge avec input. Si ce n'est pas un nombre, affiche « Tape un nombre » au lieu de planter. (Saisie de test : vingt)",
+    "depart": "# ✏️ try / except autour de int(input(...))\n",
+    "saisie": "vingt\n",
+    "verif": {
+     "code": "try:[\\s\\S]*except",
+     "contient": "Tape un nombre"
+    },
+    "indices": [
+     "try: puis, décalé : age = int(input(\"Âge ? \"))",
+     "except ValueError: puis, décalé : print(\"Tape un nombre\")"
+    ],
+    "solution": "try:\n    age = int(input(\"Âge ? \"))\n    print(f\"Tu as {age} ans\")\nexcept ValueError:\n    print(\"Tape un nombre\")\n",
+    "explication": [
+     "lignes 1-3 : on essaie de lire un nombre",
+     "lignes 4-5 : « vingt » n'est pas un nombre → un message au lieu de planter"
+    ]
+   },
+   "defis": [
+    "Erreurs"
+   ]
+  },
+  {
+   "id": "l17",
+   "titre": "JSON : lire une config",
+   "duree": 12,
+   "comprendre": [
+    "JSON est un format de texte pour ranger des données : les configs de beaucoup d'outils (et de tes scripts Sica) sont en JSON.",
+    "Il ressemble à un dictionnaire Python : {\"serveur\": \"lab\", \"port\": 22}. Attention : en JSON, les textes sont toujours entre guillemets doubles.",
+    "import json, puis json.loads(texte) transforme le texte en dictionnaire. json.load(f) fait pareil depuis un fichier ouvert, et json.dumps(dico) fait l'inverse."
+   ],
+   "schema": [
+    {
+     "etiquette": "texte JSON",
+     "valeur": "'{\"port\": 22}'",
+     "note": "← du texte"
+    },
+    {
+     "etiquette": "json.loads(…)",
+     "valeur": "{\"port\": 22}",
+     "note": "← un vrai dictionnaire Python"
+    }
+   ],
+   "mot": {
+    "q": "Quelle fonction transforme un texte JSON en dictionnaire Python ?",
+    "a": "json.loads(texte) (ou json.load(f) pour un fichier ouvert)."
+   },
+   "regarder": {
+    "code": "import json\n\ntexte = '{\"serveur\": \"lab\", \"port\": 22, \"outils\": [\"git\", \"nmap\"]}'\nconfig = json.loads(texte)\nprint(config[\"serveur\"], config[\"port\"])\nprint(config[\"outils\"][0])\n",
+    "explication": "Après json.loads, on lit la config comme un dictionnaire, et la liste dedans comme une liste."
+   },
+   "changer": {
+    "consigne": "Change le nom du serveur dans le texte JSON, puis lance.",
+    "code": "import json\nconfig = json.loads('{\"serveur\": \"⟦lab⟧\", \"port\": 22}')\nprint(config[\"serveur\"])\n",
+    "verif": {
+     "change": true
+    }
+   },
+   "completer": {
+    "consigne": "Complète pour lire le port. Attendu : 22",
+    "code": "import json\nconfig = json.loads('{\"port\": 22}')\nprint(config[___])\n",
+    "sortie": "22",
+    "indice": "La clé, entre guillemets.",
+    "erreurs": [
+     {
+      "si": "^port$",
+      "msg": "La clé est un texte : \"port\" avec les guillemets."
+     }
+    ]
+   },
+   "quiz": {
+    "question": "En JSON, les textes s'écrivent entre…",
+    "choix": [
+     "guillemets simples ' '",
+     "guillemets doubles \" \"",
+     "les deux marchent"
+    ],
+    "bon": 1,
+    "explication": "JSON n'accepte que les guillemets doubles. C'est pour ça qu'en Python on entoure tout le texte JSON avec des ' '."
+   },
+   "atoi": {
+    "consigne": "Avec la config JSON donnée, affiche : Sica utilise nmap, git",
+    "depart": "import json\ntexte = '{\"prenom\": \"Sica\", \"outils\": [\"nmap\", \"git\"]}'\n# ✏️ 1) json.loads\n\n# ✏️ 2) la phrase\n",
+    "verif": {
+     "code": "json\\.loads",
+     "contient": "Sica utilise nmap, git"
+    },
+    "indices": [
+     "config = json.loads(texte)",
+     "outils = config[\"outils\"] puis outils[0] et outils[1] dans une f-string"
+    ],
+    "solution": "import json\ntexte = '{\"prenom\": \"Sica\", \"outils\": [\"nmap\", \"git\"]}'\nconfig = json.loads(texte)\noutils = config[\"outils\"]\nprint(f\"{config['prenom']} utilise {outils[0]}, {outils[1]}\")\n",
+    "explication": [
+     "ligne 3 : le texte devient un dictionnaire",
+     "ligne 4 : la liste des outils",
+     "ligne 5 : la phrase (dans la f-string, la clé prend des ' ' pour ne pas couper les \" \")"
+    ]
+   },
+   "defis": []
+  },
+  {
+   "id": "l18",
+   "titre": "Lancer une commande",
+   "duree": 12,
+   "comprendre": [
+    "Python peut lancer des commandes Linux, comme dans un terminal : c'est le cœur de l'automatisation (DevOps).",
+    "import subprocess, puis subprocess.run([\"commande\", \"option\"], capture_output=True, text=True).",
+    "La commande et chacune de ses options vont dans une liste. Ce qu'elle affiche arrive dans r.stdout, et r.returncode vaut 0 si tout s'est bien passé."
+   ],
+   "schema": [
+    {
+     "etiquette": "subprocess.run([\"ls\", \"-l\"], …)",
+     "valeur": "lance ls -l",
+     "note": ""
+    },
+    {
+     "etiquette": "r.stdout",
+     "valeur": "ce que ls a affiché",
+     "note": "← du texte à réutiliser"
+    }
+   ],
+   "mot": {
+    "q": "Avec subprocess.run, où trouve-t-on ce que la commande a affiché ?",
+    "a": "Dans r.stdout (avec capture_output=True et text=True)."
+   },
+   "regarder": {
+    "code": "import subprocess\n\nr = subprocess.run([\"whoami\"], capture_output=True, text=True)\nprint(\"Je suis :\", r.stdout.strip())\nprint(\"Code retour :\", r.returncode)\n",
+    "explication": "whoami tourne comme dans un terminal ; Python récupère son texte et son code retour (0 = tout va bien)."
+   },
+   "changer": {
+    "consigne": "Remplace whoami par une autre commande sans option (date, pwd, hostname), puis lance.",
+    "code": "import subprocess\nr = subprocess.run([\"⟦whoami⟧\"], capture_output=True, text=True)\nprint(r.stdout.strip())\n",
+    "verif": {
+     "change": true
+    }
+   },
+   "completer": {
+    "consigne": "Complète pour récupérer le texte affiché par echo. Attendu : bonjour",
+    "code": "import subprocess\nr = subprocess.run([\"echo\", \"bonjour\"], capture_output=True, text=True)\nprint(r.___.strip())\n",
+    "sortie": "bonjour",
+    "indice": "La sortie standard (en anglais : standard output).",
+    "erreurs": [
+     {
+      "si": "^(output|out)$",
+      "msg": "Presque : la sortie s'appelle stdout (standard output)."
+     }
+    ]
+   },
+   "quiz": {
+    "question": "Pourquoi écrire [\"ls\", \"-l\"] et pas \"ls -l\" ?",
+    "choix": [
+     "C'est plus joli",
+     "La commande et chaque option vont chacune dans la liste",
+     "Ça ne change rien"
+    ],
+    "bon": 1,
+    "explication": "subprocess.run attend une liste : le programme, puis chaque option séparément."
+   },
+   "atoi": {
+    "consigne": "Lance la commande date et affiche « Il est : <résultat> ».",
+    "depart": "import subprocess\n# ✏️ lance date et affiche le résultat\n",
+    "verif": {
+     "code": "subprocess\\.run\\(\\s*\\[\\s*[\"']date",
+     "contient": "Il est :"
+    },
+    "indices": [
+     "r = subprocess.run([\"date\"], capture_output=True, text=True)",
+     "print(\"Il est :\", r.stdout.strip())"
+    ],
+    "solution": "import subprocess\nr = subprocess.run([\"date\"], capture_output=True, text=True)\nprint(\"Il est :\", r.stdout.strip())\n",
+    "explication": [
+     "ligne 2 : on lance date et on récupère son texte",
+     "ligne 3 : on l'affiche dans la phrase"
+    ]
+   },
+   "defis": []
+  },
+  {
+   "id": "l19",
+   "titre": "🎓 Mini-projet : analyseur de logs SSH",
+   "duree": 20,
+   "comprendre": [
+    "Sur un serveur Linux, chaque tentative de connexion SSH est notée dans /var/log/auth.log.",
+    "Une ligne « Failed password … from 203.0.113.7 » = quelqu'un a raté son mot de passe depuis cette adresse IP. Beaucoup d'échecs depuis la même IP = sans doute une attaque par force brute.",
+    "ligne.split() coupe une ligne en mots (une liste). L'IP est le mot juste après « from » : mots[mots.index(\"from\") + 1].",
+    "compte.get(ip, 0) donne le nombre déjà compté pour cette IP, ou 0 si elle est nouvelle.",
+    "Le programme : lire les lignes (fichier), garder les « Failed password » (if … in …), compter par IP (dictionnaire), afficher (fonctions)."
+   ],
+   "schema": [
+    {
+     "etiquette": "une ligne",
+     "valeur": "… Failed password for root from 203.0.113.7 port 52211 ssh2",
+     "note": ""
+    },
+    {
+     "etiquette": "ligne.split()",
+     "valeur": "[…, \"from\", \"203.0.113.7\", \"port\", …]",
+     "note": "← l'IP suit « from »"
+    },
+    {
+     "etiquette": "compte",
+     "valeur": "{\"203.0.113.7\": 5, \"198.51.100.2\": 2}",
+     "note": "← IP → nombre d'échecs"
+    }
+   ],
+   "mot": {
+    "q": "Dans auth.log, que signale une ligne « Failed password » ?",
+    "a": "Une connexion SSH ratée (mauvais mot de passe). Beaucoup depuis la même IP = force brute."
+   },
+   "regarder": {
+    "code": "ligne = \"Nov 14 04:02:11 lab sshd[812]: Failed password for root from 203.0.113.7 port 52211 ssh2\"\nmots = ligne.split()\ni = mots.index(\"from\")\nprint(\"IP :\", mots[i + 1])\nprint(\"Échec ?\", \"Failed password\" in ligne)\n",
+    "explication": ".split() coupe la ligne en mots ; l'IP est le mot juste après « from » ; « in » teste si un texte est dedans."
+   },
+   "changer": {
+    "consigne": "Change la 2e adresse (mets 1.1.1.1 pour voir son compteur monter), puis lance.",
+    "code": "compte = {}\nfor ip in [\"1.1.1.1\", \"⟦2.2.2.2⟧\", \"1.1.1.1\"]:\n    compte[ip] = compte.get(ip, 0) + 1\nprint(compte)\n",
+    "verif": {
+     "change": true
+    }
+   },
+   "completer": {
+    "consigne": "Complète pour ne compter que les échecs. Attendu : 2",
+    "code": "lignes = [\"Failed password from 1.1.1.1\", \"Accepted password from 2.2.2.2\", \"Failed password from 1.1.1.1\"]\nechecs = 0\nfor l in lignes:\n    if \"Failed password\" ___ l:\n        echecs = echecs + 1\nprint(echecs)\n",
+    "sortie": "2",
+    "indice": "Le petit mot qui teste si un texte est dedans.",
+    "erreurs": [
+     {
+      "si": "^==$",
+      "msg": "== compare la ligne entière. Pour « contient », c'est in."
+     }
+    ]
+   },
+   "quiz": {
+    "question": "Pourquoi un dictionnaire pour compter les échecs ?",
+    "choix": [
+     "Pour trier les lignes",
+     "Pour associer chaque IP à son nombre d'échecs",
+     "Parce que les listes refusent les IP"
+    ],
+    "bon": 1,
+    "explication": "Clé = IP, valeur = nombre d'échecs : on retrouve tout de suite le compteur d'une IP."
+   },
+   "atoi": {
+    "consigne": "Ton analyseur, en 3 fonctions : lire_log() renvoie les lignes de auth.log ; compter(lignes) renvoie un dictionnaire IP → nombre de « Failed password » ; afficher(compte) affiche « IP : nombre », avec « ⚠️ suspecte » à partir de 3. Attendu : 203.0.113.7 : 5 ⚠️ suspecte, puis 198.51.100.2 : 2",
+    "depart": "LOG = \"\"\"Nov 14 04:01:02 lab sshd[801]: Failed password for root from 203.0.113.7 port 51000 ssh2\nNov 14 04:01:05 lab sshd[801]: Failed password for root from 203.0.113.7 port 51002 ssh2\nNov 14 04:01:09 lab sshd[803]: Accepted publickey for sica from 192.168.122.1 port 40022 ssh2\nNov 14 04:01:11 lab sshd[805]: Failed password for admin from 198.51.100.2 port 33010 ssh2\nNov 14 04:01:14 lab sshd[801]: Failed password for root from 203.0.113.7 port 51004 ssh2\nNov 14 04:01:20 lab sshd[807]: Failed password for invalid user test from 203.0.113.7 port 51010 ssh2\nNov 14 04:01:31 lab sshd[805]: Failed password for admin from 198.51.100.2 port 33012 ssh2\nNov 14 04:01:40 lab sshd[809]: Failed password for root from 203.0.113.7 port 51020 ssh2\n\"\"\"\nwith open(\"auth.log\", \"w\") as f:\n    f.write(LOG)\n\n# ✏️ 1) def lire_log(): ouvre auth.log, renvoie la liste des lignes\n\n# ✏️ 2) def compter(lignes): dictionnaire IP → nombre de « Failed password »\n\n# ✏️ 3) def afficher(compte): « IP : nombre », + « ⚠️ suspecte » si 3 ou plus\n\n# ✏️ 4) lance tout : afficher(compter(lire_log()))\n",
+    "verif": {
+     "sortie": "203.0.113.7 : 5 ⚠️ suspecte\n198.51.100.2 : 2",
+     "code": "def\\s+lire_log[\\s\\S]*def\\s+compter[\\s\\S]*def\\s+afficher"
+    },
+    "indices": [
+     "lire_log : with open(\"auth.log\") as f: puis return f.readlines()",
+     "compter : compte = {} ; pour chaque ligne qui contient \"Failed password\" : mots = ligne.split(), ip = mots[mots.index(\"from\") + 1], compte[ip] = compte.get(ip, 0) + 1 ; à la fin return compte",
+     "afficher : for ip, n in compte.items(): puis if n >= 3: print(f\"{ip} : {n} ⚠️ suspecte\") else: print(f\"{ip} : {n}\")"
+    ],
+    "solution": "LOG = \"\"\"Nov 14 04:01:02 lab sshd[801]: Failed password for root from 203.0.113.7 port 51000 ssh2\nNov 14 04:01:05 lab sshd[801]: Failed password for root from 203.0.113.7 port 51002 ssh2\nNov 14 04:01:09 lab sshd[803]: Accepted publickey for sica from 192.168.122.1 port 40022 ssh2\nNov 14 04:01:11 lab sshd[805]: Failed password for admin from 198.51.100.2 port 33010 ssh2\nNov 14 04:01:14 lab sshd[801]: Failed password for root from 203.0.113.7 port 51004 ssh2\nNov 14 04:01:20 lab sshd[807]: Failed password for invalid user test from 203.0.113.7 port 51010 ssh2\nNov 14 04:01:31 lab sshd[805]: Failed password for admin from 198.51.100.2 port 33012 ssh2\nNov 14 04:01:40 lab sshd[809]: Failed password for root from 203.0.113.7 port 51020 ssh2\n\"\"\"\nwith open(\"auth.log\", \"w\") as f:\n    f.write(LOG)\n\ndef lire_log():\n    with open(\"auth.log\") as f:\n        return f.readlines()\n\ndef compter(lignes):\n    compte = {}\n    for ligne in lignes:\n        if \"Failed password\" in ligne:\n            mots = ligne.split()\n            ip = mots[mots.index(\"from\") + 1]\n            compte[ip] = compte.get(ip, 0) + 1\n    return compte\n\ndef afficher(compte):\n    for ip, n in compte.items():\n        if n >= 3:\n            print(f\"{ip} : {n} ⚠️ suspecte\")\n        else:\n            print(f\"{ip} : {n}\")\n\nafficher(compter(lire_log()))\n",
+    "explication": [
+     "lignes 1-3 : on écrit l'extrait de log dans auth.log (comme sur un vrai serveur)",
+     "lire_log : renvoie la liste des lignes du fichier",
+     "compter : garde les « Failed password », trouve l'IP après « from », ajoute 1 à son compteur",
+     "afficher : une ligne par IP, ⚠️ à partir de 3 échecs",
+     "dernière ligne : on enchaîne les 3 fonctions",
+     "dans la vraie vie : même script sur /var/log/auth.log de ton serveur lab (étape 7 du DevOps)"
+    ]
+   },
+   "defis": [
+    "Cyber/réseau"
+   ]
+  }
+ ]
+}

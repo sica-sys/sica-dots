@@ -11,7 +11,7 @@ clip() {
   shader crt-blue; titre "Shader « CRT bleu »" "comme un vieil écran" 2.2; sleep 4
   shader ""; ferme_kits
   titre "Plusieurs dispositions de page" "les fenêtres se rangent toutes seules" 3
-  kit btop sh -c 'btop || htop || top'; kit cava cava; kit fetch; kit nvim nvim; sleep 2.5
+  kit btop sh -c '"$HOME/.config/hypr/UserScripts/bin/btop" || btop || htop || top'; kit cava cava; kit fetch; kit nvim nvim; sleep 2.5
   disposition dwindle;   titre "Dwindle" "chaque fenêtre coupe l'espace en deux" 2.2; sleep 5
   disposition master;    titre "Master" "une grande à gauche, les autres empilées" 2.2; sleep 5
   disposition scrolling; titre "Scrolling" "les fenêtres défilent comme un ruban" 2.2; sleep 2

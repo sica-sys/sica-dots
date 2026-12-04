@@ -54,7 +54,9 @@ hl.config({
       ignore_opacity = true,
       special = true,
       popups = true,
+      variant = "drops",          -- 29/10 : flou « gouttes de pluie » (autres : glass, acrylic, heat_shimmer, aurora, haze, ripple, water, fluid_jar)
     },
+    wobble = { enabled = true },  -- 29/10 : fenêtres qui ondulent quand on les déplace
   },
 })
 
@@ -75,6 +77,18 @@ hl.config({
 -- réappliqués après les valeurs ci-dessus, à chaque chargement de la config et à chaque changement de fond (Wallust)
 do
   local f = io.open((os.getenv("HOME") or "") .. "/.local/state/deco-memo.lua", "r")
+  if f then
+    local code = f:read("*a"); f:close()
+    local chunk = code and load(code)
+    local ok, m = false, nil
+    if chunk then ok, m = pcall(chunk) end
+    if ok and type(m) == "table" and hl and hl.config then pcall(hl.config, { decoration = m }) end
+  end
+end
+
+-- 🪄 effets (gouttes, wobble, glow, flou de mouvement) choisis dans le menu Effets : réappliqués après les valeurs ci-dessus
+do
+  local f = io.open((os.getenv("HOME") or "") .. "/.local/state/effets-memo.lua", "r")
   if f then
     local code = f:read("*a"); f:close()
     local chunk = code and load(code)

@@ -79,8 +79,7 @@ local app_binds = {
   { "SUPER", "T", "$HOME/.config/hypr/scripts/ThemeChanger.sh", "Global theme switcher using Wallust" },
   { "SUPER", "H", "$HOME/.config/hypr/scripts/KeyHints.sh", "help / cheat sheet" },
   { "SUPER ALT", "R", "$HOME/.config/hypr/scripts/Refresh.sh", "refresh bar and menus" },
-  { "SUPER ALT", "E", "$HOME/.config/hypr/scripts/RofiEmoji.sh", "emoji menu" },
-  { "SUPER", "S", "$HOME/.config/hypr/scripts/RofiSearch.sh", "web search" },
+  { "SUPER ALT", "E", "$HOME/.config/hypr/scripts/RofiEmoji.sh", "emoji menu" },  { "SUPER", "S", "$HOME/.config/hypr/scripts/RofiSearch.sh", "web search" },
   {
     "SUPER CTRL",
     "S",
@@ -91,7 +90,6 @@ local app_binds = {
   { "SUPER SHIFT", "G", "$HOME/.config/hypr/scripts/GameMode.sh", "toggle game mode" },
   { "SUPER ALT", "L", "$HOME/.config/hypr/scripts/ChangeLayout.sh toggle", "toggle layouts" },
   { "SUPER ALT", "V", "$HOME/.config/hypr/scripts/ClipManager.sh", "clipboard manager" },
-  { "CTRL ALT", "D", "$HOME/.config/hypr/scripts/Dock.sh", "toggle dock" },
   { "SUPER CTRL", "R", "$HOME/.config/hypr/scripts/RofiThemeSelector.sh", "rofi theme selector" },
   {
     "SUPER CTRL SHIFT",
@@ -158,7 +156,7 @@ local app_binds = {
   { "SUPER", "N", "$HOME/.config/hypr/scripts/Hyprsunset.sh toggle", "Toggle Hyprsunset - night light" },
   { "SUPER SHIFT", "M", "$HOME/.config/hypr/UserScripts/RofiBeats.sh", "online music" },
   { "SUPER", "W", "$HOME/.config/hypr/UserScripts/WallCarousel.py", "select wallpaper" },
-  { "SUPER SHIFT", "W", "/home/hote/.config/hypr/UserScripts/EffetsPlus.sh", "wallpaper effects" },
+  { "SUPER SHIFT", "W", "$HOME/.config/hypr/UserScripts/EffetsPlus.sh", "wallpaper effects" },
   { "CTRL ALT", "W", "$HOME/.config/hypr/scripts/WallpaperRandom.sh", "random wallpaper" },
   { "SUPER SHIFT", "K", "$HOME/.config/hypr/scripts/KeyBinds.sh", "search keybinds" },
   { "SUPER SHIFT", "A", "$HOME/.config/hypr/scripts/Animations.sh", "animations menu" },
@@ -220,9 +218,9 @@ end
 -- end
 
 -- Manual example actions not currently active in this config.
--- hl.bind("SUPER + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }), { description = "fenêtre en plein écran" })
--- hl.bind("ALT + SPACE", hl.dsp.window.float({ action = "toggle" }), { description = "activer/désactiver le mode flottant" })
--- hl.bind("CTRL + ALT + return", hl.dsp.exec_cmd("uwsm-app -- kitty"), { description = "terminal Kitty" })
+-- hl.bind("SUPER + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }), { description = "Fullscreen Window" })
+-- hl.bind("ALT + SPACE", hl.dsp.window.float({ action = "toggle" }), { description = "Toggle floating" })
+-- hl.bind("CTRL + ALT + return", hl.dsp.exec_cmd("uwsm-app -- kitty"), { description = "Kitty terminal" })
 -- hl.bind(
 --   "CTRL + ALT + SHIFT + return",
 --   hl.dsp.exec_cmd([[uwsm-app -- xdg-terminal-exec --dir="$(omarchy-cmd-terminal-cwd)" tmux new]]),
@@ -230,118 +228,118 @@ end
 -- )
 
 -- Section: Window/session controls
-bind("SUPER SHIFT", "F", dispatch("fullscreen", ""), { description = "plein écran" })
-bind("SUPER", "F", dispatch("fullscreen", "1"), { description = "maximiser la fenêtre" })
-bind("SUPER", "SPACE", dispatch("togglefloating", ""), { description = "rendre la fenêtre actuelle flottante" })
-bind("SUPER CTRL", "O", dispatch("setprop", "active opaque toggle"), { description = "activer/désactiver l'opacité de la fenêtre active" })
+bind("SUPER SHIFT", "F", dispatch("fullscreen", ""), { description = "fullscreen" })
+bind("SUPER", "F", dispatch("fullscreen", "1"), { description = "maximize window" })
+bind("SUPER", "SPACE", dispatch("togglefloating", ""), { description = "Float current window" })
+bind("SUPER CTRL", "O", dispatch("setprop", "active opaque toggle"), { description = "toggle active window opacity" })
 bind(
   "ALT",
   "Shift_L",
   exec_cmd("$HOME/.config/hypr/scripts/KeyboardLayout.sh switch"),
-  { description = "changer globalement la disposition du clavier", locked = true }
+  { description = "switch keyboard layout globally", locked = true }
 )
 bind(
   "ALT",
   "Shift_R",
   exec_cmd("$HOME/.config/hypr/scripts/KeyboardLayout.sh switch"),
-  { description = "changer globalement la disposition du clavier (Shift droit)", locked = true }
+  { description = "switch keyboard layout globally (right shift)", locked = true }
 )
 bind(
   "SHIFT",
   "Alt_L",
   exec_cmd("$HOME/.config/hypr/scripts/Tak0-Per-Window-Switch.sh"),
-  { description = "changer la disposition du clavier par fenêtre", locked = true }
+  { description = "switch keyboard layout per-window", locked = true }
 )
 bind(
   "SHIFT",
   "Alt_R",
   exec_cmd("$HOME/.config/hypr/scripts/Tak0-Per-Window-Switch.sh"),
-  { description = "changer la disposition du clavier par fenêtre (Alt droit)", locked = true }
+  { description = "switch keyboard layout per-window (right alt)", locked = true }
 )
 bind(
   "SUPER CTRL",
   "F9",
   dispatch("movecurrentworkspacetomonitor", "l"),
-  { description = "déplacer l'espace vers l'écran de gauche" }
+  { description = "move workspace to left monitor" }
 )
 bind(
   "SUPER CTRL",
   "F10",
   dispatch("movecurrentworkspacetomonitor", "r"),
-  { description = "déplacer l'espace vers l'écran de droite" }
+  { description = "move workspace to right monitor" }
 )
 bind(
   "SUPER CTRL",
   "F11",
   dispatch("movecurrentworkspacetomonitor", "u"),
-  { description = "déplacer l'espace vers l'écran du haut" }
+  { description = "move workspace to up monitor" }
 )
 bind(
   "SUPER CTRL",
   "F12",
   dispatch("movecurrentworkspacetomonitor", "d"),
-  { description = "déplacer l'espace vers l'écran du bas" }
+  { description = "move workspace to down monitor" }
 )
-bind("CTRL ALT", "Delete", exec_cmd("$HOME/.config/hypr/scripts/Logout.sh"), { description = "quitter Hyprland" })
-bind("SUPER", "Q", dispatch("killactive", ""), { description = "fermer la fenêtre active" })
+bind("CTRL ALT", "Delete", exec_cmd("$HOME/.config/hypr/scripts/Logout.sh"), { description = "exit Hyprland" })
+bind("SUPER", "Q", dispatch("killactive", ""), { description = "close active window" })
 bind(
   "SUPER SHIFT",
   "Q",
   exec_cmd("$HOME/.config/hypr/scripts/KillActiveProcess.sh"),
-  { description = "terminer le processus actif" }
+  { description = "Terminate active process" }
 )
-bind("CTRL ALT", "L", exec_cmd("$HOME/.config/hypr/scripts/LockScreen.sh"), { description = "verrouiller l'écran" })
-bind("CTRL ALT", "P", exec_cmd("$HOME/.config/hypr/scripts/Wlogout.sh"), { description = "menu d'alimentation" })
-bind("SUPER SHIFT", "N", exec_cmd("swaync-client -t -sw"), { description = "panneau de notifications" })
+bind("CTRL ALT", "L", exec_cmd("$HOME/.config/hypr/scripts/LockScreen.sh"), { description = "lock screen" })
+bind("CTRL ALT", "P", exec_cmd("$HOME/.config/hypr/scripts/Wlogout.sh"), { description = "powermenu" })
+bind("SUPER SHIFT", "N", exec_cmd("swaync-client -t -sw"), { description = "notification panel" })
 bind(
   "SUPER SHIFT",
   "E",
   exec_cmd("$HOME/.config/hypr/scripts/Kool_Quick_Settings.sh"),
-  { description = "menu des paramètres rapides" }
+  { description = "Quick settings menu" }
 )
 
 -- Section: Layout and tiling controls
-bind("SUPER CTRL", "D", dispatch("layoutmsg", "removemaster"), { description = "supprimer le master" })
-bind("SUPER", "I", dispatch("layoutmsg", "addmaster"), { description = "ajouter le master" })
+bind("SUPER CTRL", "D", dispatch("layoutmsg", "removemaster"), { description = "remove master" })
+bind("SUPER", "I", dispatch("layoutmsg", "addmaster"), { description = "add master" })
 bind(
   "SUPER",
   "j",
   exec_cmd("$HOME/.config/hypr/scripts/LayoutKeybindDispatch.sh cycle-next"),
-  { description = "suivant (selon le layout)" }
+  { description = "cycle next (layout-aware)" }
 )
 bind(
   "SUPER",
   "k",
   exec_cmd("$HOME/.config/hypr/scripts/LayoutKeybindDispatch.sh cycle-prev"),
-  { description = "précédent (selon le layout)" }
+  { description = "cycle previous (layout-aware)" }
 )
-bind("SUPER CTRL", "Return", dispatch("layoutmsg", "swapwithmaster"), { description = "échanger avec le master" })
-bind("SUPER SHIFT", "I", dispatch("layoutmsg", "togglesplit"), { description = "activer/désactiver la séparation (dwindle)" })
-bind("SUPER", "P", dispatch("pseudo", ""), { description = "activer/désactiver le pseudo (dwindle)" })
-bind("SUPER", "M", raw_dispatch_cmd("splitratio 0.3"), { description = "définir le ratio de séparation à 0,3" })
+bind("SUPER CTRL", "Return", dispatch("layoutmsg", "swapwithmaster"), { description = "swap with master" })
+bind("SUPER SHIFT", "I", dispatch("layoutmsg", "togglesplit"), { description = "toggle split (dwindle)" })
+bind("SUPER", "P", dispatch("pseudo", ""), { description = "toggle pseudo (dwindle)" })
+bind("SUPER", "M", raw_dispatch_cmd("splitratio 0.3"), { description = "set split ratio 0.3" })
 bind(
   "SUPER ALT",
   "1",
   exec_cmd("$HOME/.config/hypr/scripts/ChangeLayout.sh dwindle"),
-  { description = "🌀 Layout Dwindle" }
+  { description = "layout dwindle" }
 )
-bind("SUPER ALT", "2", exec_cmd("$HOME/.config/hypr/scripts/ChangeLayout.sh master"), { description = "👑 Layout Master" })
+bind("SUPER ALT", "2", exec_cmd("$HOME/.config/hypr/scripts/ChangeLayout.sh master"), { description = "layout master" })
 bind(
   "SUPER ALT",
   "3",
   exec_cmd("$HOME/.config/hypr/scripts/ChangeLayout.sh scrolling"),
-  { description = "↔️ Layout Scrolling" }
+  { description = "layout scrolling" }
 )
 bind(
   "SUPER ALT",
   "4",
   exec_cmd("$HOME/.config/hypr/scripts/ChangeLayout.sh monocle"),
-  { description = "🔍 Layout Monocle" }
+  { description = "layout monocle" }
 )
-bind("SUPER SHIFT", "period", dispatch("layoutmsg", "move +col"), { description = "déplacer vers la colonne de droite" })
-bind("SUPER SHIFT", "comma", dispatch("layoutmsg", "move -col"), { description = "déplacer vers la colonne de gauche" })
-bind("SUPER ALT", "comma", dispatch("layoutmsg", "swapcol l"), { description = "échanger les colonnes vers la gauche" })
-bind("SUPER ALT", "period", dispatch("layoutmsg", "swapcol r"), { description = "échanger les colonnes vers la droite" })
+bind("SUPER SHIFT", "period", dispatch("layoutmsg", "move +col"), { description = "move to right column" })
+bind("SUPER SHIFT", "comma", dispatch("layoutmsg", "move -col"), { description = "move to left column" })
+bind("SUPER ALT", "comma", dispatch("layoutmsg", "swapcol l"), { description = "swap columns left" })
+bind("SUPER ALT", "period", dispatch("layoutmsg", "swapcol r"), { description = "swap columns right" })
 bind(
   "SUPER ALT",
   "H",
@@ -350,7 +348,7 @@ bind(
       hl.config({ scrolling = { direction = "right" } })
     end
   end,
-  { description = "défilement horizontal vers la droite" }
+  { description = "Horizonal scroll right" }
 )
 bind(
   "SUPER CTRL",
@@ -360,7 +358,7 @@ bind(
       hl.config({ scrolling = { direction = "down" } })
     end
   end,
-  { description = "défilement vertical vers le bas" }
+  { description = "Vertical Scroll down" }
 )
 bind(
   "SUPER ALT",
@@ -372,7 +370,7 @@ bind(
       hl.config({ scrolling = { direction = next_dir } })
     end
   end,
-  { description = "basculer le défilement V/H" }
+  { description = "toggle scrolling V/H" }
 )
 -- Section: Hyprview expose controls
 -- "smartgrid", "justified", "masonry", "bands", "hero", "spiral"
@@ -424,219 +422,219 @@ local function _monitor_width(win)
   end
   return nil
 end
-bind("SUPER", "R", exec_cmd("bash $HOME/.config/hypr/scripts/ScrollCycleColumnWidth.sh"), { description = "changer la largeur de colonne (scrolling)" })
-bind("ALT", "Tab", exec_cmd("$HOME/.config/hypr/scripts/LuaCycleWindow.sh next"), { description = "fenêtre suivante" })
+bind("SUPER", "R", exec_cmd("bash $HOME/.config/hypr/scripts/ScrollCycleColumnWidth.sh"), { description = "cycle column width preset (scrolling)" })
+bind("ALT", "Tab", exec_cmd("$HOME/.config/hypr/scripts/LuaCycleWindow.sh next"), { description = "cycle next window" })
 
 -- Section: Audio, media, and hardware keys
 bind(
   "",
   "xf86audioraisevolume",
   exec_cmd("$HOME/.config/hypr/scripts/Volume.sh --inc"),
-  { description = "augmenter le volume", locked = true, ["repeat"] = true }
+  { description = "volume up", locked = true, ["repeat"] = true }
 )
 bind(
   "",
   "xf86audiolowervolume",
   exec_cmd("$HOME/.config/hypr/scripts/Volume.sh --dec"),
-  { description = "baisser le volume", locked = true, ["repeat"] = true }
+  { description = "volume down", locked = true, ["repeat"] = true }
 )
 bind(
   "ALT",
   "xf86audioraisevolume",
   exec_cmd("$HOME/.config/hypr/scripts/Volume.sh --inc-precise"),
-  { description = "augmenter précisément le volume", locked = true, ["repeat"] = true }
+  { description = "volume up precise", locked = true, ["repeat"] = true }
 )
 bind(
   "ALT",
   "xf86audiolowervolume",
   exec_cmd("$HOME/.config/hypr/scripts/Volume.sh --dec-precise"),
-  { description = "baisser précisément le volume", locked = true, ["repeat"] = true }
+  { description = "volume down precise", locked = true, ["repeat"] = true }
 )
 bind(
   "",
   "xf86AudioMicMute",
   exec_cmd("$HOME/.config/hypr/scripts/Volume.sh --toggle-mic"),
-  { description = "activer/désactiver le micro", locked = true }
+  { description = "toggle mic mute", locked = true }
 )
 bind(
   "",
   "xf86audiomute",
   exec_cmd("$HOME/.config/hypr/scripts/Volume.sh --toggle"),
-  { description = "activer/désactiver le son", locked = true }
+  { description = "toggle mute", locked = true }
 )
-bind("", "xf86Sleep", exec_cmd("systemctl suspend"), { description = "mise en veille", locked = true })
+bind("", "xf86Sleep", exec_cmd("systemctl suspend"), { description = "sleep", locked = true })
 bind(
   "",
   "xf86Rfkill",
   exec_cmd("$HOME/.config/hypr/scripts/AirplaneMode.sh"),
-  { description = "mode avion", locked = true }
+  { description = "airplane mode", locked = true }
 )
 bind(
   "",
   "XF86AudioPlay",
   exec_cmd("$HOME/.config/hypr/scripts/MediaCtrl.sh --pause"),
-  { description = "lecture/pause", locked = true }
+  { description = "play/pause", locked = true }
 )
 bind(
   "",
   "XF86AudioPause",
   exec_cmd("$HOME/.config/hypr/scripts/MediaCtrl.sh --pause"),
-  { description = "⏸️ Pause", locked = true }
+  { description = "pause", locked = true }
 )
 bind(
   "",
   "XF86AudioNext",
   exec_cmd("$HOME/.config/hypr/scripts/MediaCtrl.sh --nxt"),
-  { description = "piste suivante", locked = true }
+  { description = "next track", locked = true }
 )
 bind(
   "",
   "XF86AudioPrev",
   exec_cmd("$HOME/.config/hypr/scripts/MediaCtrl.sh --prv"),
-  { description = "piste précédente", locked = true }
+  { description = "previous track", locked = true }
 )
 bind(
   "",
   "XF86AudioStop",
   exec_cmd("$HOME/.config/hypr/scripts/MediaCtrl.sh --stop"),
-  { description = "arrêter", locked = true }
+  { description = "stop", locked = true }
 )
 bind(
   "",
   "xf86MonBrightnessDown",
   exec_cmd("$HOME/.config/hypr/scripts/Brightness.sh --dec"),
-  { description = "diminuer la luminosité de l'écran", locked = true, ["repeat"] = true }
+  { description = "decrease monitor brightness", locked = true, ["repeat"] = true }
 )
 bind(
   "",
   "xf86MonBrightnessUp",
   exec_cmd("$HOME/.config/hypr/scripts/Brightness.sh --inc"),
-  { description = "augmenter la luminosité de l'écran", locked = true, ["repeat"] = true }
+  { description = "increase monitor brightness", locked = true, ["repeat"] = true }
 )
 bind(
   "CTRL ALT",
   "equal",
   exec_cmd("$HOME/.config/hypr/scripts/Brightness.sh --inc"),
-  { description = "augmenter la luminosité", locked = true, ["repeat"] = true }
+  { description = "increase brightness", locked = true, ["repeat"] = true }
 )
 bind(
   "CTRL ALT",
   "minus",
   exec_cmd("$HOME/.config/hypr/scripts/Brightness.sh --dec"),
-  { description = "diminuer la luminosité", locked = true, ["repeat"] = true }
+  { description = "decrease brightness", locked = true, ["repeat"] = true }
 )
 bind(
   "CTRL ALT",
   "KP_Add",
   exec_cmd("$HOME/.config/hypr/scripts/Brightness.sh --inc"),
-  { description = "augmenter la luminosité (pavé numérique)", locked = true, ["repeat"] = true }
+  { description = "increase brightness (numpad)", locked = true, ["repeat"] = true }
 )
 bind(
   "CTRL ALT",
   "KP_Subtract",
   exec_cmd("$HOME/.config/hypr/scripts/Brightness.sh --dec"),
-  { description = "diminuer la luminosité (pavé numérique)", locked = true, ["repeat"] = true }
+  { description = "decrease brightness (numpad)", locked = true, ["repeat"] = true }
 )
 bind(
   "",
   "xf86KbdBrightnessDown",
   exec_cmd("$HOME/.config/hypr/scripts/BrightnessKbd.sh --dec"),
-  { description = "diminuer la luminosité du clavier", locked = true, ["repeat"] = true }
+  { description = "decrease keyboard brightness", locked = true, ["repeat"] = true }
 )
 bind(
   "",
   "xf86KbdBrightnessUp",
   exec_cmd("$HOME/.config/hypr/scripts/BrightnessKbd.sh --inc"),
-  { description = "augmenter la luminosité du clavier", locked = true, ["repeat"] = true }
+  { description = "increase keyboard brightness", locked = true, ["repeat"] = true }
 )
 bind(
   "",
   "xf86KbdLightOnOff",
   exec_cmd("$HOME/.config/hypr/scripts/BrightnessKbd.sh --cycle"),
-  { description = "changer la luminosité du clavier", locked = true }
+  { description = "cycle keyboard brightness", locked = true }
 )
 bind(
   "",
   "xf86TouchpadToggle",
   exec_cmd("$HOME/.config/hypr/scripts/TouchPad.sh"),
-  { description = "désactiver le pavé tactile" }
+  { description = "disable touchpad" }
 )
 bind(
   "",
   "xf86Launch1",
   exec_cmd("rog-control-center"),
-  { description = "bouton ASUS Armory Crate" }
+  { description = "ASUS Armory crate button" }
 )
 bind(
   "",
   "xf86Launch3",
   exec_cmd("asusctl led-mode -n"),
-  { description = "FN+F4 changer le profil RGB du clavier" }
+  { description = "FN+F4 Switch keyboard RGB profile" }
 )
 bind(
   "",
   "xf86Launch4",
   exec_cmd("asusctl profile -n"),
-  { description = "FN+F5 changer le profil des ventilateurs" }
+  { description = "FN+F5 change of fan profiles" }
 )
 
 -- Section: Screenshot bindings
-bind("SUPER", "Print", exec_cmd("$HOME/.config/hypr/scripts/ScreenShot.sh --now"), { description = "capture maintenant" })
+bind("SUPER", "Print", exec_cmd("$HOME/.config/hypr/scripts/ScreenShot.sh --now"), { description = "screenshot now" })
 bind(
   "SUPER SHIFT",
   "Print",
   exec_cmd("$HOME/.config/hypr/scripts/ScreenShot.sh --area"),
-  { description = "capture d'une zone" }
+  { description = "screenshot (area)" }
 )
 bind(
   "SUPER CTRL",
   "Print",
   exec_cmd("$HOME/.config/hypr/scripts/ScreenShot.sh --in5"),
-  { description = "capture dans 5 s" }
+  { description = "screenshot in 5s" }
 )
 bind(
   "SUPER CTRL SHIFT",
   "Print",
   exec_cmd("$HOME/.config/hypr/scripts/ScreenShot.sh --in10"),
-  { description = "capture dans 10 s" }
+  { description = "screenshot in 10s" }
 )
 bind(
   "ALT",
   "Print",
-  exec_cmd("$HOME/.config/hypr/scripts/ScreenShot.sh --active"),
-  { description = "capture de la fenêtre active" }
+  exec_cmd("$HOME/.config/hypr/scripts/GradiaShot.sh"),
+  { description = "screenshot with Gradia (select then edit)" }
 )
 bind(
   "SUPER SHIFT",
   "S",
   exec_cmd("$HOME/.config/hypr/scripts/ScreenShot.sh --swappy"),
-  { description = "capture d'écran (Swappy)" }
+  { description = "screenshot (swappy)" }
 )
 -- Screenshot keybindings using F6 (no PrintSrc button)
-bind("SUPER", "F6", exec_cmd("$HOME/.config/hypr/scripts/ScreenShot.sh --now"), { description = "capture d'écran" })
+bind("SUPER", "F6", exec_cmd("$HOME/.config/hypr/scripts/ScreenShot.sh --now"), { description = "screenshot" })
 bind(
   "SUPER SHIFT",
   "F6",
   exec_cmd("$HOME/.config/hypr/scripts/ScreenShot.sh --area"),
-  { description = "capture d'une zone" }
+  { description = "screenshot (area)" }
 )
 bind(
   "SUPER CTRL",
   "F6",
   exec_cmd("$HOME/.config/hypr/scripts/ScreenShot.sh --in5"),
-  { description = "capture d'écran (délai de 5 s)" }
+  { description = "screenshot (5 secs delay)" }
 )
 bind(
   "SUPER ALT",
   "F6",
   exec_cmd("$HOME/.config/hypr/scripts/ScreenShot.sh --in10"),
-  { description = "capture d'écran (délai de 10 s)" }
+  { description = "screenshot (10 secs delay)" }
 )
 bind(
   "ALT",
   "F6",
   exec_cmd("$HOME/.config/hypr/scripts/ScreenShot.sh --active"),
-  { description = "capture de la fenêtre active uniquement" }
+  { description = "screenshot (active window only)" }
 )
 -- Keep legacy script-based resize bindings commented for quick rollback during Lua API migration.
 -- These call ResizeActive.sh and are preserved in case native hl.dsp/hl.window resize behavior regresses.
@@ -644,98 +642,99 @@ bind(
 --   "SUPER SHIFT",
 --   "left",
 --   exec_cmd("bash $HOME/.config/hypr/scripts/ResizeActive.sh -50 0"),
---   { description = "redimensionner vers la gauche (-50)" }
+--   { description = "resize left (-50)" }
 -- )
 -- bind(
 --   "SUPER SHIFT",
 --   "right",
 --   exec_cmd("bash $HOME/.config/hypr/scripts/ResizeActive.sh 50 0"),
---   { description = "redimensionner vers la droite (+50)" }
+--   { description = "resize right (+50)" }
 -- )
 -- bind(
 --   "SUPER SHIFT",
 --   "up",
 --   exec_cmd("bash $HOME/.config/hypr/scripts/ResizeActive.sh 0 -50"),
---   { description = "redimensionner vers le haut (-50)" }
+--   { description = "resize up (-50)" }
 -- )
 -- bind(
 --   "SUPER SHIFT",
 --   "down",
 --   exec_cmd("bash $HOME/.config/hypr/scripts/ResizeActive.sh 0 50"),
---   { description = "redimensionner vers le bas (+50)" }
+--   { description = "resize down (+50)" }
 -- )
-bind("SUPER SHIFT", "left", dispatch("resizeactive", "-50 0"), { description = "redimensionner vers la gauche (-50)" })
-bind("SUPER SHIFT", "right", dispatch("resizeactive", "50 0"), { description = "redimensionner vers la droite (+50)" })
-bind("SUPER SHIFT", "up", dispatch("resizeactive", "0 -50"), { description = "redimensionner vers le haut (-50)" })
-bind("SUPER SHIFT", "down", dispatch("resizeactive", "0 50"), { description = "redimensionner vers le bas (+50)" })
+bind("SUPER SHIFT", "left", dispatch("resizeactive", "-50 0"), { description = "resize left (-50)" })
+bind("SUPER SHIFT", "right", dispatch("resizeactive", "50 0"), { description = "resize right (+50)" })
+bind("SUPER SHIFT", "up", dispatch("resizeactive", "0 -50"), { description = "resize up (-50)" })
+bind("SUPER SHIFT", "down", dispatch("resizeactive", "0 50"), { description = "resize down (+50)" })
 -- Keep legacy directional move script binds commented for rollback during Lua API migration.
 -- Native movewindow dispatch below replaces LuaMoveWindowDirectional.sh usage.
 -- bind(
 --   "SUPER CTRL",
 --   "left",
 --   exec_cmd("$HOME/.config/hypr/scripts/LuaMoveWindowDirectional.sh left"),
---   { description = "déplacer la fenêtre vers la gauche" }
+--   { description = "move window left" }
 -- )
 -- bind(
 --   "SUPER CTRL",
 --   "right",
 --   exec_cmd("$HOME/.config/hypr/scripts/LuaMoveWindowDirectional.sh right"),
---   { description = "déplacer la fenêtre vers la droite" }
+--   { description = "move window right" }
 -- )
 
 -- Section: Window resize, move, swap, and grouping
-bind("SUPER CTRL", "left", dispatch("movewindow", "l"), { description = "déplacer la fenêtre vers la gauche" })
-bind("SUPER CTRL", "right", dispatch("movewindow", "r"), { description = "déplacer la fenêtre vers la droite" })
-bind("SUPER CTRL", "up", dispatch("movewindow", "u"), { description = "déplacer la fenêtre vers le haut" })
-bind("SUPER CTRL", "down", dispatch("movewindow", "d"), { description = "déplacer la fenêtre vers le bas" })
+bind("SUPER CTRL", "left", dispatch("movewindow", "l"), { description = "move window left" })
+bind("SUPER CTRL", "right", dispatch("movewindow", "r"), { description = "move window right" })
+bind("SUPER CTRL", "up", dispatch("movewindow", "u"), { description = "move window up" })
+bind("SUPER CTRL", "down", dispatch("movewindow", "d"), { description = "move window down" })
 bind(
   "SUPER ALT",
   "left",
   exec_cmd("$HOME/.config/hypr/scripts/LuaSwapWindow.sh l"),
-  { description = "échanger la fenêtre vers la gauche" }
+  { description = "swap window left" }
 )
 bind(
   "SUPER ALT",
   "right",
   exec_cmd("$HOME/.config/hypr/scripts/LuaSwapWindow.sh r"),
-  { description = "échanger la fenêtre vers la droite" }
+  { description = "swap window right" }
 )
-bind("SUPER ALT", "up", exec_cmd("$HOME/.config/hypr/scripts/LuaSwapWindow.sh u"), { description = "échanger la fenêtre vers le haut" })
+bind("SUPER ALT", "up", exec_cmd("$HOME/.config/hypr/scripts/LuaSwapWindow.sh u"), { description = "swap window up" })
 bind(
   "SUPER ALT",
   "down",
   exec_cmd("$HOME/.config/hypr/scripts/LuaSwapWindow.sh d"),
-  { description = "échanger la fenêtre vers le bas" }
+  { description = "swap window down" }
 )
-bind("SUPER", "G", dispatch("togglegroup", ""), { description = "activer/désactiver le groupe" })
-bind("SUPER", "Tab", dispatch("changegroupactive", "f"), { description = "groupe suivant" })
-bind("SUPER SHIFT", "Tab", dispatch("changegroupactive", "b"), { description = "groupe précédent" })
-bind("SUPER CTRL", "J", dispatch("moveintogroup", "l"), { description = "déplacer vers la gauche dans le groupe" })
-bind("SUPER CTRL", "L", dispatch("moveintogroup", "r"), { description = "déplacer vers la droite dans le groupe" })
-bind("SUPER CTRL", "H", dispatch("moveoutofgroup", ""), { description = "sortir la fenêtre active du groupe" })
+bind("SUPER", "G", dispatch("togglegroup", ""), { description = "toggle group" })
+bind("SUPER", "Tab", dispatch("changegroupactive", "f"), { description = "Change Group Forward" })
+bind("SUPER", "L", exec_cmd("$HOME/.config/hypr/scripts/QuickshellOverview.sh"), { description = "Quickshell Overview: workspace grid, drag and drop" })
+bind("SUPER SHIFT", "Tab", dispatch("changegroupactive", "b"), { description = "Change Group Back" })
+bind("SUPER CTRL", "J", dispatch("moveintogroup", "l"), { description = "Move left into group" })
+bind("SUPER CTRL", "L", dispatch("moveintogroup", "r"), { description = "Move Right into group" })
+bind("SUPER CTRL", "H", dispatch("moveoutofgroup", ""), { description = "Move active out of group" })
 bind(
   "SUPER",
   "left",
   exec_cmd("$HOME/.config/hypr/scripts/LayoutKeybindDispatch.sh focus-left"),
-  { description = "focus vers la gauche (selon le layout)" }
+  { description = "focus left (layout-aware)" }
 )
 bind(
   "SUPER",
   "right",
   exec_cmd("$HOME/.config/hypr/scripts/LayoutKeybindDispatch.sh focus-right"),
-  { description = "focus vers la droite (selon le layout)" }
+  { description = "focus right (layout-aware)" }
 )
 bind(
   "SUPER",
   "up",
   exec_cmd("$HOME/.config/hypr/scripts/LayoutKeybindDispatch.sh focus-up"),
-  { description = "focus vers le haut (selon le layout)" }
+  { description = "focus up (layout-aware)" }
 )
 bind(
   "SUPER",
   "down",
   exec_cmd("$HOME/.config/hypr/scripts/LayoutKeybindDispatch.sh focus-down"),
-  { description = "focus vers le bas (selon le layout)" }
+  { description = "focus down (layout-aware)" }
 )
 
 -- Section: Workspace navigation and assignment
@@ -745,76 +744,76 @@ bind(
 --   "SUPER",
 --   "tab",
 --   exec_cmd("$HOME/.config/hypr/scripts/LuaFocusWorkspaceRelative.sh next"),
---   { description = "espace de travail suivant" }
+--   { description = "next workspace" }
 -- )
 -- bind(
 --   "SUPER SHIFT",
 --   "tab",
 --   exec_cmd("$HOME/.config/hypr/scripts/LuaFocusWorkspaceRelative.sh previous"),
---   { description = "espace de travail précédent" }
+--   { description = "previous workspace" }
 -- )
-bind("SUPER", "tab", dispatch("workspace", "e+1"), { description = "espace de travail suivant" })
-bind("SUPER SHIFT", "tab", dispatch("workspace", "e-1"), { description = "espace de travail précédent" })
+bind("SUPER", "tab", dispatch("workspace", "e+1"), { description = "next workspace" })
+bind("SUPER SHIFT", "tab", dispatch("workspace", "e-1"), { description = "previous workspace" })
 -- Hyprview: SUPER CTRL+Tab (avoids SUPER SHIFT+Tab used by previous workspace / group back)
 local qs_hyprview_layout = "smartgrid"
 bind(
   "SUPER CTRL",
   "tab",
   exec_cmd("$HOME/.config/hypr/scripts/toggle-qs-hyprview.sh " .. qs_hyprview_layout),
-  { description = "activer/désactiver Hyprview" }
+  { description = "Hyprview Toggle" }
 )
-bind("SUPER SHIFT", "U", dispatch("movetoworkspace", "special"), { description = "déplacer vers l'espace spécial" })
-bind("SUPER", "U", dispatch("togglespecialworkspace", ""), { description = "afficher/masquer l'espace spécial" })
-bind("SUPER", "code:10", dispatch("workspace", "1"), { description = "espace de travail 1" })
-bind("SUPER", "code:11", dispatch("workspace", "2"), { description = "espace de travail 2" })
-bind("SUPER", "code:12", dispatch("workspace", "3"), { description = "espace de travail 3" })
-bind("SUPER", "code:13", dispatch("workspace", "4"), { description = "espace de travail 4" })
-bind("SUPER", "code:14", dispatch("workspace", "5"), { description = "espace de travail 5" })
-bind("SUPER", "code:15", dispatch("workspace", "6"), { description = "espace de travail 6" })
-bind("SUPER", "code:16", dispatch("workspace", "7"), { description = "espace de travail 7" })
-bind("SUPER", "code:17", dispatch("workspace", "8"), { description = "espace de travail 8" })
-bind("SUPER", "code:18", dispatch("workspace", "9"), { description = "espace de travail 9" })
-bind("SUPER", "code:19", dispatch("workspace", "10"), { description = "espace de travail 10" })
-bind("SUPER SHIFT", "code:10", dispatch("movetoworkspace", "1"), { description = "aller vers l'espace 1" })
-bind("SUPER SHIFT", "code:11", dispatch("movetoworkspace", "2"), { description = "aller vers l'espace 2" })
-bind("SUPER SHIFT", "code:12", dispatch("movetoworkspace", "3"), { description = "aller vers l'espace 3" })
-bind("SUPER SHIFT", "code:13", dispatch("movetoworkspace", "4"), { description = "aller vers l'espace 4" })
-bind("SUPER SHIFT", "code:14", dispatch("movetoworkspace", "5"), { description = "aller vers l'espace 5" })
-bind("SUPER SHIFT", "code:15", dispatch("movetoworkspace", "6"), { description = "aller vers l'espace 6" })
-bind("SUPER SHIFT", "code:16", dispatch("movetoworkspace", "7"), { description = "aller vers l'espace 7" })
-bind("SUPER SHIFT", "code:17", dispatch("movetoworkspace", "8"), { description = "aller vers l'espace 8" })
-bind("SUPER SHIFT", "code:18", dispatch("movetoworkspace", "9"), { description = "aller vers l'espace 9" })
-bind("SUPER SHIFT", "code:19", dispatch("movetoworkspace", "10"), { description = "aller vers l'espace 10" })
+bind("SUPER SHIFT", "U", dispatch("movetoworkspace", "special"), { description = "move to special workspace" })
+bind("SUPER", "U", dispatch("togglespecialworkspace", ""), { description = "toggle special workspace" })
+bind("SUPER", "code:10", dispatch("workspace", "1"), { description = "workspace 1" })
+bind("SUPER", "code:11", dispatch("workspace", "2"), { description = "workspace 2" })
+bind("SUPER", "code:12", dispatch("workspace", "3"), { description = "workspace 3" })
+bind("SUPER", "code:13", dispatch("workspace", "4"), { description = "workspace 4" })
+bind("SUPER", "code:14", dispatch("workspace", "5"), { description = "workspace 5" })
+bind("SUPER", "code:15", dispatch("workspace", "6"), { description = "workspace 6" })
+bind("SUPER", "code:16", dispatch("workspace", "7"), { description = "workspace 7" })
+bind("SUPER", "code:17", dispatch("workspace", "8"), { description = "workspace 8" })
+bind("SUPER", "code:18", dispatch("workspace", "9"), { description = "workspace 9" })
+bind("SUPER", "code:19", dispatch("workspace", "10"), { description = "workspace 10" })
+bind("SUPER SHIFT", "code:10", dispatch("movetoworkspace", "1"), { description = "move to workspace 1" })
+bind("SUPER SHIFT", "code:11", dispatch("movetoworkspace", "2"), { description = "move to workspace 2" })
+bind("SUPER SHIFT", "code:12", dispatch("movetoworkspace", "3"), { description = "move to workspace 3" })
+bind("SUPER SHIFT", "code:13", dispatch("movetoworkspace", "4"), { description = "move to workspace 4" })
+bind("SUPER SHIFT", "code:14", dispatch("movetoworkspace", "5"), { description = "move to workspace 5" })
+bind("SUPER SHIFT", "code:15", dispatch("movetoworkspace", "6"), { description = "move to workspace 6" })
+bind("SUPER SHIFT", "code:16", dispatch("movetoworkspace", "7"), { description = "move to workspace 7" })
+bind("SUPER SHIFT", "code:17", dispatch("movetoworkspace", "8"), { description = "move to workspace 8" })
+bind("SUPER SHIFT", "code:18", dispatch("movetoworkspace", "9"), { description = "move to workspace 9" })
+bind("SUPER SHIFT", "code:19", dispatch("movetoworkspace", "10"), { description = "move to workspace 10" })
 -- Keep legacy relative move-to-workspace script binds commented for rollback during Lua API migration.
 -- Native movetoworkspace dispatch below replaces LuaMoveWindowWorkspaceRelative.sh usage.
 -- bind(
 --   "SUPER SHIFT",
 --   "bracketleft",
 --   exec_cmd("$HOME/.config/hypr/scripts/LuaMoveWindowWorkspaceRelative.sh previous"),
---   { description = "aller vers l'espace précédent" }
+--   { description = "move to previous workspace" }
 -- )
 -- bind(
 --   "SUPER SHIFT",
 --   "bracketright",
 --   exec_cmd("$HOME/.config/hypr/scripts/LuaMoveWindowWorkspaceRelative.sh next"),
---   { description = "aller vers l'espace suivant" }
+--   { description = "move to next workspace" }
 -- )
-bind("SUPER SHIFT", "bracketleft", dispatch("movetoworkspace", "-1"), { description = "aller vers l'espace précédent" })
-bind("SUPER SHIFT", "bracketright", dispatch("movetoworkspace", "+1"), { description = "aller vers l'espace suivant" })
-bind("SUPER CTRL", "code:10", dispatch("movetoworkspacesilent", "1"), { description = "déplacer silencieusement vers l'espace 1" })
-bind("SUPER CTRL", "code:11", dispatch("movetoworkspacesilent", "2"), { description = "déplacer silencieusement vers l'espace 2" })
-bind("SUPER CTRL", "code:12", dispatch("movetoworkspacesilent", "3"), { description = "déplacer silencieusement vers l'espace 3" })
-bind("SUPER CTRL", "code:13", dispatch("movetoworkspacesilent", "4"), { description = "déplacer silencieusement vers l'espace 4" })
-bind("SUPER CTRL", "code:14", dispatch("movetoworkspacesilent", "5"), { description = "déplacer silencieusement vers l'espace 5" })
-bind("SUPER CTRL", "code:15", dispatch("movetoworkspacesilent", "6"), { description = "déplacer silencieusement vers l'espace 6" })
-bind("SUPER CTRL", "code:16", dispatch("movetoworkspacesilent", "7"), { description = "déplacer silencieusement vers l'espace 7" })
-bind("SUPER CTRL", "code:17", dispatch("movetoworkspacesilent", "8"), { description = "déplacer silencieusement vers l'espace 8" })
-bind("SUPER CTRL", "code:18", dispatch("movetoworkspacesilent", "9"), { description = "déplacer silencieusement vers l'espace 9" })
+bind("SUPER SHIFT", "bracketleft", dispatch("movetoworkspace", "-1"), { description = "move to previous workspace" })
+bind("SUPER SHIFT", "bracketright", dispatch("movetoworkspace", "+1"), { description = "move to next workspace" })
+bind("SUPER CTRL", "code:10", dispatch("movetoworkspacesilent", "1"), { description = "move silently to workspace 1" })
+bind("SUPER CTRL", "code:11", dispatch("movetoworkspacesilent", "2"), { description = "move silently to workspace 2" })
+bind("SUPER CTRL", "code:12", dispatch("movetoworkspacesilent", "3"), { description = "move silently to workspace 3" })
+bind("SUPER CTRL", "code:13", dispatch("movetoworkspacesilent", "4"), { description = "move silently to workspace 4" })
+bind("SUPER CTRL", "code:14", dispatch("movetoworkspacesilent", "5"), { description = "move silently to workspace 5" })
+bind("SUPER CTRL", "code:15", dispatch("movetoworkspacesilent", "6"), { description = "move silently to workspace 6" })
+bind("SUPER CTRL", "code:16", dispatch("movetoworkspacesilent", "7"), { description = "move silently to workspace 7" })
+bind("SUPER CTRL", "code:17", dispatch("movetoworkspacesilent", "8"), { description = "move silently to workspace 8" })
+bind("SUPER CTRL", "code:18", dispatch("movetoworkspacesilent", "9"), { description = "move silently to workspace 9" })
 bind(
   "SUPER CTRL",
   "code:19",
   dispatch("movetoworkspacesilent", "10"),
-  { description = "déplacer silencieusement vers l'espace 10" }
+  { description = "move silently to workspace 10" }
 )
 -- Keep legacy silent relative move-to-workspace script binds commented for rollback during Lua API migration.
 -- Native movetoworkspacesilent dispatch below replaces LuaMoveWindowWorkspaceRelative.sh usage.
@@ -822,25 +821,25 @@ bind(
 --   "SUPER CTRL",
 --   "bracketleft",
 --   exec_cmd("$HOME/.config/hypr/scripts/LuaMoveWindowWorkspaceRelative.sh previous"),
---   { description = "déplacer silencieusement vers l'espace précédent" }
+--   { description = "move silently to previous workspace" }
 -- )
 -- bind(
 --   "SUPER CTRL",
 --   "bracketright",
 --   exec_cmd("$HOME/.config/hypr/scripts/LuaMoveWindowWorkspaceRelative.sh next"),
---   { description = "déplacer silencieusement vers l'espace suivant" }
+--   { description = "move silently to next workspace" }
 -- )
 bind(
   "SUPER CTRL",
   "bracketleft",
   dispatch("movetoworkspacesilent", "-1"),
-  { description = "déplacer silencieusement vers l'espace précédent" }
+  { description = "move silently to previous workspace" }
 )
 bind(
   "SUPER CTRL",
   "bracketright",
   dispatch("movetoworkspacesilent", "+1"),
-  { description = "déplacer silencieusement vers l'espace suivant" }
+  { description = "move silently to next workspace" }
 )
 -- Keep legacy scroll/period/comma workspace focus script binds commented for rollback during Lua API migration.
 -- Native workspace dispatch below replaces LuaFocusWorkspaceRelative.sh usage.
@@ -848,30 +847,30 @@ bind(
 --   "SUPER",
 --   "mouse_down",
 --   exec_cmd("$HOME/.config/hypr/scripts/LuaFocusWorkspaceRelative.sh next"),
---   { description = "espace de travail suivant" }
+--   { description = "next workspace" }
 -- )
 -- bind(
 --   "SUPER",
 --   "mouse_up",
 --   exec_cmd("$HOME/.config/hypr/scripts/LuaFocusWorkspaceRelative.sh previous"),
---   { description = "espace de travail précédent" }
+--   { description = "previous workspace" }
 -- )
 -- bind(
 --   "SUPER",
 --   "period",
 --   exec_cmd("$HOME/.config/hypr/scripts/LuaFocusWorkspaceRelative.sh next"),
---   { description = "espace de travail suivant" }
+--   { description = "next workspace" }
 -- )
 -- bind(
 --   "SUPER",
 --   "comma",
 --   exec_cmd("$HOME/.config/hypr/scripts/LuaFocusWorkspaceRelative.sh previous"),
---   { description = "espace de travail précédent" }
+--   { description = "previous workspace" }
 -- )
-bind("SUPER", "mouse_down", dispatch("workspace", "e+1"), { description = "espace de travail suivant" })
-bind("SUPER", "mouse_up", dispatch("workspace", "e-1"), { description = "espace de travail précédent" })
-bind("SUPER", "period", dispatch("workspace", "e+1"), { description = "espace de travail suivant" })
-bind("SUPER", "comma", dispatch("workspace", "e-1"), { description = "espace de travail précédent" })
+bind("SUPER", "mouse_down", dispatch("workspace", "e+1"), { description = "next workspace" })
+bind("SUPER", "mouse_up", dispatch("workspace", "e-1"), { description = "previous workspace" })
+bind("SUPER", "period", dispatch("workspace", "e+1"), { description = "next workspace" })
+bind("SUPER", "comma", dispatch("workspace", "e-1"), { description = "previous workspace" })
 
 -- Section: Mouse drag/resize bindings
 bindm("SUPER", "mouse:272", "movewindow", "move window")
@@ -883,7 +882,7 @@ bindm("SUPER", "mouse:273", "resizewindow", "resize window")
 -- which resets back to the normal submap.
 -- While this submap is active, Waybar's hyprland/submap module shows it as
 -- "submap: Bind KB" in the center of the bar, and it stays hidden otherwise.
-bind("SUPER SHIFT", "P", hl.dsp.submap("Bind KB"), { description = "entrer dans le sous-menu clavier passthrough" })
+bind("SUPER SHIFT", "P", hl.dsp.submap("Bind KB"), { description = "Enter KB passthrough submap" })
 hl.define_submap("Bind KB", function()
-  bind("SUPER ALT", "P", hl.dsp.submap("reset"), { description = "quitter le sous-menu clavier passthrough" })
+  bind("SUPER ALT", "P", hl.dsp.submap("reset"), { description = "Exit KB passthrough submap" })
 end)

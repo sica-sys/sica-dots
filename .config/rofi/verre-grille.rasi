@@ -1,0 +1,14 @@
+/* Verre — grille d'affiches (Mes séries) */
+* { fond: rgba(21, 18, 31, 0.86); fond2: rgba(255, 255, 255, 0.05); texte: #f4f1ff; discret: #9d98b8;
+    rose: #c678dd; bleu: #4f9cf9; background-color: transparent; text-color: @texte; }
+window      { width: 1040px; location: center; background-color: @fond; border: 2px; border-color: @bleu; border-radius: 16px; padding: 18px; }
+mainbox     { spacing: 14px; children: [ inputbar, listview ]; }
+inputbar    { children: [ prompt, textbox-sep, entry ]; padding: 10px 14px; background-color: rgba(255, 255, 255, 0.06); border-radius: 10px; }
+prompt      { text-color: @rose; }
+textbox-sep { expand: false; str: "  ·  "; text-color: @discret; }
+entry       { placeholder: "Chercher une série…"; placeholder-color: @discret; }
+listview    { columns: 5; lines: 2; spacing: 14px; fixed-columns: true; scrollbar: false; flow: horizontal; }
+element     { orientation: vertical; padding: 10px; spacing: 8px; border-radius: 12px; background-color: @fond2; border: 2px; border-color: transparent; }
+element selected.normal { background-color: rgba(198, 120, 221, 0.16); border-color: @rose; }
+element-icon { size: 150px; background-color: transparent; }
+element-text { horizontal-align: 0.5; background-color: transparent; text-color: inherit; }

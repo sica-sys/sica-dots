@@ -6,7 +6,7 @@ import subprocess
 import sys
 
 
-KITTY = "/home/hote/.local/kitty.app/bin/kitten"
+KITTY = "/home/USER/.local/kitty.app/bin/kitten"
 
 
 SHADERS = [
@@ -53,7 +53,7 @@ def apply_shader(shader):
     du choix final. Le menu lui-même reste entièrement intégré
     dans le kitten.
     """
-    config_dir = "/home/hote/.config/kitty"
+    config_dir = "/home/USER/.config/kitty"
     temp_file = f"{config_dir}/shader-menu/.active-shader.conf"
 
     if shader is None:

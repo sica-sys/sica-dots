@@ -1,0 +1,640 @@
+{
+ "version": 1,
+ "minimum_jours": 14,
+ "journee": [
+  [
+   "🃏 Révisions du thème",
+   15
+  ],
+  [
+   "📖 Cours du jour",
+   60
+  ],
+  [
+   "🫧 Pratique dans la bulle",
+   30
+  ],
+  [
+   "📝 Journal #devops",
+   15
+  ]
+ ],
+ "etapes": [
+  {
+   "n": 1,
+   "mois": "Mois 1 · Linux",
+   "titre": "Se déplacer et manipuler",
+   "but": "Être à l'aise dans le terminal : fichiers, droits, recherche, redirections.",
+   "cours": [
+    {
+     "titre": "Linux Unhatched (≈ 8 h, un vrai Linux dans le navigateur)",
+     "url": "https://www.netacad.com/courses/linux-unhatched",
+     "source": "Cisco NetAcad",
+     "verifie": true
+    },
+    {
+     "titre": "OverTheWire Bandit (jeu en SSH)",
+     "url": "https://overthewire.org/wargames/bandit/",
+     "source": "OverTheWire",
+     "verifie": true
+    }
+   ],
+   "jours": [
+    "Linux Unhatched : le terminal, se déplacer (cd, ls, pwd) 📘",
+    "Linux Unhatched : fichiers et dossiers (cp, mv, rm, mkdir) 📘",
+    "Droits : chmod, chown, utilisateurs et groupes 📘 🫧",
+    "Chercher : find, grep, et les redirections > >> | 📘",
+    "GameShell : 3 missions 🎮",
+    "Bandit niveaux 0 à 5 🧩",
+    "Bandit niveaux 6 à 10 🧩",
+    "Neovim au quotidien : ouvrir, modifier, enregistrer 📝",
+    "Bandit niveaux 11 à 15 🧩",
+    "Validation + 🎤 entretien mode Linux"
+   ],
+   "validation": [
+    "Bandit : niveaux 0 à 15 réussis",
+    "Expliquer les droits rwx d'un fichier à l'oral",
+    "Trouver un fichier et un mot dedans en une commande"
+   ],
+   "bonus": [
+    "Bandit jusqu'au niveau 20",
+    "Arc Academy : 2 chapitres",
+    "Clishe : 10 commandes demandées en français puis comprises"
+   ],
+   "certificat": "Badge Cisco de Linux Unhatched",
+   "paquet": "DevOps · 01 Linux de base",
+   "focus": [
+    "linux"
+   ]
+  },
+  {
+   "n": 2,
+   "mois": "Mois 1 · Linux",
+   "titre": "Faire tourner un système",
+   "but": "Comprendre comment un serveur démarre ses services, garde ses journaux et s'ouvre à distance en sécurité.",
+   "cours": [
+    {
+     "titre": "Installez un serveur Linux et sécurisez son accès distant",
+     "url": "https://openclassrooms.com/fr/courses/8963271-installez-un-serveur-linux-et-securisez-son-acces-distant",
+     "source": "OpenClassrooms",
+     "verifie": true
+    }
+   ],
+   "jours": [
+    "Le cours, partie 1 : préparer la VM Debian 📘",
+    "Refaire la partie 1 dans ta bulle 🫧",
+    "SSH avec clés, sans mot de passe 📘 🫧",
+    "Utilisateurs, sudo, droits minimum 📘 🫧",
+    "Pare-feu ufw : n'ouvrir que le nécessaire 🫧",
+    "systemd : lire un de TES services (appsica) ligne par ligne 📝",
+    "journalctl : trouver une erreur dans les journaux 🔍",
+    "Écrire ton propre service 🫧",
+    "Ajouter son timer (comme planning-cnam) 🫧",
+    "Validation + 🎤 entretien mode Linux"
+   ],
+   "validation": [
+    "SSH vers la bulle sans mot de passe",
+    "Ton service + timer tournent dans la bulle",
+    "Tu expliques chaque ligne d'un fichier .service"
+   ],
+   "bonus": [
+    "Gérez les services Linux et déployez vos applications (OpenClassrooms)",
+    "TryHackMe : Linux Fundamentals 2 et 3",
+    "Bandit jusqu'au niveau 20"
+   ],
+   "certificat": "Certificat OpenClassrooms du cours",
+   "paquet": "DevOps · 02 Système Linux",
+   "focus": [
+    "linux"
+   ]
+  },
+  {
+   "n": 3,
+   "mois": "Mois 2 · Scripts + réseau",
+   "titre": "Bash + Git",
+   "but": "Automatiser tes gestes avec des scripts, et ranger ton travail avec Git.",
+   "cours": [
+    {
+     "titre": "Gérez du code avec Git et GitHub",
+     "url": "https://openclassrooms.com/fr/courses/7476131-manage-your-code-project-with-git-and-github",
+     "source": "OpenClassrooms",
+     "verifie": true
+    },
+    {
+     "titre": "Learn Git Branching (jeu)",
+     "url": "https://learngitbranching.js.org/?locale=fr_FR",
+     "source": "Learn Git Branching",
+     "verifie": true
+    }
+   ],
+   "jours": [
+    "Bash : variables, echo, lire une saisie 🫧",
+    "Bash : conditions if / case 🫧",
+    "Bash : boucles for / while 🫧",
+    "Bash : fonctions, arguments ($1, $@), codes de retour 🫧",
+    "Git : init, add, commit, log 📘",
+    "Git : branches et fusion 📘 🎮",
+    "GitHub : dépôt distant, push, pull, README 📘",
+    "Ton script de sauvegarde avec options (-h, -d dossier) 🫧",
+    "Le publier proprement sur GitHub (README, .gitignore) 📝",
+    "Validation + 🎤 entretien mode dev"
+   ],
+   "validation": [
+    "Script de sauvegarde avec au moins 2 options",
+    "Dépôt GitHub propre : README + plusieurs commits clairs",
+    "Tu expliques branche, commit et fusion"
+   ],
+   "bonus": [
+    "Learn Git Branching : niveaux principaux finis",
+    "Ajouter des couleurs et un mode --essai à ton script",
+    "Mettre ton dépôt sica-dots à jour avec une branche"
+   ],
+   "certificat": "Certificat OpenClassrooms du cours Git",
+   "paquet": "DevOps · 03 Bash et Git",
+   "focus": [
+    "linux",
+    "developpement"
+   ]
+  },
+  {
+   "n": 4,
+   "mois": "Mois 2 · Scripts + réseau",
+   "titre": "Réseau 1 : adresses",
+   "but": "Comprendre comment une machine trouve une autre : IP, masques, sous-réseaux, routage.",
+   "cours": [
+    {
+     "titre": "Networking Basics (≈ 20-25 h, badge)",
+     "url": "https://www.netacad.com/courses/networking-basics",
+     "source": "Cisco NetAcad",
+     "verifie": true
+    },
+    {
+     "titre": "TryHackMe : Intro to Networking",
+     "url": "https://tryhackme.com/room/introtonetworking",
+     "source": "TryHackMe",
+     "verifie": true
+    }
+   ],
+   "jours": [
+    "Modèle TCP/IP : les couches, à quoi sert chacune 📘",
+    "Adresses IPv4, privées / publiques 📘",
+    "Masques et notation CIDR (/24, /26) 📘 🌐",
+    "Calculer des sous-réseaux : 10 exercices 🌐",
+    "Calculer des sous-réseaux : 10 exercices de plus 🌐",
+    "ARP et adresses MAC : ip neigh dans ta bulle 🫧",
+    "Routage : passerelle, ip route, traceroute 🫧",
+    "DHCP : ce qui se passe quand tu te connectes au wifi 📘",
+    "IPv6 : les bases 📘",
+    "Validation + 🎤 entretien mode réseau"
+   ],
+   "validation": [
+    "20 sous-réseaux réussis du 1er coup dans l'Atelier réseau",
+    "Expliquer ta propre adresse IP, ton masque et ta passerelle",
+    "Dessiner ton réseau maison (box, PC, téléphone)"
+   ],
+   "bonus": [
+    "TryHackMe : Intro to Networking",
+    "Atelier réseau : thème Adresses IP et masques complet",
+    "Cartes de révision « sous-réseaux » : 20 cartes"
+   ],
+   "certificat": "Badge Cisco Networking Basics",
+   "paquet": "DevOps · 04 Réseau adresses",
+   "focus": [
+    "reseaux",
+    "resaux"
+   ]
+  },
+  {
+   "n": 5,
+   "mois": "Mois 3 · Réseau + Python",
+   "titre": "Réseau 2 : services",
+   "but": "Comprendre les services qui font marcher internet et savoir les observer.",
+   "cours": [
+    {
+     "titre": "Networking Basics (suite)",
+     "url": "https://www.netacad.com/courses/networking-basics",
+     "source": "Cisco NetAcad",
+     "verifie": true
+    },
+    {
+     "titre": "TryHackMe : Network Fundamentals (parcours)",
+     "url": "https://tryhackme.com/module/network-fundamentals",
+     "source": "TryHackMe",
+     "verifie": true
+    }
+   ],
+   "jours": [
+    "DNS : dig, la résolution pas à pas 🫧",
+    "HTTP : curl -v, les codes de réponse 🫧",
+    "HTTPS et TLS : certificats, à quoi ils servent 📘",
+    "Ports et services : ss -tlnp 🫧",
+    "NAT et VPN : pourquoi ta box et ton VPN changent ton IP 📘",
+    "Wireshark : capturer une requête web 🫧",
+    "tcpdump en ligne de commande 🫧",
+    "nmap : scanner ta bulle (seulement tes machines) 🛡️",
+    "Note : expliquer une capture et un scan 📝",
+    "Validation + 🎤 entretien mode réseau"
+   ],
+   "validation": [
+    "Une note qui explique une requête web capturée",
+    "Un scan nmap de ta bulle expliqué port par port",
+    "Dépanner : « le site ne répond pas » en 4 commandes"
+   ],
+   "bonus": [
+    "CTF maison : catégorie Web",
+    "TryHackMe : Network Fundamentals complet",
+    "Atelier réseau : thème Ports et protocoles"
+   ],
+   "certificat": "Badge Cisco Networking Basics (fin du cours)",
+   "paquet": "DevOps · 05 Réseau services",
+   "focus": [
+    "reseaux",
+    "resaux",
+    "cybersecurite"
+   ]
+  },
+  {
+   "n": 6,
+   "mois": "Mois 3 · Réseau + Python",
+   "titre": "Python 1",
+   "but": "Les bases de la programmation, une notion à la fois.",
+   "cours": [
+    {
+     "titre": "Ton 🧭 Parcours, niveau 1 (Atelier de code)",
+     "url": "atelier:parcours",
+     "source": "Sica",
+     "verifie": true
+    },
+    {
+     "titre": "Python Essentials 1 (certificat gratuit)",
+     "url": "https://www.netacad.com/courses/python-essentials-1",
+     "source": "Cisco NetAcad",
+     "verifie": true
+    }
+   ],
+   "jours": [
+    "Parcours : leçons 1 et 2 (afficher, commentaires) 🧭",
+    "Parcours : leçon 3 (variables) 🧭",
+    "Parcours : leçon 4 (calculs) 🧭",
+    "Parcours : leçon 5 (f-strings) 🧭",
+    "Parcours : leçon 6 (input) 🧭",
+    "Parcours : leçon 7 (if / else) 🧭",
+    "Parcours : leçon 8 (for) 🧭",
+    "Python Essentials 1 : module 1 📘",
+    "Parcours : mini-projet « ton profil » 🧭",
+    "Validation + 🎤 entretien mode dev"
+   ],
+   "validation": [
+    "Parcours niveau 1 terminé",
+    "Un petit programme à toi qui pose 2 questions et répond",
+    "Expliquer variable, condition et boucle à l'oral"
+   ],
+   "bonus": [
+    "Défis de l'atelier Bases / Conditions / Boucles",
+    "Python Essentials 1 : modules 2 et 3",
+    "Réécrire un petit script Bash en Python"
+   ],
+   "certificat": "Certificat Cisco Python Essentials 1",
+   "paquet": "DevOps · 06 Python bases",
+   "focus": [
+    "developpement",
+    "code"
+   ]
+  },
+  {
+   "n": 7,
+   "mois": "Mois 4 · Python + web",
+   "titre": "Python 2 : automatiser",
+   "but": "Utiliser Python pour de vrais petits outils d'admin.",
+   "cours": [
+    {
+     "titre": "Ton 🧭 Parcours, niveau 2",
+     "url": "atelier:parcours",
+     "source": "Sica",
+     "verifie": true
+    },
+    {
+     "titre": "Python Essentials 1 (fin)",
+     "url": "https://www.netacad.com/courses/python-essentials-1",
+     "source": "Cisco NetAcad",
+     "verifie": true
+    }
+   ],
+   "jours": [
+    "Listes et boucles sur des listes 🧭",
+    "Dictionnaires 🧭",
+    "Fonctions : paramètres et retour 🧭",
+    "Lire et écrire des fichiers 🧭",
+    "Gérer les erreurs (try / except) 🧭",
+    "JSON : lire une config 🧭",
+    "Lancer des commandes système (subprocess) 🧭",
+    "Lire auth.log de la bulle 🔍",
+    "Ton analyseur de logs SSH 🫧",
+    "Validation + 🎤 entretien mode dev"
+   ],
+   "validation": [
+    "Analyseur de logs SSH : qui a essayé, combien de fois",
+    "Le code est sur GitHub avec un README",
+    "Expliquer dictionnaire et fonction à l'oral"
+   ],
+   "bonus": [
+    "Atelier logs / SOC complet",
+    "Appeler une API (météo) et afficher le résultat",
+    "Ajouter une option --json à ton analyseur"
+   ],
+   "certificat": "Certificat Cisco Python Essentials 1 (si pas fini à l'étape 6)",
+   "paquet": "DevOps · 07 Python automatiser",
+   "focus": [
+    "developpement",
+    "code",
+    "cybersecurite"
+   ]
+  },
+  {
+   "n": 8,
+   "mois": "Mois 4 · Python + web",
+   "titre": "HTML / CSS : portfolio",
+   "but": "Coder ton portfolio SICA, propre et lisible sur téléphone.",
+   "cours": [
+    {
+     "titre": "MDN : Apprendre le développement web",
+     "url": "https://developer.mozilla.org/fr/docs/Learn_web_development",
+     "source": "MDN",
+     "verifie": true
+    },
+    {
+     "titre": "Créez votre site web avec HTML5 et CSS3 (tu l'as déjà : révision)",
+     "url": "https://openclassrooms.com/fr/courses/1603881-creez-votre-site-web-avec-html5-et-css3",
+     "source": "OpenClassrooms",
+     "verifie": true
+    }
+   ],
+   "jours": [
+    "Structure HTML : titres, paragraphes, liens, images 📘",
+    "Sémantique : header, nav, main, footer 📘",
+    "CSS : couleurs, polices, marges 📘",
+    "Flexbox 📘",
+    "Grid 📘",
+    "Responsive : le site sur téléphone 📘",
+    "Portfolio : page d'accueil 🏗️",
+    "Portfolio : page projets (tes 12 étapes !) 🏗️",
+    "Portfolio : page contact + publier sur GitHub 🏗️",
+    "Validation + 🎤 entretien mode dev"
+   ],
+   "validation": [
+    "3 pages qui s'adaptent au téléphone",
+    "Le code est sur GitHub",
+    "Expliquer flexbox à l'oral"
+   ],
+   "bonus": [
+    "Atelier web : XSS et en-têtes de sécurité",
+    "Mode sombre sur ton portfolio",
+    "Score Lighthouse > 90"
+   ],
+   "certificat": "Certificat OpenClassrooms HTML5/CSS3 (tu l'as déjà)",
+   "paquet": "DevOps · 08 Web",
+   "focus": [
+    "developpement"
+   ]
+  },
+  {
+   "n": 9,
+   "mois": "Mois 5 · Serveur + conteneurs",
+   "titre": "Serveur web Nginx",
+   "but": "Servir ton portfolio depuis ton propre serveur, en HTTPS et bien fermé.",
+   "cours": [
+    {
+     "titre": "Gérez votre serveur Linux et ses services",
+     "url": "https://openclassrooms.com/fr/courses/1733551-gerez-votre-serveur-linux-et-ses-services",
+     "source": "OpenClassrooms",
+     "verifie": true
+    },
+    {
+     "titre": "Guide de démarrage Nginx",
+     "url": "https://nginx.org/en/docs/beginners_guide.html",
+     "source": "nginx.org",
+     "verifie": true
+    }
+   ],
+   "jours": [
+    "Installer Nginx dans la bulle 🫧",
+    "Servir une page, comprendre les fichiers de config 🫧",
+    "Servir ton portfolio 🫧",
+    "Les journaux d'accès et d'erreur 🔍",
+    "HTTPS : certificat local 🫧",
+    "Rediriger HTTP vers HTTPS 🫧",
+    "Pare-feu : seulement 22 et 443 🛡️",
+    "fail2ban : bloquer les essais SSH 🛡️",
+    "Vérifier avec nmap depuis ton PC 🛡️",
+    "Validation + 🎤 entretien mode Linux"
+   ],
+   "validation": [
+    "Portfolio servi en HTTPS par la bulle",
+    "nmap prouve que seuls les bons ports sont ouverts",
+    "Expliquer un bloc server { } de Nginx"
+   ],
+   "bonus": [
+    "Reverse proxy vers un petit service Python",
+    "Gérez les services Linux et déployez vos applications (si pas fait)",
+    "Atelier web : en-têtes HTTP"
+   ],
+   "certificat": "Certificat OpenClassrooms du cours",
+   "paquet": "DevOps · 09 Serveur web",
+   "focus": [
+    "linux",
+    "reseaux"
+   ]
+  },
+  {
+   "n": 10,
+   "mois": "Mois 5 · Serveur + conteneurs",
+   "titre": "Podman : conteneurs et pods",
+   "but": "Mettre ton site dans un conteneur, puis plusieurs conteneurs dans un pod.",
+   "cours": [
+    {
+     "titre": "Tutoriel Podman (officiel)",
+     "url": "https://docs.podman.io/en/latest/Introduction.html",
+     "source": "Podman",
+     "verifie": true
+    },
+    {
+     "titre": "Gérez les services Linux et déployez vos applications (partie conteneurs)",
+     "url": "https://openclassrooms.com/fr/courses/8963626-gerez-les-services-linux-et-deployez-vos-applications",
+     "source": "OpenClassrooms",
+     "verifie": true
+    }
+   ],
+   "jours": [
+    "Conteneur, image, registre : les idées 📘",
+    "podman run, ps, logs, stop (et l'appli Pods) 🫧",
+    "Écrire un Containerfile pour ton portfolio 🫧",
+    "Volumes : garder des données 🫧",
+    "Réseau des conteneurs, ports 🫧",
+    "Un pod : site + petit service Python 🫧",
+    "podman compose 🫧",
+    "Le pont Kubernetes : podman kube generate / play 🫧",
+    "Quadlet : le conteneur devient un service systemd 🫧",
+    "Validation + 🎤 entretien mode DevOps"
+   ],
+   "validation": [
+    "Ton site + un service Python lancés en une commande",
+    "Le même pod relancé depuis un fichier Kubernetes",
+    "Expliquer image, conteneur et pod à l'oral"
+   ],
+   "bonus": [
+    "Analyser ton image avec Trivy",
+    "Image plus légère (construction en 2 étapes)",
+    "Quadlet qui démarre au boot"
+   ],
+   "certificat": "Certificat OpenClassrooms (si pas encore fait)",
+   "paquet": "DevOps · 10 Conteneurs",
+   "focus": [
+    "linux",
+    "developpement"
+   ]
+  },
+  {
+   "n": 11,
+   "mois": "Mois 6 · Automatisation",
+   "titre": "CI/CD GitHub Actions",
+   "but": "À chaque push, ton code est vérifié et ton image construite automatiquement.",
+   "cours": [
+    {
+     "titre": "Mettez en place l'intégration et la livraison continues avec la démarche DevOps",
+     "url": "https://openclassrooms.com/fr/courses/2035736-mettez-en-place-lintegration-et-la-livraison-continues-avec-la-demarche-devops",
+     "source": "OpenClassrooms",
+     "verifie": true
+    },
+    {
+     "titre": "Documentation GitHub Actions",
+     "url": "https://docs.github.com/fr/actions",
+     "source": "GitHub",
+     "verifie": true
+    }
+   ],
+   "jours": [
+    "CI / CD : les idées (le cours, partie 1) 📘",
+    "Premier workflow GitHub Actions : « bonjour » 🏗️",
+    "Tester ton code Python automatiquement (pytest) 🏗️",
+    "Vérifier ton HTML automatiquement 🏗️",
+    "Construire l'image du portfolio dans la CI 🏗️",
+    "Publier l'image (registre GitHub) 🏗️",
+    "Secrets : ne jamais mettre un mot de passe dans le code 🛡️",
+    "Le cours, partie 2 : livraison continue 📘",
+    "Badge « pipeline vert » sur ton README 📝",
+    "Validation + 🎤 entretien mode DevOps"
+   ],
+   "validation": [
+    "Un git push déclenche un pipeline vert",
+    "L'image est publiée toute seule",
+    "Expliquer CI et CD à l'oral"
+   ],
+   "bonus": [
+    "Déploiement automatique sur ta bulle",
+    "Tests qui échouent volontairement puis réparés",
+    "Analyse de sécurité dans la CI"
+   ],
+   "certificat": "Certificat OpenClassrooms du cours",
+   "paquet": "DevOps · 11 CI/CD",
+   "focus": [
+    "developpement"
+   ]
+  },
+  {
+   "n": 12,
+   "mois": "Mois 6 · Automatisation",
+   "titre": "Ansible + projet final",
+   "but": "Une VM neuve se configure toute seule et ton site s'y déploie : ton projet DevOps complet.",
+   "cours": [
+    {
+     "titre": "Utilisez Ansible pour automatiser vos tâches de configuration",
+     "url": "https://openclassrooms.com/fr/courses/2035796-utilisez-ansible-pour-automatiser-vos-taches-de-configuration",
+     "source": "OpenClassrooms",
+     "verifie": true
+    },
+    {
+     "titre": "Ansible : bien démarrer (officiel)",
+     "url": "https://docs.ansible.com/ansible/latest/getting_started/index.html",
+     "source": "Ansible",
+     "verifie": true
+    }
+   ],
+   "jours": [
+    "Créer une VM neuve dans Virtual Machine Manager 🖥️",
+    "Ansible : inventaire et première commande 📘",
+    "Playbook : installer des paquets 📘",
+    "Playbook : utilisateurs, SSH, pare-feu 🛡️",
+    "Rôles : ranger ton playbook 📘",
+    "Déployer Podman + ton site avec Ansible 🏗️",
+    "Supervision simple : est-ce que le site répond ? 🩺",
+    "README du projet final 📝",
+    "Vidéo de démo avec ton menu Vidéo 🎬",
+    "Validation + 🎤 entretien complet"
+   ],
+   "validation": [
+    "VM neuve → Ansible → site en ligne, sans rien faire à la main",
+    "Projet documenté sur GitHub",
+    "Vidéo de démo de 2 minutes"
+   ],
+   "bonus": [
+    "Terraform : les bases",
+    "Uptime Kuma pour surveiller ton site",
+    "Présenter le projet au Simulateur d'entretien"
+   ],
+   "certificat": "Certificat OpenClassrooms Ansible",
+   "paquet": "DevOps · 12 Ansible",
+   "focus": [
+    "linux",
+    "developpement"
+   ]
+  },
+  {
+   "n": 13,
+   "mois": "Après · Kubernetes",
+   "titre": "Kubernetes avec k3s",
+   "but": "Passer de Podman à Kubernetes, en douceur, sur une VM légère.",
+   "cours": [
+    {
+     "titre": "Documentation k3s",
+     "url": "https://docs.k3s.io/",
+     "source": "k3s",
+     "verifie": true
+    },
+    {
+     "titre": "Kubernetes : tutoriels de base",
+     "url": "https://kubernetes.io/fr/docs/tutorials/kubernetes-basics/",
+     "source": "Kubernetes",
+     "verifie": true
+    }
+   ],
+   "jours": [
+    "Installer k3s dans une VM 🖥️",
+    "kubectl : voir les nœuds et les pods 📘",
+    "Déployer ton pod de l'étape 10 📘",
+    "Deployment : plusieurs copies de ton site 📘",
+    "Service : rendre le site accessible 📘",
+    "ConfigMap et Secret 🛡️",
+    "Mise à jour sans coupure 📘",
+    "Que se passe-t-il quand un pod plante ? 📘",
+    "Ton portfolio sur k3s 🏗️",
+    "Validation + 🎤 entretien mode DevOps"
+   ],
+   "validation": [
+    "Ton site tourne sur k3s avec 2 copies",
+    "Tu supprimes un pod : il revient tout seul",
+    "Expliquer pod, deployment et service"
+   ],
+   "bonus": [
+    "Ingress avec un nom de domaine local",
+    "Helm : installer une appli",
+    "Préparer Rust (étape suivante)"
+   ],
+   "certificat": "—",
+   "paquet": "DevOps · 13 Kubernetes",
+   "focus": [
+    "linux",
+    "developpement"
+   ]
+  }
+ ]
+}

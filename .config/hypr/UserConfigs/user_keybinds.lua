@@ -155,6 +155,10 @@ bind(
     { description = "sélecteur de dashboard Neovim" }
 )
 
+-- Défilement (layout Scrolling) : on garde seulement Super+Alt+S (bascule V/H) · Super+Alt+H et Super+Ctrl+V libérés (12/11)
+unbind("SUPER ALT", "H")
+unbind("SUPER CTRL", "V")
+
 -- === Workspaces AZERTY ===
 unbind("SUPER", "ampersand")
 bind("SUPER", "ampersand", dispatch("workspace", "1"), { description = "Workspace 1" })
@@ -225,9 +229,36 @@ bind(
   exec_cmd("$HOME/.config/hypr/scripts/ToggleScreenRecording.sh"),
   { description = "🎥 Enregistrement vidéo : démarrer / arrêter" }
 )
+-- ⏪ Remonter le temps (sauvegardes de la config) et 🩺 bilan de santé
+unbind("SUPER CTRL", "Z")
+-- Super+Ctrl+Z retiré : « Remonter le temps » est dans la page 🩺 Santé (Super+Shift+D)
+-- 🎮 Mode jeu retiré (inutile) : Super+Maj+G est libre
+unbind("SUPER SHIFT", "G")
+unbind("SUPER SHIFT", "D")
+bind("SUPER SHIFT", "D", exec_cmd("$HOME/.config/hypr/UserScripts/BilanSante.sh"), { description = "🩺 Bilan de santé de la config" })
+-- 🔤 Texte : OCR d'une zone + traduction (Texte.sh)
+unbind("SUPER ALT", "T")
+bind("SUPER ALT", "T", exec_cmd("$HOME/.config/hypr/UserScripts/Texte.sh menu"), { description = "🔤 Menu Texte (OCR + traduction)" })
+unbind("SUPER SHIFT", "T")
+bind("SUPER SHIFT", "T", exec_cmd("$HOME/.config/hypr/UserScripts/Texte.sh ocr"), { description = "🔤 Lire le texte d'une zone (OCR)" })
+unbind("SUPER CTRL", "T")
+bind("SUPER CTRL", "T", exec_cmd("$HOME/.config/hypr/UserScripts/Texte.sh traduire"), { description = "🌐 Traduire la sélection" })
+-- 🏠 Menu principal du bureau (catégories : santé, apparence, musique, outils, vidéo, barres, aide)
+unbind("SUPER", "Z")
+bind("SUPER", "Z", exec_cmd("python3 $HOME/.config/hypr/UserScripts/Bureau.py"), { description = "🏠 Bureau (fenêtre : rubriques, recherche, souvent utilisés)" })
+-- 🔎 Recherche web : DuckDuckGo par défaut (w / yt / gh / map / tr / g devant = autre site)
+unbind("SUPER", "S")
+bind("SUPER", "S", exec_cmd("$HOME/.config/hypr/UserScripts/Recherche.sh"), { description = "🔎 Recherche web (DuckDuckGo)" })
+-- 🧮 Calculatrice et convertisseur malin (Calcul.sh, moteur qalc)
+unbind("SUPER ALT", "C")
+bind("SUPER ALT", "C", exec_cmd("$HOME/.config/hypr/UserScripts/Calcul.sh"), { description = "🧮 Calculatrice et conversions" })
+
+unbind("SUPER SHIFT", "XF86Favorites")
+-- Super+Shift+★ (menu du format vidéo) retiré le 18/11 : le format se choisit dans Super+Z → 🎬 Studio vidéo
 
 -- Sélecteur des thèmes de la statusline Neovim
-bind("SUPER ALT", "X", exec_cmd("/home/hote/.config/hypr/scripts/LualineThemes.sh"), {description = "Choisir le thème de la statusline Neovim"})
+-- 23/11 : Super+Alt+X (thème Lualine) retiré à la demande de Sica → Super+Z → Neovim, carte « Thème de la barre »
+-- bind("SUPER ALT", "X", exec_cmd("/home/USER/.config/hypr/scripts/LualineThemes.sh"), {description = "Choisir le thème de la statusline Neovim"})
 
 -- Super+Alt+M : menu des modules Neovim
 unbind("SUPER ALT", "M")
@@ -242,13 +273,17 @@ bind(
 unbind("SUPER ALT", "A")
 bind("SUPER ALT", "A", exec_cmd("$HOME/.config/hypr/UserScripts/series/MesSeries.sh"), { description = "Mes séries" })
 
+-- Espaces spéciaux (tiroirs de fenêtres) : menu pour ouvrir / envoyer / ajouter / retirer
+unbind("SUPER SHIFT", "Z")
+bind("SUPER SHIFT", "Z", exec_cmd("$HOME/.config/hypr/UserScripts/Especes.sh"), { description = "🗂️ Espaces spéciaux (tiroirs de fenêtres)" })
+
 -- Démos vidéo de la config (menu, arrêt, passages floutés)
 unbind("SUPER ALT", "Z")
-bind("SUPER ALT", "Z", exec_cmd("$HOME/.config/hypr/UserScripts/demos/DemoMenu.sh"), { description = "Démos vidéo (menu)" })
+bind("SUPER ALT", "Z", exec_cmd("python3 $HOME/.config/hypr/UserScripts/Bureau.py video"), { description = "🎬 Bureau → Vidéo (démos, enregistrer, intros, télécharger)" })
 unbind("SUPER ALT", "Escape")
 bind("SUPER ALT", "Escape", exec_cmd("pkill -f demos/Demo.sh; pkill -f VisiteGuidee.sh"), { description = "Arrêter la démo vidéo" })
 unbind("SUPER ALT", "F")
-bind("SUPER ALT", "F", exec_cmd("python3 $HOME/.config/hypr/UserScripts/demos/DemoFlou.py"), { description = "Vidéo : début / fin d'un passage flouté" })
+bind("SUPER ALT", "F", exec_cmd("$HOME/.config/hypr/UserScripts/Flou.sh raccourci"), { description = "🌫️ Flou : pendant un enregistrement = début / fin d'un passage flouté, sinon menu du flou" })
 
 -- Emojis en français (copie de RofiEmoji.sh avec noms CLDR français)
 unbind("SUPER ALT", "E")
@@ -269,6 +304,41 @@ bind("SUPER", "H", exec_cmd("$HOME/.config/hypr/UserScripts/AideMemoire.sh"), { 
 bind(
     "SUPER ALT",
     "Y",
-    exec_cmd("/home/hote/.config/hypr/UserScripts/CyberBar.sh"),
+    exec_cmd("/home/USER/.config/hypr/UserScripts/CyberBar.sh"),
     { description = "Bascule Waybar Cyber" }
 )
+
+-- 📝 Notes : Super+O = petit menu (mes notes, nouvelle note, ⚡ note rapide, 📥 boîte de réception)
+bind("SUPER", "O", exec_cmd("python3 $HOME/.config/hypr/UserScripts/Notes.py menu"), { description = "📝 menu des notes" })
+
+-- 🤖 IA locale (Ollama) : UserScripts/IA.py — Super+I et Super+Shift+I restent ceux de KooL (master / split)
+bind("SUPER ALT", "I", exec_cmd("python3 $HOME/.config/hypr/UserScripts/IAPoste.py"), { description = "🤖 IA locale : la fenêtre (question, sélection, écran, outils, réglages)" })
+-- Super+Ctrl+I retiré le 18/11 : tout est dans la fenêtre IA (Super+Alt+I → carte 02 « Sur le texte sélectionné »)
+
+-- 🎓 Menu Apprendre (Atelier de code, Clishe, Arc Academy, GameShell, TryHackMe…) : Apprendre.sh + BureauMenu.sh apprendre
+bind("SUPER ALT", "G", exec_cmd("python3 $HOME/.config/hypr/UserScripts/Bureau.py apprendre"), { description = "🎓 Apprendre (page du Bureau)" })
+
+-- (centre de contrôle abandonné : Super+Shift+C remis au comportement par défaut ;
+--  l'accès à la température/ventilo se fait maintenant via Super+Z → Outils → 🌡️ Ventilo)
+
+-- Terminal déroulant (Super+Shift+Entrée) retiré : il ne marchait pas et prenait un raccourci pour rien
+unbind("SUPER SHIFT", "Return")
+
+-- 📌 Super+Alt+P : menu « tâche épinglée » (épingler / liste / afficher la carte)
+bind("SUPER ALT", "P", exec_cmd("python3 $HOME/.config/hypr/UserScripts/Epingle.py menu"), { description = "📌 tâche épinglée" })
+
+-- ◧ Super+X : le panneau (boutons rapides, son, musique, éléments masqués du tiroir, état du PC)
+bind("SUPER", "X", exec_cmd("python3 $HOME/.config/hypr/UserScripts/Panneau.py"), { description = "◧ panneau" })
+
+-- 📸 Captures (16/11) : famille F6 retirée (doublon de Impr, Sica ne s'en sert pas) · Gradia retiré (Swappy fait pareil)
+unbind("SUPER", "F6"); unbind("SUPER SHIFT", "F6"); unbind("SUPER CTRL", "F6"); unbind("SUPER ALT", "F6"); unbind("ALT", "F6")
+unbind("ALT", "Print"); unbind("ALT SHIFT", "S")   -- Hyprshot retiré : doublon de Super+Maj+Impr, rangeait dans un autre dossier
+bind("SUPER ALT", "6", exec_cmd("$HOME/.config/hypr/scripts/ScreenShot.sh --active"), { description = "📸 capture de la fenêtre active uniquement" })
+
+-- 🚀 Super+D : lanceur d'applis en accordéon (01/12, remplace « rofi -show drun »)
+unbind("SUPER", "D")
+bind("SUPER", "D", exec_cmd("python3 $HOME/.config/hypr/UserScripts/Lanceur.py"), { description = "🚀 lanceur d'applis (accordéon)" })
+
+-- 📻 Super+Maj+M : radio (01/12, fenêtre style Super+Z, stations gratuites Radio Browser) — remplace RofiBeats.sh
+unbind("SUPER SHIFT", "M")
+bind("SUPER SHIFT", "M", exec_cmd("python3 $HOME/.config/hypr/UserScripts/Radio.py"), { description = "📻 radio" })

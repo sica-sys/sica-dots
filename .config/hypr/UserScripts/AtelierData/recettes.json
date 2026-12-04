@@ -1,0 +1,2723 @@
+{
+ "version": 1,
+ "themes": [
+  "Bases",
+  "Texte",
+  "Listes",
+  "Dictionnaires",
+  "Conditions",
+  "Boucles",
+  "Fonctions",
+  "Classes",
+  "Fichiers",
+  "Erreurs",
+  "Cyber/réseau",
+  "Maths",
+  "Dates/heure",
+  "Entrée utilisateur",
+  "🌐 Web · mise en page",
+  "🌐 Web · images",
+  "🌐 Web · texte",
+  "🌐 Web · formulaires"
+ ],
+ "recettes": [
+  {
+   "theme": "Bases",
+   "titre": "Afficher du texte",
+   "mots": "afficher texte print écrire bonjour dire message",
+   "explain": "Pour afficher du texte à l'écran : print en Python, console.log en JavaScript, echo en Bash, println! en Rust. Le texte va entre guillemets.",
+   "stdin": "",
+   "sortie": "Bonjour Sica",
+   "variable": false,
+   "id": "r001",
+   "code": {
+    "python": "print(\"Bonjour Sica\")\n",
+    "javascript": "console.log(\"Bonjour Sica\");\n",
+    "bash": "echo \"Bonjour Sica\"\n",
+    "rust": "fn main() {\n    println!(\"Bonjour Sica\");\n}\n"
+   }
+  },
+  {
+   "theme": "Bases",
+   "titre": "Variables",
+   "mots": "variable ranger valeur nom stocker mémoire",
+   "explain": "Une variable est une boîte qui porte un nom et garde une valeur. Ici on range un prénom et une année, puis on les affiche ensemble.",
+   "stdin": "",
+   "sortie": "Sica est là en 2026",
+   "variable": false,
+   "id": "r002",
+   "code": {
+    "python": "prenom = \"Sica\"\nannee = 2026\nprint(prenom, \"est là en\", annee)\n",
+    "javascript": "const prenom = \"Sica\";\nconst annee = 2026;\nconsole.log(prenom, \"est là en\", annee);\n",
+    "bash": "prenom=\"Sica\"\nannee=2026\necho \"$prenom est là en $annee\"\n",
+    "rust": "fn main() {\n    let prenom = \"Sica\";\n    let annee = 2026;\n    println!(\"{} est là en {}\", prenom, annee);\n}\n"
+   }
+  },
+  {
+   "theme": "Bases",
+   "titre": "Additionner deux nombres",
+   "mots": "additionner somme plus calcul addition",
+   "explain": "On range deux nombres dans des variables puis on affiche leur somme. En Bash, le calcul se met entre $(( )).",
+   "stdin": "",
+   "sortie": "7 + 3 = 10",
+   "variable": false,
+   "id": "r003",
+   "code": {
+    "python": "a = 7\nb = 3\nprint(a, \"+\", b, \"=\", a + b)\n",
+    "javascript": "let a = 7;\nlet b = 3;\nconsole.log(a, \"+\", b, \"=\", a + b);\n",
+    "bash": "a=7\nb=3\necho \"$a + $b = $((a + b))\"\n",
+    "rust": "fn main() {\n    let a = 7;\n    let b = 3;\n    println!(\"{} + {} = {}\", a, b, a + b);\n}\n"
+   }
+  },
+  {
+   "theme": "Bases",
+   "titre": "Division et reste",
+   "mots": "division reste modulo quotient entier",
+   "explain": "La division entière donne combien de fois 5 entre dans 17 (3 fois). Le reste (opérateur %) est ce qui dépasse (2). Très utile pour savoir si un nombre est pair.",
+   "stdin": "",
+   "sortie": "17 divisé par 5 : 3 reste 2",
+   "variable": false,
+   "id": "r004",
+   "code": {
+    "python": "print(\"17 divisé par 5 :\", 17 // 5, \"reste\", 17 % 5)\n",
+    "javascript": "console.log(\"17 divisé par 5 :\", Math.floor(17 / 5), \"reste\", 17 % 5);\n",
+    "bash": "echo \"17 divisé par 5 : $((17 / 5)) reste $((17 % 5))\"\n",
+    "rust": "fn main() {\n    let a = 17;\n    let b = 5;\n    println!(\"17 divisé par 5 : {} reste {}\", a / b, a % b);\n}\n"
+   }
+  },
+  {
+   "theme": "Bases",
+   "titre": "Commentaires",
+   "mots": "commentaire note expliquer ignorer",
+   "explain": "Un commentaire est une note pour toi : le langage l'ignore. Il commence par # en Python et Bash, par // en JavaScript et Rust.",
+   "stdin": "",
+   "sortie": "Total : 36",
+   "variable": false,
+   "id": "r005",
+   "code": {
+    "python": "# Un commentaire : Python l'ignore\nprix = 12  # prix en euros\nquantite = 3\nprint(\"Total :\", prix * quantite)\n",
+    "javascript": "// Un commentaire : JavaScript l'ignore\nconst prix = 12; // prix en euros\nconst quantite = 3;\nconsole.log(\"Total :\", prix * quantite);\n",
+    "bash": "# Un commentaire : Bash l'ignore\nprix=12  # prix en euros\nquantite=3\necho \"Total : $((prix * quantite))\"\n",
+    "rust": "fn main() {\n    // Un commentaire : Rust l'ignore\n    let prix = 12; // prix en euros\n    let quantite = 3;\n    println!(\"Total : {}\", prix * quantite);\n}\n"
+   }
+  },
+  {
+   "theme": "Bases",
+   "titre": "Puissance",
+   "mots": "puissance carré exposant multiplication opérateur",
+   "explain": "Les opérateurs de base sont + - * /. La puissance s'écrit ** en Python, JavaScript et Bash, et .pow() en Rust.",
+   "stdin": "",
+   "sortie": "2 puissance 10 = 1024",
+   "variable": false,
+   "id": "r006",
+   "code": {
+    "python": "print(\"2 puissance 10 =\", 2 ** 10)\n",
+    "javascript": "console.log(\"2 puissance 10 =\", 2 ** 10);\n",
+    "bash": "echo \"2 puissance 10 = $((2 ** 10))\"\n",
+    "rust": "fn main() {\n    println!(\"2 puissance 10 = {}\", 2_i32.pow(10));\n}\n"
+   }
+  },
+  {
+   "theme": "Bases",
+   "titre": "Arrondir à 2 décimales",
+   "mots": "arrondir décimale virgule flottant format nombre",
+   "explain": "On veut toujours deux chiffres après la virgule. Python et Rust utilisent un format (:.2f), JavaScript la méthode toFixed(2), Bash la commande printf.",
+   "stdin": "",
+   "sortie": "3.14",
+   "variable": false,
+   "id": "r007",
+   "code": {
+    "python": "pi = 3.14159\nprint(f\"{pi:.2f}\")\n",
+    "javascript": "const pi = 3.14159;\nconsole.log(pi.toFixed(2));\n",
+    "bash": "pi=3.14159\nLC_ALL=C printf \"%.2f\\n\" \"$pi\"\n",
+    "rust": "fn main() {\n    let pi = 3.14159;\n    println!(\"{:.2}\", pi);\n}\n"
+   }
+  },
+  {
+   "theme": "Bases",
+   "titre": "Échanger deux valeurs",
+   "mots": "échanger swap permuter inverser variables",
+   "explain": "Pour échanger deux variables sans perdre l'une des deux : Python et JavaScript le font en une ligne, Bash passe par une variable temporaire, Rust a std::mem::swap.",
+   "stdin": "",
+   "sortie": "2 1",
+   "variable": false,
+   "id": "r008",
+   "code": {
+    "python": "a = 1\nb = 2\na, b = b, a\nprint(a, b)\n",
+    "javascript": "let a = 1;\nlet b = 2;\n[a, b] = [b, a];\nconsole.log(a, b);\n",
+    "bash": "a=1\nb=2\ntmp=$a\na=$b\nb=$tmp\necho \"$a $b\"\n",
+    "rust": "fn main() {\n    let mut a = 1;\n    let mut b = 2;\n    std::mem::swap(&mut a, &mut b);\n    println!(\"{} {}\", a, b);\n}\n"
+   }
+  },
+  {
+   "theme": "Texte",
+   "titre": "Majuscules",
+   "mots": "majuscule maj upper casse texte",
+   "explain": "Mettre un texte en majuscules : upper() en Python, toUpperCase() en JavaScript, ${s^^} en Bash, to_uppercase() en Rust.",
+   "stdin": "",
+   "sortie": "BONJOUR SICA",
+   "variable": false,
+   "id": "r009",
+   "code": {
+    "python": "s = \"Bonjour Sica\"\nprint(s.upper())\n",
+    "javascript": "const s = \"Bonjour Sica\";\nconsole.log(s.toUpperCase());\n",
+    "bash": "s=\"Bonjour Sica\"\necho \"${s^^}\"\n",
+    "rust": "fn main() {\n    let s = \"Bonjour Sica\";\n    println!(\"{}\", s.to_uppercase());\n}\n"
+   }
+  },
+  {
+   "theme": "Texte",
+   "titre": "Longueur d'un texte",
+   "mots": "longueur taille combien caractères len",
+   "explain": "Compter les caractères : len() en Python, .length en JavaScript, ${#s} en Bash, .len() en Rust.",
+   "stdin": "",
+   "sortie": "12",
+   "variable": false,
+   "id": "r010",
+   "code": {
+    "python": "s = \"Bonjour Sica\"\nprint(len(s))\n",
+    "javascript": "const s = \"Bonjour Sica\";\nconsole.log(s.length);\n",
+    "bash": "s=\"Bonjour Sica\"\necho \"${#s}\"\n",
+    "rust": "fn main() {\n    let s = \"Bonjour Sica\";\n    println!(\"{}\", s.len());\n}\n"
+   }
+  },
+  {
+   "theme": "Texte",
+   "titre": "Remplacer un mot",
+   "mots": "remplacer replace changer substituer mot",
+   "explain": "Remplacer une partie d'un texte par une autre. Le texte d'origine ne change pas : on obtient une nouvelle version.",
+   "stdin": "",
+   "sortie": "Bonjour monde",
+   "variable": false,
+   "id": "r011",
+   "code": {
+    "python": "s = \"Bonjour Sica\"\nprint(s.replace(\"Sica\", \"monde\"))\n",
+    "javascript": "const s = \"Bonjour Sica\";\nconsole.log(s.replace(\"Sica\", \"monde\"));\n",
+    "bash": "s=\"Bonjour Sica\"\necho \"${s/Sica/monde}\"\n",
+    "rust": "fn main() {\n    let s = \"Bonjour Sica\";\n    println!(\"{}\", s.replace(\"Sica\", \"monde\"));\n}\n"
+   }
+  },
+  {
+   "theme": "Texte",
+   "titre": "Découper un texte",
+   "mots": "découper split séparer virgule mots liste",
+   "explain": "Découper un texte à chaque virgule donne une liste de morceaux, qu'on peut ensuite parcourir.",
+   "stdin": "",
+   "sortie": "pomme\nkiwi\nmangue",
+   "variable": false,
+   "id": "r012",
+   "code": {
+    "python": "for fruit in \"pomme,kiwi,mangue\".split(\",\"):\n    print(fruit)\n",
+    "javascript": "for (const fruit of \"pomme,kiwi,mangue\".split(\",\")) {\n  console.log(fruit);\n}\n",
+    "bash": "IFS=',' read -ra fruits <<< \"pomme,kiwi,mangue\"\nfor fruit in \"${fruits[@]}\"; do\n  echo \"$fruit\"\ndone\n",
+    "rust": "fn main() {\n    for fruit in \"pomme,kiwi,mangue\".split(',') {\n        println!(\"{}\", fruit);\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Texte",
+   "titre": "Assembler des mots",
+   "mots": "assembler join coller concaténer joindre",
+   "explain": "L'inverse de découper : coller plusieurs morceaux avec un séparateur entre eux (ici un espace).",
+   "stdin": "",
+   "sortie": "un deux trois",
+   "variable": false,
+   "id": "r013",
+   "code": {
+    "python": "mots = [\"un\", \"deux\", \"trois\"]\nprint(\" \".join(mots))\n",
+    "javascript": "const mots = [\"un\", \"deux\", \"trois\"];\nconsole.log(mots.join(\" \"));\n",
+    "bash": "mots=(\"un\" \"deux\" \"trois\")\necho \"${mots[*]}\"\n",
+    "rust": "fn main() {\n    let mots = [\"un\", \"deux\", \"trois\"];\n    println!(\"{}\", mots.join(\" \"));\n}\n"
+   }
+  },
+  {
+   "theme": "Texte",
+   "titre": "Chercher un mot",
+   "mots": "chercher trouver contient dans présent in includes",
+   "explain": "Savoir si un mot est présent dans un texte : « in » en Python, includes() en JavaScript, [[ ... == *mot* ]] en Bash, contains() en Rust.",
+   "stdin": "",
+   "sortie": "Sica → trouvé\nParis → absent",
+   "variable": false,
+   "id": "r014",
+   "code": {
+    "python": "s = \"Bonjour Sica\"\nfor mot in [\"Sica\", \"Paris\"]:\n    print(mot, \"→\", \"trouvé\" if mot in s else \"absent\")\n",
+    "javascript": "const s = \"Bonjour Sica\";\nfor (const mot of [\"Sica\", \"Paris\"]) {\n  console.log(mot, \"→\", s.includes(mot) ? \"trouvé\" : \"absent\");\n}\n",
+    "bash": "s=\"Bonjour Sica\"\nfor mot in Sica Paris; do\n  if [[ \"$s\" == *\"$mot\"* ]]; then r=\"trouvé\"; else r=\"absent\"; fi\n  echo \"$mot → $r\"\ndone\n",
+    "rust": "fn main() {\n    let s = \"Bonjour Sica\";\n    for mot in [\"Sica\", \"Paris\"] {\n        let r = if s.contains(mot) { \"trouvé\" } else { \"absent\" };\n        println!(\"{} → {}\", mot, r);\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Texte",
+   "titre": "Inverser un texte",
+   "mots": "inverser retourner miroir reverse à l'envers",
+   "explain": "Lire un texte à l'envers : en Python une tranche [::-1], en JavaScript on passe par une liste de lettres, en Bash la commande rev, en Rust chars().rev().",
+   "stdin": "",
+   "sortie": "aciS ruojnoB",
+   "variable": false,
+   "id": "r015",
+   "code": {
+    "python": "s = \"Bonjour Sica\"\nprint(s[::-1])\n",
+    "javascript": "const s = \"Bonjour Sica\";\nconsole.log([...s].reverse().join(\"\"));\n",
+    "bash": "s=\"Bonjour Sica\"\necho \"$s\" | rev\n",
+    "rust": "fn main() {\n    let s = \"Bonjour Sica\";\n    let inverse: String = s.chars().rev().collect();\n    println!(\"{}\", inverse);\n}\n"
+   }
+  },
+  {
+   "theme": "Texte",
+   "titre": "Compter une lettre",
+   "mots": "compter lettre occurrences combien fois count",
+   "explain": "Combien de fois la lettre « o » apparaît dans la phrase ? Python a count(), les autres langages découpent ou filtrent.",
+   "stdin": "",
+   "sortie": "4",
+   "variable": false,
+   "id": "r016",
+   "code": {
+    "python": "s = \"bonjour tout le monde\"\nprint(s.count(\"o\"))\n",
+    "javascript": "const s = \"bonjour tout le monde\";\nconsole.log(s.split(\"o\").length - 1);\n",
+    "bash": "s=\"bonjour tout le monde\"\nseul=\"${s//[^o]/}\"\necho \"${#seul}\"\n",
+    "rust": "fn main() {\n    let s = \"bonjour tout le monde\";\n    println!(\"{}\", s.matches('o').count());\n}\n"
+   }
+  },
+  {
+   "theme": "Listes",
+   "titre": "Parcourir une liste",
+   "mots": "liste tableau parcourir boucle chaque élément for",
+   "explain": "Une liste garde plusieurs valeurs dans l'ordre. Une boucle for prend chaque élément à tour de rôle.",
+   "stdin": "",
+   "sortie": "pomme\nkiwi\nmangue",
+   "variable": false,
+   "id": "r017",
+   "code": {
+    "python": "fruits = [\"pomme\", \"kiwi\", \"mangue\"]\nfor f in fruits:\n    print(f)\n",
+    "javascript": "const fruits = [\"pomme\", \"kiwi\", \"mangue\"];\nfor (const f of fruits) {\n  console.log(f);\n}\n",
+    "bash": "fruits=(\"pomme\" \"kiwi\" \"mangue\")\nfor f in \"${fruits[@]}\"; do\n  echo \"$f\"\ndone\n",
+    "rust": "fn main() {\n    let fruits = [\"pomme\", \"kiwi\", \"mangue\"];\n    for f in fruits {\n        println!(\"{}\", f);\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Listes",
+   "titre": "Ajouter à une liste",
+   "mots": "ajouter append push élément fin liste",
+   "explain": "Ajouter un élément à la fin : append() en Python, push() en JavaScript, += en Bash, push() en Rust (la liste doit être « mut »).",
+   "stdin": "",
+   "sortie": "pomme, kiwi, mangue, fraise",
+   "variable": false,
+   "id": "r018",
+   "code": {
+    "python": "fruits = [\"pomme\", \"kiwi\", \"mangue\"]\nfruits.append(\"fraise\")\nprint(\", \".join(fruits))\n",
+    "javascript": "const fruits = [\"pomme\", \"kiwi\", \"mangue\"];\nfruits.push(\"fraise\");\nconsole.log(fruits.join(\", \"));\n",
+    "bash": "fruits=(\"pomme\" \"kiwi\" \"mangue\")\nfruits+=(\"fraise\")\nprintf -v r '%s, ' \"${fruits[@]}\"\necho \"${r%, }\"\n",
+    "rust": "fn main() {\n    let mut fruits = vec![\"pomme\", \"kiwi\", \"mangue\"];\n    fruits.push(\"fraise\");\n    println!(\"{}\", fruits.join(\", \"));\n}\n"
+   }
+  },
+  {
+   "theme": "Listes",
+   "titre": "Trier des nombres",
+   "mots": "trier sort ordre croissant classer",
+   "explain": "Trier du plus petit au plus grand. Attention en JavaScript : sans fonction de comparaison, sort() trie comme du texte.",
+   "stdin": "",
+   "sortie": "1 2 5 9",
+   "variable": false,
+   "id": "r019",
+   "code": {
+    "python": "nombres = [5, 2, 9, 1]\nprint(*sorted(nombres))\n",
+    "javascript": "const nombres = [5, 2, 9, 1];\nconsole.log([...nombres].sort((a, b) => a - b).join(\" \"));\n",
+    "bash": "nombres=(5 2 9 1)\nprintf '%s\\n' \"${nombres[@]}\" | sort -n | paste -sd' '\n",
+    "rust": "fn main() {\n    let mut nombres = vec![5, 2, 9, 1];\n    nombres.sort();\n    let txt: Vec<String> = nombres.iter().map(|n| n.to_string()).collect();\n    println!(\"{}\", txt.join(\" \"));\n}\n"
+   }
+  },
+  {
+   "theme": "Listes",
+   "titre": "Filtrer une liste",
+   "mots": "filtrer filter garder condition supérieur",
+   "explain": "Garder seulement les éléments qui respectent une condition (ici : plus grands que 3).",
+   "stdin": "",
+   "sortie": "5 9 4",
+   "variable": false,
+   "id": "r020",
+   "code": {
+    "python": "nombres = [5, 2, 9, 1, 4]\nprint(*[n for n in nombres if n > 3])\n",
+    "javascript": "const nombres = [5, 2, 9, 1, 4];\nconsole.log(nombres.filter(n => n > 3).join(\" \"));\n",
+    "bash": "nombres=(5 2 9 1 4)\nres=()\nfor n in \"${nombres[@]}\"; do\n  (( n > 3 )) && res+=(\"$n\")\ndone\necho \"${res[*]}\"\n",
+    "rust": "fn main() {\n    let nombres = [5, 2, 9, 1, 4];\n    let res: Vec<String> = nombres.iter().filter(|&&n| n > 3).map(|n| n.to_string()).collect();\n    println!(\"{}\", res.join(\" \"));\n}\n"
+   }
+  },
+  {
+   "theme": "Listes",
+   "titre": "Somme et moyenne",
+   "mots": "somme moyenne total calcul liste",
+   "explain": "Additionner tous les nombres d'une liste, puis diviser par leur nombre pour avoir la moyenne.",
+   "stdin": "",
+   "sortie": "somme = 108\nmoyenne = 18",
+   "variable": false,
+   "id": "r021",
+   "code": {
+    "python": "notes = [4, 8, 15, 16, 23, 42]\nprint(\"somme =\", sum(notes))\nprint(\"moyenne =\", sum(notes) // len(notes))\n",
+    "javascript": "const notes = [4, 8, 15, 16, 23, 42];\nconst somme = notes.reduce((t, n) => t + n, 0);\nconsole.log(\"somme =\", somme);\nconsole.log(\"moyenne =\", Math.floor(somme / notes.length));\n",
+    "bash": "notes=(4 8 15 16 23 42)\nsomme=0\nfor n in \"${notes[@]}\"; do somme=$((somme + n)); done\necho \"somme = $somme\"\necho \"moyenne = $((somme / ${#notes[@]}))\"\n",
+    "rust": "fn main() {\n    let notes = [4, 8, 15, 16, 23, 42];\n    let somme: i32 = notes.iter().sum();\n    println!(\"somme = {}\", somme);\n    println!(\"moyenne = {}\", somme / notes.len() as i32);\n}\n"
+   }
+  },
+  {
+   "theme": "Listes",
+   "titre": "Enlever les doublons",
+   "mots": "doublons unique set supprimer répétitions",
+   "explain": "Garder chaque valeur une seule fois, dans l'ordre d'apparition.",
+   "stdin": "",
+   "sortie": "1 2 3",
+   "variable": false,
+   "id": "r022",
+   "code": {
+    "python": "nombres = [1, 2, 2, 3, 3, 3]\nprint(*dict.fromkeys(nombres))\n",
+    "javascript": "const nombres = [1, 2, 2, 3, 3, 3];\nconsole.log([...new Set(nombres)].join(\" \"));\n",
+    "bash": "nombres=(1 2 2 3 3 3)\nprintf '%s\\n' \"${nombres[@]}\" | awk '!vu[$0]++' | paste -sd' '\n",
+    "rust": "fn main() {\n    let nombres = [1, 2, 2, 3, 3, 3];\n    let mut uniques: Vec<i32> = Vec::new();\n    for n in nombres {\n        if !uniques.contains(&n) {\n            uniques.push(n);\n        }\n    }\n    let txt: Vec<String> = uniques.iter().map(|n| n.to_string()).collect();\n    println!(\"{}\", txt.join(\" \"));\n}\n"
+   }
+  },
+  {
+   "theme": "Listes",
+   "titre": "Trouver le plus grand",
+   "mots": "maximum max plus grand maxi",
+   "explain": "Trouver le plus grand élément d'une liste.",
+   "stdin": "",
+   "sortie": "9",
+   "variable": false,
+   "id": "r023",
+   "code": {
+    "python": "nombres = [5, 2, 9, 1]\nprint(max(nombres))\n",
+    "javascript": "const nombres = [5, 2, 9, 1];\nconsole.log(Math.max(...nombres));\n",
+    "bash": "nombres=(5 2 9 1)\nprintf '%s\\n' \"${nombres[@]}\" | sort -n | tail -1\n",
+    "rust": "fn main() {\n    let nombres = [5, 2, 9, 1];\n    println!(\"{}\", nombres.iter().max().unwrap());\n}\n"
+   }
+  },
+  {
+   "theme": "Listes",
+   "titre": "Inverser une liste",
+   "mots": "inverser reverse renverser ordre contraire",
+   "explain": "Lire une liste de la fin vers le début.",
+   "stdin": "",
+   "sortie": "4 3 2 1",
+   "variable": false,
+   "id": "r024",
+   "code": {
+    "python": "nombres = [1, 2, 3, 4]\nprint(*reversed(nombres))\n",
+    "javascript": "const nombres = [1, 2, 3, 4];\nconsole.log([...nombres].reverse().join(\" \"));\n",
+    "bash": "nombres=(1 2 3 4)\nres=()\nfor ((i = ${#nombres[@]} - 1; i >= 0; i--)); do res+=(\"${nombres[i]}\"); done\necho \"${res[*]}\"\n",
+    "rust": "fn main() {\n    let nombres = [1, 2, 3, 4];\n    let txt: Vec<String> = nombres.iter().rev().map(|n| n.to_string()).collect();\n    println!(\"{}\", txt.join(\" \"));\n}\n"
+   }
+  },
+  {
+   "theme": "Dictionnaires",
+   "titre": "Créer et lire",
+   "mots": "dictionnaire clé valeur objet map créer lire",
+   "explain": "Un dictionnaire range des valeurs sous des noms (les clés) : on retrouve une valeur grâce à sa clé. Python : dict, JavaScript : objet, Bash : tableau associatif, Rust : HashMap.",
+   "stdin": "",
+   "sortie": "Sica",
+   "variable": false,
+   "id": "r025",
+   "code": {
+    "python": "perso = {\"nom\": \"Sica\", \"ville\": \"Paris\"}\nprint(perso[\"nom\"])\n",
+    "javascript": "const perso = { nom: \"Sica\", ville: \"Paris\" };\nconsole.log(perso[\"nom\"]);\n",
+    "bash": "declare -A perso=([nom]=\"Sica\" [ville]=\"Paris\")\necho \"${perso[nom]}\"\n",
+    "rust": "use std::collections::HashMap;\n\nfn main() {\n    let perso = HashMap::from([(\"nom\", \"Sica\"), (\"ville\", \"Paris\")]);\n    println!(\"{}\", perso[\"nom\"]);\n}\n"
+   }
+  },
+  {
+   "theme": "Dictionnaires",
+   "titre": "Clé absente",
+   "mots": "absente défaut get inconnu existe",
+   "explain": "Lire une clé qui n'existe pas peut planter. On donne alors une valeur par défaut : get() en Python, ?? en JavaScript, :- en Bash, unwrap_or() en Rust.",
+   "stdin": "",
+   "sortie": "inconnu",
+   "variable": false,
+   "id": "r026",
+   "code": {
+    "python": "perso = {\"nom\": \"Sica\", \"ville\": \"Paris\"}\nprint(perso.get(\"age\", \"inconnu\"))\n",
+    "javascript": "const perso = { nom: \"Sica\", ville: \"Paris\" };\nconsole.log(perso.age ?? \"inconnu\");\n",
+    "bash": "declare -A perso=([nom]=\"Sica\" [ville]=\"Paris\")\necho \"${perso[age]:-inconnu}\"\n",
+    "rust": "use std::collections::HashMap;\n\nfn main() {\n    let perso = HashMap::from([(\"nom\", \"Sica\"), (\"ville\", \"Paris\")]);\n    println!(\"{}\", perso.get(\"age\").unwrap_or(&\"inconnu\"));\n}\n"
+   }
+  },
+  {
+   "theme": "Dictionnaires",
+   "titre": "Parcourir un dictionnaire",
+   "mots": "parcourir boucle clés valeurs items for dictionnaire",
+   "explain": "Passer en revue toutes les clés et leurs valeurs. Ici on trie les clés pour avoir toujours le même ordre.",
+   "stdin": "",
+   "sortie": "nom : Sica\nville : Paris",
+   "variable": false,
+   "id": "r027",
+   "code": {
+    "python": "perso = {\"ville\": \"Paris\", \"nom\": \"Sica\"}\nfor cle in sorted(perso):\n    print(cle, \":\", perso[cle])\n",
+    "javascript": "const perso = { ville: \"Paris\", nom: \"Sica\" };\nfor (const cle of Object.keys(perso).sort()) {\n  console.log(cle, \":\", perso[cle]);\n}\n",
+    "bash": "declare -A perso=([ville]=\"Paris\" [nom]=\"Sica\")\nfor cle in $(printf '%s\\n' \"${!perso[@]}\" | sort); do\n  echo \"$cle : ${perso[$cle]}\"\ndone\n",
+    "rust": "use std::collections::BTreeMap;\n\nfn main() {\n    let perso = BTreeMap::from([(\"ville\", \"Paris\"), (\"nom\", \"Sica\")]);\n    for (cle, val) in &perso {\n        println!(\"{} : {}\", cle, val);\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Dictionnaires",
+   "titre": "Compter les mots",
+   "mots": "compter mots fréquence occurrences dictionnaire",
+   "explain": "Un dictionnaire sert souvent de compteur : pour chaque mot, on ajoute 1 à son total.",
+   "stdin": "",
+   "sortie": "chat 3\nchien 2\noiseau 1",
+   "variable": false,
+   "id": "r028",
+   "code": {
+    "python": "texte = \"chat chien chat oiseau chat chien\"\ncompte = {}\nfor mot in texte.split():\n    compte[mot] = compte.get(mot, 0) + 1\nfor mot in sorted(compte):\n    print(mot, compte[mot])\n",
+    "javascript": "const texte = \"chat chien chat oiseau chat chien\";\nconst compte = {};\nfor (const mot of texte.split(\" \")) {\n  compte[mot] = (compte[mot] ?? 0) + 1;\n}\nfor (const mot of Object.keys(compte).sort()) {\n  console.log(mot, compte[mot]);\n}\n",
+    "bash": "texte=\"chat chien chat oiseau chat chien\"\ndeclare -A compte\nfor mot in $texte; do\n  compte[$mot]=$(( ${compte[$mot]:-0} + 1 ))\ndone\nfor mot in $(printf '%s\\n' \"${!compte[@]}\" | sort); do\n  echo \"$mot ${compte[$mot]}\"\ndone\n",
+    "rust": "use std::collections::BTreeMap;\n\nfn main() {\n    let texte = \"chat chien chat oiseau chat chien\";\n    let mut compte = BTreeMap::new();\n    for mot in texte.split_whitespace() {\n        *compte.entry(mot).or_insert(0) += 1;\n    }\n    for (mot, n) in &compte {\n        println!(\"{} {}\", mot, n);\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Dictionnaires",
+   "titre": "Ajouter une clé",
+   "mots": "ajouter modifier clé nouvelle insérer",
+   "explain": "Ajouter une clé qui n'existe pas encore (ou modifier une clé existante), puis compter les clés.",
+   "stdin": "",
+   "sortie": "3",
+   "variable": false,
+   "id": "r029",
+   "code": {
+    "python": "perso = {\"nom\": \"Sica\", \"ville\": \"Paris\"}\nperso[\"age\"] = \"25\"\nprint(len(perso))\n",
+    "javascript": "const perso = { nom: \"Sica\", ville: \"Paris\" };\nperso.age = \"25\";\nconsole.log(Object.keys(perso).length);\n",
+    "bash": "declare -A perso=([nom]=\"Sica\" [ville]=\"Paris\")\nperso[age]=\"25\"\necho \"${#perso[@]}\"\n",
+    "rust": "use std::collections::HashMap;\n\nfn main() {\n    let mut perso = HashMap::from([(\"nom\", \"Sica\"), (\"ville\", \"Paris\")]);\n    perso.insert(\"age\", \"25\");\n    println!(\"{}\", perso.len());\n}\n"
+   }
+  },
+  {
+   "theme": "Dictionnaires",
+   "titre": "Supprimer une clé",
+   "mots": "supprimer enlever retirer delete clé",
+   "explain": "Retirer une clé et sa valeur du dictionnaire.",
+   "stdin": "",
+   "sortie": "age, nom",
+   "variable": false,
+   "id": "r030",
+   "code": {
+    "python": "perso = {\"nom\": \"Sica\", \"ville\": \"Paris\", \"age\": \"25\"}\ndel perso[\"ville\"]\nprint(\", \".join(sorted(perso)))\n",
+    "javascript": "const perso = { nom: \"Sica\", ville: \"Paris\", age: \"25\" };\ndelete perso.ville;\nconsole.log(Object.keys(perso).sort().join(\", \"));\n",
+    "bash": "declare -A perso=([nom]=\"Sica\" [ville]=\"Paris\" [age]=\"25\")\nunset 'perso[ville]'\nprintf '%s\\n' \"${!perso[@]}\" | sort | paste -sd',' | sed 's/,/, /g'\n",
+    "rust": "use std::collections::BTreeMap;\n\nfn main() {\n    let mut perso = BTreeMap::from([(\"nom\", \"Sica\"), (\"ville\", \"Paris\"), (\"age\", \"25\")]);\n    perso.remove(\"ville\");\n    let cles: Vec<&str> = perso.keys().cloned().collect();\n    println!(\"{}\", cles.join(\", \"));\n}\n"
+   }
+  },
+  {
+   "theme": "Dictionnaires",
+   "titre": "Trier par valeur",
+   "mots": "trier valeur classement score podium",
+   "explain": "Classer les éléments d'un dictionnaire du plus grand score au plus petit.",
+   "stdin": "",
+   "sortie": "sica 9\ntom 5\nlea 3",
+   "variable": false,
+   "id": "r031",
+   "code": {
+    "python": "scores = {\"lea\": 3, \"sica\": 9, \"tom\": 5}\nfor nom, pts in sorted(scores.items(), key=lambda x: x[1], reverse=True):\n    print(nom, pts)\n",
+    "javascript": "const scores = { lea: 3, sica: 9, tom: 5 };\nfor (const [nom, pts] of Object.entries(scores).sort((a, b) => b[1] - a[1])) {\n  console.log(nom, pts);\n}\n",
+    "bash": "declare -A scores=([lea]=3 [sica]=9 [tom]=5)\nfor nom in \"${!scores[@]}\"; do\n  echo \"${scores[$nom]} $nom\"\ndone | sort -rn | while read -r pts nom; do\n  echo \"$nom $pts\"\ndone\n",
+    "rust": "fn main() {\n    let mut scores = vec![(\"lea\", 3), (\"sica\", 9), (\"tom\", 5)];\n    scores.sort_by(|a, b| b.1.cmp(&a.1));\n    for (nom, pts) in scores {\n        println!(\"{} {}\", nom, pts);\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Dictionnaires",
+   "titre": "Dictionnaire dans un dictionnaire",
+   "mots": "imbriqué niveau sous-dictionnaire fiche profil",
+   "explain": "On peut ranger un dictionnaire dans un autre, pour des fiches (une par personne). En Bash il n'y a pas d'imbrication : on colle les noms de clés avec un point.",
+   "stdin": "",
+   "sortie": "Paris",
+   "variable": false,
+   "id": "r032",
+   "code": {
+    "python": "users = {\"sica\": {\"ville\": \"Paris\", \"age\": 25}}\nprint(users[\"sica\"][\"ville\"])\n",
+    "javascript": "const users = { sica: { ville: \"Paris\", age: 25 } };\nconsole.log(users[\"sica\"][\"ville\"]);\n",
+    "bash": "declare -A users=([sica.ville]=\"Paris\" [sica.age]=\"25\")\necho \"${users[sica.ville]}\"\n",
+    "rust": "use std::collections::HashMap;\n\nfn main() {\n    let sica = HashMap::from([(\"ville\", \"Paris\"), (\"age\", \"25\")]);\n    let users = HashMap::from([(\"sica\", sica)]);\n    println!(\"{}\", users[\"sica\"][\"ville\"]);\n}\n"
+   }
+  },
+  {
+   "theme": "Conditions",
+   "titre": "Pair ou impair",
+   "mots": "pair impair condition if sinon modulo test",
+   "explain": "Une condition (si… sinon) choisit quoi faire selon un cas. Un nombre est pair si le reste de sa division par 2 vaut 0.",
+   "stdin": "",
+   "sortie": "pair",
+   "variable": false,
+   "id": "r033",
+   "code": {
+    "python": "n = 4\nif n % 2 == 0:\n    print(\"pair\")\nelse:\n    print(\"impair\")\n",
+    "javascript": "const n = 4;\nif (n % 2 === 0) {\n  console.log(\"pair\");\n} else {\n  console.log(\"impair\");\n}\n",
+    "bash": "n=4\nif (( n % 2 == 0 )); then\n  echo \"pair\"\nelse\n  echo \"impair\"\nfi\n",
+    "rust": "fn main() {\n    let n = 4;\n    if n % 2 == 0 {\n        println!(\"pair\");\n    } else {\n        println!(\"impair\");\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Conditions",
+   "titre": "Le plus grand de deux",
+   "mots": "comparer plus grand maximum deux nombres supérieur",
+   "explain": "Comparer deux nombres avec > et afficher le plus grand.",
+   "stdin": "",
+   "sortie": "12",
+   "variable": false,
+   "id": "r034",
+   "code": {
+    "python": "a = 7\nb = 12\nif a > b:\n    print(a)\nelse:\n    print(b)\n",
+    "javascript": "const a = 7;\nconst b = 12;\nif (a > b) {\n  console.log(a);\n} else {\n  console.log(b);\n}\n",
+    "bash": "a=7\nb=12\nif (( a > b )); then\n  echo \"$a\"\nelse\n  echo \"$b\"\nfi\n",
+    "rust": "fn main() {\n    let a = 7;\n    let b = 12;\n    if a > b {\n        println!(\"{}\", a);\n    } else {\n        println!(\"{}\", b);\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Conditions",
+   "titre": "Majeur ou mineur",
+   "mots": "majeur mineur âge age 18 ans",
+   "explain": "Tester un âge. Les opérateurs de comparaison sont >= (plus grand ou égal), <=, ==, !=.",
+   "stdin": "",
+   "sortie": "mineur",
+   "variable": false,
+   "id": "r035",
+   "code": {
+    "python": "age = 17\nif age >= 18:\n    print(\"majeur\")\nelse:\n    print(\"mineur\")\n",
+    "javascript": "const age = 17;\nif (age >= 18) {\n  console.log(\"majeur\");\n} else {\n  console.log(\"mineur\");\n}\n",
+    "bash": "age=17\nif (( age >= 18 )); then\n  echo \"majeur\"\nelse\n  echo \"mineur\"\nfi\n",
+    "rust": "fn main() {\n    let age = 17;\n    if age >= 18 {\n        println!(\"majeur\");\n    } else {\n        println!(\"mineur\");\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Conditions",
+   "titre": "Note en mention",
+   "mots": "mention note elif plusieurs conditions bac",
+   "explain": "Plusieurs conditions à la suite : le programme prend la première qui est vraie. Python écrit « elif », les autres « else if ».",
+   "stdin": "",
+   "sortie": "Bien",
+   "variable": false,
+   "id": "r036",
+   "code": {
+    "python": "note = 14\nif note >= 16:\n    print(\"Très bien\")\nelif note >= 14:\n    print(\"Bien\")\nelif note >= 12:\n    print(\"Assez bien\")\nelif note >= 10:\n    print(\"Passable\")\nelse:\n    print(\"Insuffisant\")\n",
+    "javascript": "const note = 14;\nif (note >= 16) {\n  console.log(\"Très bien\");\n} else if (note >= 14) {\n  console.log(\"Bien\");\n} else if (note >= 12) {\n  console.log(\"Assez bien\");\n} else if (note >= 10) {\n  console.log(\"Passable\");\n} else {\n  console.log(\"Insuffisant\");\n}\n",
+    "bash": "note=14\nif (( note >= 16 )); then\n  echo \"Très bien\"\nelif (( note >= 14 )); then\n  echo \"Bien\"\nelif (( note >= 12 )); then\n  echo \"Assez bien\"\nelif (( note >= 10 )); then\n  echo \"Passable\"\nelse\n  echo \"Insuffisant\"\nfi\n",
+    "rust": "fn main() {\n    let note = 14;\n    if note >= 16 {\n        println!(\"Très bien\");\n    } else if note >= 14 {\n        println!(\"Bien\");\n    } else if note >= 12 {\n        println!(\"Assez bien\");\n    } else if note >= 10 {\n        println!(\"Passable\");\n    } else {\n        println!(\"Insuffisant\");\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Conditions",
+   "titre": "Plusieurs cas (match)",
+   "mots": "switch match case jour semaine choix",
+   "explain": "Quand on teste une même valeur contre plusieurs cas : match en Python et Rust, switch en JavaScript, case en Bash. Le cas « par défaut » attrape tout le reste.",
+   "stdin": "",
+   "sortie": "mercredi",
+   "variable": false,
+   "id": "r037",
+   "code": {
+    "python": "jour = 3\nmatch jour:\n    case 1:\n        print(\"lundi\")\n    case 2:\n        print(\"mardi\")\n    case 3:\n        print(\"mercredi\")\n    case _:\n        print(\"un autre jour\")\n",
+    "javascript": "const jour = 3;\nswitch (jour) {\n  case 1:\n    console.log(\"lundi\");\n    break;\n  case 2:\n    console.log(\"mardi\");\n    break;\n  case 3:\n    console.log(\"mercredi\");\n    break;\n  default:\n    console.log(\"un autre jour\");\n}\n",
+    "bash": "jour=3\ncase $jour in\n  1) echo \"lundi\" ;;\n  2) echo \"mardi\" ;;\n  3) echo \"mercredi\" ;;\n  *) echo \"un autre jour\" ;;\nesac\n",
+    "rust": "fn main() {\n    let jour = 3;\n    match jour {\n        1 => println!(\"lundi\"),\n        2 => println!(\"mardi\"),\n        3 => println!(\"mercredi\"),\n        _ => println!(\"un autre jour\"),\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Conditions",
+   "titre": "Et / ou",
+   "mots": "et ou and or combiner conditions permis",
+   "explain": "Combiner deux conditions : « et » exige les deux, « ou » en demande une seule. Python écrit and / or, les autres && / ||.",
+   "stdin": "",
+   "sortie": "peut conduire",
+   "variable": false,
+   "id": "r038",
+   "code": {
+    "python": "age = 20\npermis = True\nif age >= 18 and permis:\n    print(\"peut conduire\")\nelse:\n    print(\"ne peut pas conduire\")\n",
+    "javascript": "const age = 20;\nconst permis = true;\nif (age >= 18 && permis) {\n  console.log(\"peut conduire\");\n} else {\n  console.log(\"ne peut pas conduire\");\n}\n",
+    "bash": "age=20\npermis=1\nif (( age >= 18 )) && (( permis )); then\n  echo \"peut conduire\"\nelse\n  echo \"ne peut pas conduire\"\nfi\n",
+    "rust": "fn main() {\n    let age = 20;\n    let permis = true;\n    if age >= 18 && permis {\n        println!(\"peut conduire\");\n    } else {\n        println!(\"ne peut pas conduire\");\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Conditions",
+   "titre": "Est-ce dans la liste ?",
+   "mots": "liste contient appartient in présent fruit",
+   "explain": "Savoir si une valeur fait partie d'une liste.",
+   "stdin": "",
+   "sortie": "oui",
+   "variable": false,
+   "id": "r039",
+   "code": {
+    "python": "fruits = [\"pomme\", \"kiwi\", \"mangue\"]\nif \"kiwi\" in fruits:\n    print(\"oui\")\nelse:\n    print(\"non\")\n",
+    "javascript": "const fruits = [\"pomme\", \"kiwi\", \"mangue\"];\nif (fruits.includes(\"kiwi\")) {\n  console.log(\"oui\");\n} else {\n  console.log(\"non\");\n}\n",
+    "bash": "fruits=(\"pomme\" \"kiwi\" \"mangue\")\nif [[ \" ${fruits[*]} \" == *\" kiwi \"* ]]; then\n  echo \"oui\"\nelse\n  echo \"non\"\nfi\n",
+    "rust": "fn main() {\n    let fruits = [\"pomme\", \"kiwi\", \"mangue\"];\n    if fruits.contains(&\"kiwi\") {\n        println!(\"oui\");\n    } else {\n        println!(\"non\");\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Conditions",
+   "titre": "Année bissextile",
+   "mots": "bissextile année 366 jours calendrier",
+   "explain": "Une année est bissextile si elle est divisible par 4, sauf les siècles (1900 ne l'est pas), sauf ceux divisibles par 400 (2000 l'est).",
+   "stdin": "",
+   "sortie": "1900 : non\n2000 : oui\n2028 : oui",
+   "variable": false,
+   "id": "r040",
+   "code": {
+    "python": "for annee in [1900, 2000, 2028]:\n    bissextile = (annee % 4 == 0 and annee % 100 != 0) or annee % 400 == 0\n    print(annee, \":\", \"oui\" if bissextile else \"non\")\n",
+    "javascript": "for (const annee of [1900, 2000, 2028]) {\n  const bissextile = (annee % 4 === 0 && annee % 100 !== 0) || annee % 400 === 0;\n  console.log(annee, \":\", bissextile ? \"oui\" : \"non\");\n}\n",
+    "bash": "for annee in 1900 2000 2028; do\n  if (( (annee % 4 == 0 && annee % 100 != 0) || annee % 400 == 0 )); then r=\"oui\"; else r=\"non\"; fi\n  echo \"$annee : $r\"\ndone\n",
+    "rust": "fn main() {\n    for annee in [1900, 2000, 2028] {\n        let bissextile = (annee % 4 == 0 && annee % 100 != 0) || annee % 400 == 0;\n        println!(\"{} : {}\", annee, if bissextile { \"oui\" } else { \"non\" });\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Boucles",
+   "titre": "De 1 à 5",
+   "mots": "boucle for compter répéter de 1 à 5 range",
+   "explain": "Une boucle répète une action. En Python, range(1, 6) va de 1 jusqu'à 5 : le dernier nombre est exclu.",
+   "stdin": "",
+   "sortie": "1\n2\n3\n4\n5",
+   "variable": false,
+   "id": "r041",
+   "code": {
+    "python": "for n in range(1, 6):\n    print(n)\n",
+    "javascript": "for (let n = 1; n <= 5; n++) {\n  console.log(n);\n}\n",
+    "bash": "for n in 1 2 3 4 5; do\n  echo \"$n\"\ndone\n",
+    "rust": "fn main() {\n    for n in 1..=5 {\n        println!(\"{}\", n);\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Boucles",
+   "titre": "Les nombres pairs",
+   "mots": "pairs pair boucle filtrer 10 modulo",
+   "explain": "On parcourt les nombres de 1 à 10 et on n'affiche que ceux dont le reste de la division par 2 vaut 0.",
+   "stdin": "",
+   "sortie": "2\n4\n6\n8\n10",
+   "variable": false,
+   "id": "r042",
+   "code": {
+    "python": "for n in range(1, 11):\n    if n % 2 == 0:\n        print(n)\n",
+    "javascript": "for (let n = 1; n <= 10; n++) {\n  if (n % 2 === 0) console.log(n);\n}\n",
+    "bash": "for n in $(seq 1 10); do\n  (( n % 2 == 0 )) && echo \"$n\"\ndone\n",
+    "rust": "fn main() {\n    for n in 1..=10 {\n        if n % 2 == 0 {\n            println!(\"{}\", n);\n        }\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Boucles",
+   "titre": "Table de multiplication",
+   "mots": "table multiplication 7 tables produit",
+   "explain": "On répète le même calcul en changeant un nombre à chaque tour.",
+   "stdin": "",
+   "sortie": "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35",
+   "variable": false,
+   "id": "r043",
+   "code": {
+    "python": "for i in range(1, 6):\n    print(f\"7 x {i} = {7 * i}\")\n",
+    "javascript": "for (let i = 1; i <= 5; i++) {\n  console.log(`7 x ${i} = ${7 * i}`);\n}\n",
+    "bash": "for i in 1 2 3 4 5; do\n  echo \"7 x $i = $((7 * i))\"\ndone\n",
+    "rust": "fn main() {\n    for i in 1..=5 {\n        println!(\"7 x {} = {}\", i, 7 * i);\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Boucles",
+   "titre": "Somme de 1 à 100",
+   "mots": "somme total accumulateur additionner cumul",
+   "explain": "On garde un total qu'on augmente à chaque tour de boucle (un accumulateur). Le célèbre résultat est 5050.",
+   "stdin": "",
+   "sortie": "5050",
+   "variable": false,
+   "id": "r044",
+   "code": {
+    "python": "total = 0\nfor n in range(1, 101):\n    total += n\nprint(total)\n",
+    "javascript": "let total = 0;\nfor (let n = 1; n <= 100; n++) {\n  total += n;\n}\nconsole.log(total);\n",
+    "bash": "total=0\nfor n in $(seq 1 100); do\n  total=$((total + n))\ndone\necho \"$total\"\n",
+    "rust": "fn main() {\n    let mut total = 0;\n    for n in 1..=100 {\n        total += n;\n    }\n    println!(\"{}\", total);\n}\n"
+   }
+  },
+  {
+   "theme": "Boucles",
+   "titre": "Tant que (while)",
+   "mots": "while tant que condition doubler répéter",
+   "explain": "« Tant que » répète tant que la condition reste vraie. Ici on double un nombre jusqu'à dépasser 100.",
+   "stdin": "",
+   "sortie": "1\n2\n4\n8\n16\n32\n64",
+   "variable": false,
+   "id": "r045",
+   "code": {
+    "python": "n = 1\nwhile n < 100:\n    print(n)\n    n = n * 2\n",
+    "javascript": "let n = 1;\nwhile (n < 100) {\n  console.log(n);\n  n = n * 2;\n}\n",
+    "bash": "n=1\nwhile (( n < 100 )); do\n  echo \"$n\"\n  n=$((n * 2))\ndone\n",
+    "rust": "fn main() {\n    let mut n = 1;\n    while n < 100 {\n        println!(\"{}\", n);\n        n = n * 2;\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Boucles",
+   "titre": "Sortir d'une boucle (break)",
+   "mots": "break arrêter sortir stop interrompre",
+   "explain": "Le mot break arrête la boucle tout de suite, même s'il restait des tours.",
+   "stdin": "",
+   "sortie": "1\n2\n3\nstop",
+   "variable": false,
+   "id": "r046",
+   "code": {
+    "python": "for n in range(1, 10):\n    if n == 4:\n        print(\"stop\")\n        break\n    print(n)\n",
+    "javascript": "for (let n = 1; n < 10; n++) {\n  if (n === 4) {\n    console.log(\"stop\");\n    break;\n  }\n  console.log(n);\n}\n",
+    "bash": "for n in $(seq 1 9); do\n  if (( n == 4 )); then\n    echo \"stop\"\n    break\n  fi\n  echo \"$n\"\ndone\n",
+    "rust": "fn main() {\n    for n in 1..10 {\n        if n == 4 {\n            println!(\"stop\");\n            break;\n        }\n        println!(\"{}\", n);\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Boucles",
+   "titre": "Boucle dans une boucle",
+   "mots": "imbriquée double boucle grille tableau",
+   "explain": "Une boucle à l'intérieur d'une autre : pour chaque ligne, on refait toutes les colonnes. Ici, une petite table de multiplication 3 x 3.",
+   "stdin": "",
+   "sortie": "1 2 3\n2 4 6\n3 6 9",
+   "variable": false,
+   "id": "r047",
+   "code": {
+    "python": "for i in range(1, 4):\n    ligne = []\n    for j in range(1, 4):\n        ligne.append(i * j)\n    print(*ligne)\n",
+    "javascript": "for (let i = 1; i <= 3; i++) {\n  const ligne = [];\n  for (let j = 1; j <= 3; j++) {\n    ligne.push(i * j);\n  }\n  console.log(ligne.join(\" \"));\n}\n",
+    "bash": "for i in 1 2 3; do\n  ligne=\"\"\n  for j in 1 2 3; do\n    ligne+=\"$((i * j)) \"\n  done\n  echo \"${ligne% }\"\ndone\n",
+    "rust": "fn main() {\n    for i in 1..=3 {\n        let mut ligne: Vec<String> = Vec::new();\n        for j in 1..=3 {\n            ligne.push((i * j).to_string());\n        }\n        println!(\"{}\", ligne.join(\" \"));\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Boucles",
+   "titre": "FizzBuzz",
+   "mots": "fizzbuzz classique exercice divisible multiples",
+   "explain": "L'exercice classique : de 1 à 15, afficher Fizz pour les multiples de 3, Buzz pour les multiples de 5, FizzBuzz pour les deux, sinon le nombre.",
+   "stdin": "",
+   "sortie": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz",
+   "variable": false,
+   "id": "r048",
+   "code": {
+    "python": "for n in range(1, 16):\n    if n % 15 == 0:\n        print(\"FizzBuzz\")\n    elif n % 3 == 0:\n        print(\"Fizz\")\n    elif n % 5 == 0:\n        print(\"Buzz\")\n    else:\n        print(n)\n",
+    "javascript": "for (let n = 1; n <= 15; n++) {\n  if (n % 15 === 0) console.log(\"FizzBuzz\");\n  else if (n % 3 === 0) console.log(\"Fizz\");\n  else if (n % 5 === 0) console.log(\"Buzz\");\n  else console.log(n);\n}\n",
+    "bash": "for n in $(seq 1 15); do\n  if (( n % 15 == 0 )); then echo \"FizzBuzz\"\n  elif (( n % 3 == 0 )); then echo \"Fizz\"\n  elif (( n % 5 == 0 )); then echo \"Buzz\"\n  else echo \"$n\"\n  fi\ndone\n",
+    "rust": "fn main() {\n    for n in 1..=15 {\n        if n % 15 == 0 {\n            println!(\"FizzBuzz\");\n        } else if n % 3 == 0 {\n            println!(\"Fizz\");\n        } else if n % 5 == 0 {\n            println!(\"Buzz\");\n        } else {\n            println!(\"{}\", n);\n        }\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Fonctions",
+   "titre": "Définir et appeler",
+   "mots": "fonction définir def appeler réutiliser function",
+   "explain": "Une fonction est un bloc de code qui porte un nom : on l'écrit une fois, on l'appelle autant de fois qu'on veut.",
+   "stdin": "",
+   "sortie": "Salut\nSalut",
+   "variable": false,
+   "id": "r049",
+   "code": {
+    "python": "def saluer():\n    print(\"Salut\")\n\nsaluer()\nsaluer()\n",
+    "javascript": "function saluer() {\n  console.log(\"Salut\");\n}\n\nsaluer();\nsaluer();\n",
+    "bash": "saluer() {\n  echo \"Salut\"\n}\n\nsaluer\nsaluer\n",
+    "rust": "fn saluer() {\n    println!(\"Salut\");\n}\n\nfn main() {\n    saluer();\n    saluer();\n}\n"
+   }
+  },
+  {
+   "theme": "Fonctions",
+   "titre": "Un paramètre",
+   "mots": "paramètre argument fonction entrée valeur donner",
+   "explain": "Un paramètre est une valeur qu'on donne à la fonction quand on l'appelle. Elle s'en sert dans son code.",
+   "stdin": "",
+   "sortie": "Salut Sica\nSalut Léa",
+   "variable": false,
+   "id": "r050",
+   "code": {
+    "python": "def saluer(nom):\n    print(\"Salut\", nom)\n\nsaluer(\"Sica\")\nsaluer(\"Léa\")\n",
+    "javascript": "function saluer(nom) {\n  console.log(\"Salut\", nom);\n}\n\nsaluer(\"Sica\");\nsaluer(\"Léa\");\n",
+    "bash": "saluer() {\n  echo \"Salut $1\"\n}\n\nsaluer \"Sica\"\nsaluer \"Léa\"\n",
+    "rust": "fn saluer(nom: &str) {\n    println!(\"Salut {}\", nom);\n}\n\nfn main() {\n    saluer(\"Sica\");\n    saluer(\"Léa\");\n}\n"
+   }
+  },
+  {
+   "theme": "Fonctions",
+   "titre": "Valeur par défaut",
+   "mots": "défaut par défaut optionnel paramètre facultatif",
+   "explain": "Un paramètre peut avoir une valeur par défaut, utilisée quand on n'en donne pas. Rust n'a pas ça : on passe un Option (Some = une valeur, None = rien).",
+   "stdin": "",
+   "sortie": "Salut monde\nSalut Sica",
+   "variable": false,
+   "id": "r051",
+   "code": {
+    "python": "def saluer(nom=\"monde\"):\n    print(\"Salut\", nom)\n\nsaluer()\nsaluer(\"Sica\")\n",
+    "javascript": "function saluer(nom = \"monde\") {\n  console.log(\"Salut\", nom);\n}\n\nsaluer();\nsaluer(\"Sica\");\n",
+    "bash": "saluer() {\n  echo \"Salut ${1:-monde}\"\n}\n\nsaluer\nsaluer \"Sica\"\n",
+    "rust": "fn saluer(nom: Option<&str>) {\n    println!(\"Salut {}\", nom.unwrap_or(\"monde\"));\n}\n\nfn main() {\n    saluer(None);\n    saluer(Some(\"Sica\"));\n}\n"
+   }
+  },
+  {
+   "theme": "Fonctions",
+   "titre": "Renvoyer un résultat",
+   "mots": "return retourner résultat renvoyer carré calcul",
+   "explain": "Avec return, la fonction renvoie une valeur qu'on peut stocker ou afficher. En Bash, une fonction « renvoie » en affichant le résultat, qu'on récupère avec $( ).",
+   "stdin": "",
+   "sortie": "5 au carré = 25",
+   "variable": false,
+   "id": "r052",
+   "code": {
+    "python": "def carre(x):\n    return x * x\n\nprint(\"5 au carré =\", carre(5))\n",
+    "javascript": "function carre(x) {\n  return x * x;\n}\n\nconsole.log(\"5 au carré =\", carre(5));\n",
+    "bash": "carre() {\n  echo $(( $1 * $1 ))\n}\n\necho \"5 au carré = $(carre 5)\"\n",
+    "rust": "fn carre(x: i32) -> i32 {\n    x * x\n}\n\nfn main() {\n    println!(\"5 au carré = {}\", carre(5));\n}\n"
+   }
+  },
+  {
+   "theme": "Fonctions",
+   "titre": "Récursion (factorielle)",
+   "mots": "récursion récursive factorielle se rappelle elle-même",
+   "explain": "Une fonction récursive s'appelle elle-même. La factorielle de 5 vaut 5 x 4 x 3 x 2 x 1 = 120. Il faut toujours un cas d'arrêt (ici : 1).",
+   "stdin": "",
+   "sortie": "120",
+   "variable": false,
+   "id": "r053",
+   "code": {
+    "python": "def factorielle(n):\n    if n <= 1:\n        return 1\n    return n * factorielle(n - 1)\n\nprint(factorielle(5))\n",
+    "javascript": "function factorielle(n) {\n  if (n <= 1) return 1;\n  return n * factorielle(n - 1);\n}\n\nconsole.log(factorielle(5));\n",
+    "bash": "factorielle() {\n  if (( $1 <= 1 )); then\n    echo 1\n  else\n    echo $(( $1 * $(factorielle $(( $1 - 1 ))) ))\n  fi\n}\n\nfactorielle 5\n",
+    "rust": "fn factorielle(n: u64) -> u64 {\n    if n <= 1 {\n        return 1;\n    }\n    n * factorielle(n - 1)\n}\n\nfn main() {\n    println!(\"{}\", factorielle(5));\n}\n"
+   }
+  },
+  {
+   "theme": "Fonctions",
+   "titre": "Fonction courte (lambda)",
+   "mots": "lambda anonyme flèche courte closure",
+   "explain": "Une petite fonction écrite en une ligne, sans nom officiel : lambda en Python, flèche => en JavaScript, closure |x| en Rust. Bash n'en a pas : on utilise une fonction normale.",
+   "stdin": "",
+   "sortie": "42",
+   "variable": false,
+   "id": "r054",
+   "code": {
+    "python": "double = lambda x: x * 2\nprint(double(21))\n",
+    "javascript": "const double = (x) => x * 2;\nconsole.log(double(21));\n",
+    "bash": "double() { echo $(( $1 * 2 )); }\ndouble 21\n",
+    "rust": "fn main() {\n    let double = |x: i32| x * 2;\n    println!(\"{}\", double(21));\n}\n"
+   }
+  },
+  {
+   "theme": "Fonctions",
+   "titre": "Renvoyer plusieurs valeurs",
+   "mots": "plusieurs valeurs tuple retourner minimum maximum",
+   "explain": "Une fonction peut renvoyer deux valeurs d'un coup : un tuple en Python et en Rust, une liste en JavaScript.",
+   "stdin": "",
+   "sortie": "2 9",
+   "variable": false,
+   "id": "r055",
+   "code": {
+    "python": "def extremes(liste):\n    return min(liste), max(liste)\n\nmini, maxi = extremes([4, 9, 2])\nprint(mini, maxi)\n",
+    "javascript": "function extremes(liste) {\n  return [Math.min(...liste), Math.max(...liste)];\n}\n\nconst [mini, maxi] = extremes([4, 9, 2]);\nconsole.log(mini, maxi);\n",
+    "bash": "extremes() {\n  local tri\n  tri=$(printf '%s\\n' \"$@\" | sort -n)\n  echo \"$(head -1 <<< \"$tri\") $(tail -1 <<< \"$tri\")\"\n}\n\nread -r mini maxi <<< \"$(extremes 4 9 2)\"\necho \"$mini $maxi\"\n",
+    "rust": "fn extremes(liste: &[i32]) -> (i32, i32) {\n    (*liste.iter().min().unwrap(), *liste.iter().max().unwrap())\n}\n\nfn main() {\n    let (mini, maxi) = extremes(&[4, 9, 2]);\n    println!(\"{} {}\", mini, maxi);\n}\n"
+   }
+  },
+  {
+   "theme": "Fonctions",
+   "titre": "Une fonction qui en appelle une autre",
+   "mots": "composer appeler aire périmètre rectangle combiner",
+   "explain": "Les fonctions se construisent les unes sur les autres : description() réutilise aire() et perimetre().",
+   "stdin": "",
+   "sortie": "4x3 : aire 12, périmètre 14",
+   "variable": false,
+   "id": "r056",
+   "code": {
+    "python": "def aire(l, h):\n    return l * h\n\ndef perimetre(l, h):\n    return 2 * (l + h)\n\ndef description(l, h):\n    return f\"{l}x{h} : aire {aire(l, h)}, périmètre {perimetre(l, h)}\"\n\nprint(description(4, 3))\n",
+    "javascript": "function aire(l, h) {\n  return l * h;\n}\n\nfunction perimetre(l, h) {\n  return 2 * (l + h);\n}\n\nfunction description(l, h) {\n  return `${l}x${h} : aire ${aire(l, h)}, périmètre ${perimetre(l, h)}`;\n}\n\nconsole.log(description(4, 3));\n",
+    "bash": "aire() { echo $(( $1 * $2 )); }\nperimetre() { echo $(( 2 * ($1 + $2) )); }\ndescription() {\n  echo \"$1x$2 : aire $(aire \"$1\" \"$2\"), périmètre $(perimetre \"$1\" \"$2\")\"\n}\n\ndescription 4 3\n",
+    "rust": "fn aire(l: i32, h: i32) -> i32 {\n    l * h\n}\n\nfn perimetre(l: i32, h: i32) -> i32 {\n    2 * (l + h)\n}\n\nfn description(l: i32, h: i32) -> String {\n    format!(\"{}x{} : aire {}, périmètre {}\", l, h, aire(l, h), perimetre(l, h))\n}\n\nfn main() {\n    println!(\"{}\", description(4, 3));\n}\n"
+   }
+  },
+  {
+   "theme": "Classes",
+   "titre": "Créer une classe",
+   "mots": "classe objet créer init constructeur class struct",
+   "explain": "Une classe est un moule pour fabriquer des objets qui ont les mêmes champs. Ici le moule « Chien » a un nom. Bash n'a pas de classes : on imite avec un tableau associatif. Rust utilise une struct.",
+   "stdin": "",
+   "sortie": "Rex",
+   "variable": false,
+   "id": "r057",
+   "code": {
+    "python": "class Chien:\n    def __init__(self, nom):\n        self.nom = nom\n\nrex = Chien(\"Rex\")\nprint(rex.nom)\n",
+    "javascript": "class Chien {\n  constructor(nom) {\n    this.nom = nom;\n  }\n}\n\nconst rex = new Chien(\"Rex\");\nconsole.log(rex.nom);\n",
+    "bash": "declare -A rex=([nom]=\"Rex\")\necho \"${rex[nom]}\"\n",
+    "rust": "struct Chien {\n    nom: String,\n}\n\nfn main() {\n    let rex = Chien { nom: String::from(\"Rex\") };\n    println!(\"{}\", rex.nom);\n}\n"
+   }
+  },
+  {
+   "theme": "Classes",
+   "titre": "Une méthode",
+   "mots": "méthode fonction objet aboyer comportement self this",
+   "explain": "Une méthode est une fonction qui appartient à la classe : elle peut utiliser les champs de l'objet (self en Python, this en JavaScript).",
+   "stdin": "",
+   "sortie": "Rex fait Ouaf",
+   "variable": false,
+   "id": "r058",
+   "code": {
+    "python": "class Chien:\n    def __init__(self, nom):\n        self.nom = nom\n\n    def aboyer(self):\n        print(self.nom, \"fait Ouaf\")\n\nChien(\"Rex\").aboyer()\n",
+    "javascript": "class Chien {\n  constructor(nom) {\n    this.nom = nom;\n  }\n\n  aboyer() {\n    console.log(this.nom, \"fait Ouaf\");\n  }\n}\n\nnew Chien(\"Rex\").aboyer();\n",
+    "bash": "declare -A rex=([nom]=\"Rex\")\n\naboyer() {\n  local -n chien=$1\n  echo \"${chien[nom]} fait Ouaf\"\n}\n\naboyer rex\n",
+    "rust": "struct Chien {\n    nom: String,\n}\n\nimpl Chien {\n    fn aboyer(&self) {\n        println!(\"{} fait Ouaf\", self.nom);\n    }\n}\n\nfn main() {\n    Chien { nom: String::from(\"Rex\") }.aboyer();\n}\n"
+   }
+  },
+  {
+   "theme": "Classes",
+   "titre": "Un objet qui garde un état",
+   "mots": "compteur état attribut incrémenter mémoire objet",
+   "explain": "Un objet se souvient de ses valeurs entre deux appels : ici un compteur qui monte de 1 à chaque ajout.",
+   "stdin": "",
+   "sortie": "3",
+   "variable": false,
+   "id": "r059",
+   "code": {
+    "python": "class Compteur:\n    def __init__(self):\n        self.n = 0\n\n    def ajouter(self):\n        self.n += 1\n\nc = Compteur()\nc.ajouter()\nc.ajouter()\nc.ajouter()\nprint(c.n)\n",
+    "javascript": "class Compteur {\n  constructor() {\n    this.n = 0;\n  }\n\n  ajouter() {\n    this.n += 1;\n  }\n}\n\nconst c = new Compteur();\nc.ajouter();\nc.ajouter();\nc.ajouter();\nconsole.log(c.n);\n",
+    "bash": "declare -A c=([n]=0)\n\najouter() {\n  local -n obj=$1\n  obj[n]=$(( obj[n] + 1 ))\n}\n\najouter c\najouter c\najouter c\necho \"${c[n]}\"\n",
+    "rust": "struct Compteur {\n    n: i32,\n}\n\nimpl Compteur {\n    fn ajouter(&mut self) {\n        self.n += 1;\n    }\n}\n\nfn main() {\n    let mut c = Compteur { n: 0 };\n    c.ajouter();\n    c.ajouter();\n    c.ajouter();\n    println!(\"{}\", c.n);\n}\n"
+   }
+  },
+  {
+   "theme": "Classes",
+   "titre": "Héritage",
+   "mots": "héritage hérite extends parent enfant sous-classe trait",
+   "explain": "Une classe peut hériter d'une autre : elle reprend tout et change seulement ce qu'elle veut. Ici le Chat a son propre cri. En Rust on utilise un trait avec une méthode par défaut.",
+   "stdin": "",
+   "sortie": "Truc fait un bruit\nTom fait Miaou",
+   "variable": false,
+   "id": "r060",
+   "code": {
+    "python": "class Animal:\n    def __init__(self, nom):\n        self.nom = nom\n\n    def cri(self):\n        return \"un bruit\"\n\n    def parler(self):\n        print(self.nom, \"fait\", self.cri())\n\nclass Chat(Animal):\n    def cri(self):\n        return \"Miaou\"\n\nAnimal(\"Truc\").parler()\nChat(\"Tom\").parler()\n",
+    "javascript": "class Animal {\n  constructor(nom) {\n    this.nom = nom;\n  }\n\n  cri() {\n    return \"un bruit\";\n  }\n\n  parler() {\n    console.log(this.nom, \"fait\", this.cri());\n  }\n}\n\nclass Chat extends Animal {\n  cri() {\n    return \"Miaou\";\n  }\n}\n\nnew Animal(\"Truc\").parler();\nnew Chat(\"Tom\").parler();\n",
+    "bash": "cri_animal() { echo \"un bruit\"; }\ncri_chat() { echo \"Miaou\"; }\n\nparler() {\n  local nom=$1 type=$2\n  echo \"$nom fait $(\"cri_$type\")\"\n}\n\nparler \"Truc\" animal\nparler \"Tom\" chat\n",
+    "rust": "trait Animal {\n    fn nom(&self) -> &str;\n\n    fn cri(&self) -> &str {\n        \"un bruit\"\n    }\n\n    fn parler(&self) {\n        println!(\"{} fait {}\", self.nom(), self.cri());\n    }\n}\n\nstruct Truc;\nstruct Chat;\n\nimpl Animal for Truc {\n    fn nom(&self) -> &str {\n        \"Truc\"\n    }\n}\n\nimpl Animal for Chat {\n    fn nom(&self) -> &str {\n        \"Tom\"\n    }\n\n    fn cri(&self) -> &str {\n        \"Miaou\"\n    }\n}\n\nfn main() {\n    Truc.parler();\n    Chat.parler();\n}\n"
+   }
+  },
+  {
+   "theme": "Classes",
+   "titre": "Afficher un objet proprement",
+   "mots": "afficher str tostring display représentation texte",
+   "explain": "On peut dire comment un objet s'affiche : __str__ en Python, toString() en JavaScript, le trait Display en Rust.",
+   "stdin": "",
+   "sortie": "Sica (25 ans)",
+   "variable": false,
+   "id": "r061",
+   "code": {
+    "python": "class Personne:\n    def __init__(self, nom, age):\n        self.nom = nom\n        self.age = age\n\n    def __str__(self):\n        return f\"{self.nom} ({self.age} ans)\"\n\nprint(Personne(\"Sica\", 25))\n",
+    "javascript": "class Personne {\n  constructor(nom, age) {\n    this.nom = nom;\n    this.age = age;\n  }\n\n  toString() {\n    return `${this.nom} (${this.age} ans)`;\n  }\n}\n\nconsole.log(String(new Personne(\"Sica\", 25)));\n",
+    "bash": "declare -A p=([nom]=\"Sica\" [age]=25)\n\nafficher() {\n  local -n obj=$1\n  echo \"${obj[nom]} (${obj[age]} ans)\"\n}\n\nafficher p\n",
+    "rust": "use std::fmt;\n\nstruct Personne {\n    nom: String,\n    age: u32,\n}\n\nimpl fmt::Display for Personne {\n    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {\n        write!(f, \"{} ({} ans)\", self.nom, self.age)\n    }\n}\n\nfn main() {\n    let p = Personne { nom: String::from(\"Sica\"), age: 25 };\n    println!(\"{}\", p);\n}\n"
+   }
+  },
+  {
+   "theme": "Classes",
+   "titre": "Compte bancaire",
+   "mots": "compte banque solde déposer retirer exemple objet",
+   "explain": "Un exemple classique : un compte avec un solde, une méthode pour déposer et une pour retirer. Le solde reste dans l'objet.",
+   "stdin": "",
+   "sortie": "solde : 70",
+   "variable": false,
+   "id": "r062",
+   "code": {
+    "python": "class Compte:\n    def __init__(self, solde):\n        self.solde = solde\n\n    def deposer(self, montant):\n        self.solde += montant\n\n    def retirer(self, montant):\n        self.solde -= montant\n\ncompte = Compte(100)\ncompte.deposer(50)\ncompte.retirer(80)\nprint(\"solde :\", compte.solde)\n",
+    "javascript": "class Compte {\n  constructor(solde) {\n    this.solde = solde;\n  }\n\n  deposer(montant) {\n    this.solde += montant;\n  }\n\n  retirer(montant) {\n    this.solde -= montant;\n  }\n}\n\nconst compte = new Compte(100);\ncompte.deposer(50);\ncompte.retirer(80);\nconsole.log(\"solde :\", compte.solde);\n",
+    "bash": "declare -A compte=([solde]=100)\n\ndeposer() { local -n obj=$1; obj[solde]=$(( obj[solde] + $2 )); }\nretirer() { local -n obj=$1; obj[solde]=$(( obj[solde] - $2 )); }\n\ndeposer compte 50\nretirer compte 80\necho \"solde : ${compte[solde]}\"\n",
+    "rust": "struct Compte {\n    solde: i32,\n}\n\nimpl Compte {\n    fn deposer(&mut self, montant: i32) {\n        self.solde += montant;\n    }\n\n    fn retirer(&mut self, montant: i32) {\n        self.solde -= montant;\n    }\n}\n\nfn main() {\n    let mut compte = Compte { solde: 100 };\n    compte.deposer(50);\n    compte.retirer(80);\n    println!(\"solde : {}\", compte.solde);\n}\n"
+   }
+  },
+  {
+   "theme": "Classes",
+   "titre": "Compter les objets créés",
+   "mots": "attribut de classe statique total instances partagé static",
+   "explain": "Un attribut de classe est partagé par tous les objets de la classe : ici il compte combien de joueurs ont été créés.",
+   "stdin": "",
+   "sortie": "2 joueurs",
+   "variable": false,
+   "id": "r063",
+   "code": {
+    "python": "class Joueur:\n    total = 0\n\n    def __init__(self, nom):\n        self.nom = nom\n        Joueur.total += 1\n\nJoueur(\"Sica\")\nJoueur(\"Léa\")\nprint(Joueur.total, \"joueurs\")\n",
+    "javascript": "class Joueur {\n  static total = 0;\n\n  constructor(nom) {\n    this.nom = nom;\n    Joueur.total += 1;\n  }\n}\n\nnew Joueur(\"Sica\");\nnew Joueur(\"Léa\");\nconsole.log(Joueur.total, \"joueurs\");\n",
+    "bash": "total=0\n\nnouveau_joueur() {\n  total=$((total + 1))\n}\n\nnouveau_joueur \"Sica\"\nnouveau_joueur \"Léa\"\necho \"$total joueurs\"\n",
+    "rust": "use std::sync::atomic::{AtomicUsize, Ordering};\n\nstatic TOTAL: AtomicUsize = AtomicUsize::new(0);\n\nstruct Joueur {\n    _nom: String,\n}\n\nimpl Joueur {\n    fn new(nom: &str) -> Joueur {\n        TOTAL.fetch_add(1, Ordering::SeqCst);\n        Joueur { _nom: nom.to_string() }\n    }\n}\n\nfn main() {\n    Joueur::new(\"Sica\");\n    Joueur::new(\"Léa\");\n    println!(\"{} joueurs\", TOTAL.load(Ordering::SeqCst));\n}\n"
+   }
+  },
+  {
+   "theme": "Classes",
+   "titre": "Comparer deux objets",
+   "mots": "comparer égal egalité equals objets points",
+   "explain": "Deux objets différents peuvent avoir le même contenu. On décide ici que deux points sont égaux quand leurs x et y sont égaux.",
+   "stdin": "",
+   "sortie": "égaux\ndifférents",
+   "variable": false,
+   "id": "r064",
+   "code": {
+    "python": "class Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __eq__(self, autre):\n        return self.x == autre.x and self.y == autre.y\n\nprint(\"égaux\" if Point(1, 2) == Point(1, 2) else \"différents\")\nprint(\"égaux\" if Point(1, 2) == Point(3, 4) else \"différents\")\n",
+    "javascript": "class Point {\n  constructor(x, y) {\n    this.x = x;\n    this.y = y;\n  }\n\n  egal(autre) {\n    return this.x === autre.x && this.y === autre.y;\n  }\n}\n\nconsole.log(new Point(1, 2).egal(new Point(1, 2)) ? \"égaux\" : \"différents\");\nconsole.log(new Point(1, 2).egal(new Point(3, 4)) ? \"égaux\" : \"différents\");\n",
+    "bash": "declare -A p1=([x]=1 [y]=2)\ndeclare -A p2=([x]=1 [y]=2)\ndeclare -A p3=([x]=3 [y]=4)\n\negal() {\n  local -n a=$1\n  local -n b=$2\n  [[ ${a[x]} == \"${b[x]}\" && ${a[y]} == \"${b[y]}\" ]]\n}\n\negal p1 p2 && echo \"égaux\" || echo \"différents\"\negal p1 p3 && echo \"égaux\" || echo \"différents\"\n",
+    "rust": "#[derive(PartialEq)]\nstruct Point {\n    x: i32,\n    y: i32,\n}\n\nfn main() {\n    let a = Point { x: 1, y: 2 };\n    let b = Point { x: 1, y: 2 };\n    let c = Point { x: 3, y: 4 };\n    println!(\"{}\", if a == b { \"égaux\" } else { \"différents\" });\n    println!(\"{}\", if a == c { \"égaux\" } else { \"différents\" });\n}\n"
+   }
+  },
+  {
+   "theme": "Fichiers",
+   "titre": "Écrire puis lire un fichier",
+   "mots": "fichier écrire lire open write read texte créer",
+   "explain": "On crée un fichier texte, on y écrit, puis on le relit. L'atelier travaille dans un dossier temporaire : rien n'est laissé sur ton disque.",
+   "stdin": "",
+   "sortie": "bonjour",
+   "variable": false,
+   "id": "r065",
+   "code": {
+    "python": "with open(\"notes.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"bonjour\\n\")\n\nwith open(\"notes.txt\", encoding=\"utf-8\") as f:\n    print(f.read().strip())\n",
+    "javascript": "const fs = require(\"fs\");\n\nfs.writeFileSync(\"notes.txt\", \"bonjour\\n\");\nconsole.log(fs.readFileSync(\"notes.txt\", \"utf8\").trim());\n",
+    "bash": "echo \"bonjour\" > notes.txt\ncat notes.txt\n",
+    "rust": "use std::fs;\n\nfn main() {\n    fs::write(\"notes.txt\", \"bonjour\\n\").unwrap();\n    let contenu = fs::read_to_string(\"notes.txt\").unwrap();\n    println!(\"{}\", contenu.trim());\n}\n"
+   }
+  },
+  {
+   "theme": "Fichiers",
+   "titre": "Ajouter une ligne",
+   "mots": "ajouter append fin fichier journal log écrire à la suite",
+   "explain": "Le mode « a » (append) ajoute à la fin au lieu d'effacer le fichier. Parfait pour un journal.",
+   "stdin": "",
+   "sortie": "ligne 1\nligne 2",
+   "variable": false,
+   "id": "r066",
+   "code": {
+    "python": "with open(\"journal.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"ligne 1\\n\")\nwith open(\"journal.txt\", \"a\", encoding=\"utf-8\") as f:\n    f.write(\"ligne 2\\n\")\nprint(open(\"journal.txt\", encoding=\"utf-8\").read().strip())\n",
+    "javascript": "const fs = require(\"fs\");\n\nfs.writeFileSync(\"journal.txt\", \"ligne 1\\n\");\nfs.appendFileSync(\"journal.txt\", \"ligne 2\\n\");\nconsole.log(fs.readFileSync(\"journal.txt\", \"utf8\").trim());\n",
+    "bash": "echo \"ligne 1\" > journal.txt\necho \"ligne 2\" >> journal.txt\ncat journal.txt\n",
+    "rust": "use std::fs::{self, OpenOptions};\nuse std::io::Write;\n\nfn main() {\n    fs::write(\"journal.txt\", \"ligne 1\\n\").unwrap();\n    let mut f = OpenOptions::new().append(true).open(\"journal.txt\").unwrap();\n    f.write_all(b\"ligne 2\\n\").unwrap();\n    println!(\"{}\", fs::read_to_string(\"journal.txt\").unwrap().trim());\n}\n"
+   }
+  },
+  {
+   "theme": "Fichiers",
+   "titre": "Lire ligne par ligne",
+   "mots": "lire ligne boucle numéroter lignes fichier for",
+   "explain": "Lire un fichier en traitant une ligne à la fois, ici pour les numéroter.",
+   "stdin": "",
+   "sortie": "1 : pomme\n2 : kiwi\n3 : mangue",
+   "variable": false,
+   "id": "r067",
+   "code": {
+    "python": "with open(\"fruits.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"pomme\\nkiwi\\nmangue\\n\")\n\nwith open(\"fruits.txt\", encoding=\"utf-8\") as f:\n    for i, ligne in enumerate(f, start=1):\n        print(i, \":\", ligne.strip())\n",
+    "javascript": "const fs = require(\"fs\");\n\nfs.writeFileSync(\"fruits.txt\", \"pomme\\nkiwi\\nmangue\\n\");\nconst lignes = fs.readFileSync(\"fruits.txt\", \"utf8\").trim().split(\"\\n\");\nlignes.forEach((ligne, i) => console.log(i + 1, \":\", ligne));\n",
+    "bash": "printf 'pomme\\nkiwi\\nmangue\\n' > fruits.txt\ni=0\nwhile IFS= read -r ligne; do\n  i=$((i + 1))\n  echo \"$i : $ligne\"\ndone < fruits.txt\n",
+    "rust": "use std::fs;\n\nfn main() {\n    fs::write(\"fruits.txt\", \"pomme\\nkiwi\\nmangue\\n\").unwrap();\n    let contenu = fs::read_to_string(\"fruits.txt\").unwrap();\n    for (i, ligne) in contenu.lines().enumerate() {\n        println!(\"{} : {}\", i + 1, ligne);\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Fichiers",
+   "titre": "Compter les lignes",
+   "mots": "compter lignes wc nombre taille fichier",
+   "explain": "Combien de lignes contient un fichier ? (En Bash, c'est la commande wc -l.)",
+   "stdin": "",
+   "sortie": "3 lignes",
+   "variable": false,
+   "id": "r068",
+   "code": {
+    "python": "with open(\"fruits.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"pomme\\nkiwi\\nmangue\\n\")\n\nwith open(\"fruits.txt\", encoding=\"utf-8\") as f:\n    print(len(f.read().splitlines()), \"lignes\")\n",
+    "javascript": "const fs = require(\"fs\");\n\nfs.writeFileSync(\"fruits.txt\", \"pomme\\nkiwi\\nmangue\\n\");\nconst lignes = fs.readFileSync(\"fruits.txt\", \"utf8\").trim().split(\"\\n\");\nconsole.log(lignes.length, \"lignes\");\n",
+    "bash": "printf 'pomme\\nkiwi\\nmangue\\n' > fruits.txt\necho \"$(wc -l < fruits.txt | tr -d ' ') lignes\"\n",
+    "rust": "use std::fs;\n\nfn main() {\n    fs::write(\"fruits.txt\", \"pomme\\nkiwi\\nmangue\\n\").unwrap();\n    let contenu = fs::read_to_string(\"fruits.txt\").unwrap();\n    println!(\"{} lignes\", contenu.lines().count());\n}\n"
+   }
+  },
+  {
+   "theme": "Fichiers",
+   "titre": "Le fichier existe-t-il ?",
+   "mots": "existe existence vérifier tester présent fichier exists",
+   "explain": "Avant de lire un fichier, on peut vérifier qu'il existe pour éviter une erreur.",
+   "stdin": "",
+   "sortie": "notes.txt → existe\nabsent.txt → n'existe pas",
+   "variable": false,
+   "id": "r069",
+   "code": {
+    "python": "import os\n\nopen(\"notes.txt\", \"w\").close()\nfor nom in [\"notes.txt\", \"absent.txt\"]:\n    print(nom, \"→\", \"existe\" if os.path.exists(nom) else \"n'existe pas\")\n",
+    "javascript": "const fs = require(\"fs\");\n\nfs.writeFileSync(\"notes.txt\", \"\");\nfor (const nom of [\"notes.txt\", \"absent.txt\"]) {\n  console.log(nom, \"→\", fs.existsSync(nom) ? \"existe\" : \"n'existe pas\");\n}\n",
+    "bash": "touch notes.txt\nfor nom in notes.txt absent.txt; do\n  if [ -e \"$nom\" ]; then r=\"existe\"; else r=\"n'existe pas\"; fi\n  echo \"$nom → $r\"\ndone\n",
+    "rust": "use std::fs;\nuse std::path::Path;\n\nfn main() {\n    fs::write(\"notes.txt\", \"\").unwrap();\n    for nom in [\"notes.txt\", \"absent.txt\"] {\n        let r = if Path::new(nom).exists() { \"existe\" } else { \"n'existe pas\" };\n        println!(\"{} → {}\", nom, r);\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Fichiers",
+   "titre": "Lister un dossier",
+   "mots": "lister dossier répertoire ls contenu fichiers listdir",
+   "explain": "Afficher le contenu d'un dossier, trié par nom.",
+   "stdin": "",
+   "sortie": "a.txt\nb.txt\nc.txt",
+   "variable": false,
+   "id": "r070",
+   "code": {
+    "python": "import os\n\nos.makedirs(\"docs\", exist_ok=True)\nfor nom in [\"c.txt\", \"a.txt\", \"b.txt\"]:\n    open(os.path.join(\"docs\", nom), \"w\").close()\nfor nom in sorted(os.listdir(\"docs\")):\n    print(nom)\n",
+    "javascript": "const fs = require(\"fs\");\n\nfs.mkdirSync(\"docs\", { recursive: true });\nfor (const nom of [\"c.txt\", \"a.txt\", \"b.txt\"]) {\n  fs.writeFileSync(\"docs/\" + nom, \"\");\n}\nfor (const nom of fs.readdirSync(\"docs\").sort()) {\n  console.log(nom);\n}\n",
+    "bash": "mkdir -p docs\ntouch docs/c.txt docs/a.txt docs/b.txt\nls docs\n",
+    "rust": "use std::fs;\n\nfn main() {\n    fs::create_dir_all(\"docs\").unwrap();\n    for nom in [\"c.txt\", \"a.txt\", \"b.txt\"] {\n        fs::write(format!(\"docs/{}\", nom), \"\").unwrap();\n    }\n    let mut noms: Vec<String> = fs::read_dir(\"docs\").unwrap()\n        .map(|e| e.unwrap().file_name().to_string_lossy().to_string())\n        .collect();\n    noms.sort();\n    for nom in noms {\n        println!(\"{}\", nom);\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Fichiers",
+   "titre": "Copier un fichier",
+   "mots": "copier copie cp duplicate sauvegarde fichier",
+   "explain": "Faire une copie d'un fichier, puis vérifier que la copie a le même contenu.",
+   "stdin": "",
+   "sortie": "contenu important",
+   "variable": false,
+   "id": "r071",
+   "code": {
+    "python": "import shutil\n\nwith open(\"original.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"contenu important\\n\")\nshutil.copy(\"original.txt\", \"copie.txt\")\nprint(open(\"copie.txt\", encoding=\"utf-8\").read().strip())\n",
+    "javascript": "const fs = require(\"fs\");\n\nfs.writeFileSync(\"original.txt\", \"contenu important\\n\");\nfs.copyFileSync(\"original.txt\", \"copie.txt\");\nconsole.log(fs.readFileSync(\"copie.txt\", \"utf8\").trim());\n",
+    "bash": "echo \"contenu important\" > original.txt\ncp original.txt copie.txt\ncat copie.txt\n",
+    "rust": "use std::fs;\n\nfn main() {\n    fs::write(\"original.txt\", \"contenu important\\n\").unwrap();\n    fs::copy(\"original.txt\", \"copie.txt\").unwrap();\n    println!(\"{}\", fs::read_to_string(\"copie.txt\").unwrap().trim());\n}\n"
+   }
+  },
+  {
+   "theme": "Fichiers",
+   "titre": "Lire un fichier CSV",
+   "mots": "csv tableau virgule colonnes données séparées",
+   "explain": "Un CSV est un fichier texte où chaque ligne contient des valeurs séparées par des virgules : on découpe chaque ligne.",
+   "stdin": "",
+   "sortie": "sica a 25 ans\nléa a 30 ans",
+   "variable": false,
+   "id": "r072",
+   "code": {
+    "python": "with open(\"gens.csv\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"sica,25\\nléa,30\\n\")\n\nwith open(\"gens.csv\", encoding=\"utf-8\") as f:\n    for ligne in f:\n        nom, age = ligne.strip().split(\",\")\n        print(nom, \"a\", age, \"ans\")\n",
+    "javascript": "const fs = require(\"fs\");\n\nfs.writeFileSync(\"gens.csv\", \"sica,25\\nléa,30\\n\");\nfor (const ligne of fs.readFileSync(\"gens.csv\", \"utf8\").trim().split(\"\\n\")) {\n  const [nom, age] = ligne.split(\",\");\n  console.log(nom, \"a\", age, \"ans\");\n}\n",
+    "bash": "printf 'sica,25\\nléa,30\\n' > gens.csv\nwhile IFS=',' read -r nom age; do\n  echo \"$nom a $age ans\"\ndone < gens.csv\n",
+    "rust": "use std::fs;\n\nfn main() {\n    fs::write(\"gens.csv\", \"sica,25\\nléa,30\\n\").unwrap();\n    let contenu = fs::read_to_string(\"gens.csv\").unwrap();\n    for ligne in contenu.lines() {\n        let morceaux: Vec<&str> = ligne.split(',').collect();\n        println!(\"{} a {} ans\", morceaux[0], morceaux[1]);\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Erreurs",
+   "titre": "Attraper une erreur",
+   "mots": "erreur try except catch exception attraper planter",
+   "explain": "Quand quelque chose peut mal tourner, on l'entoure d'un « essaie » : si une erreur arrive, le programme ne plante pas et passe au bloc « en cas d'erreur ». Rust renvoie un Result, Bash un code de retour.",
+   "stdin": "",
+   "sortie": "5\nErreur : division par zéro",
+   "variable": false,
+   "id": "r073",
+   "code": {
+    "python": "def diviser(a, b):\n    if b == 0:\n        raise ValueError(\"division par zéro\")\n    return a // b\n\ntry:\n    print(diviser(10, 2))\n    print(diviser(10, 0))\nexcept ValueError as e:\n    print(\"Erreur :\", e)\n",
+    "javascript": "function diviser(a, b) {\n  if (b === 0) throw new Error(\"division par zéro\");\n  return Math.floor(a / b);\n}\n\ntry {\n  console.log(diviser(10, 2));\n  console.log(diviser(10, 0));\n} catch (e) {\n  console.log(\"Erreur :\", e.message);\n}\n",
+    "bash": "diviser() {\n  if (( $2 == 0 )); then\n    echo \"division par zéro\" >&2\n    return 1\n  fi\n  echo $(( $1 / $2 ))\n}\n\ndiviser 10 2\nif ! msg=$(diviser 10 0 2>&1); then\n  echo \"Erreur : $msg\"\nfi\n",
+    "rust": "fn diviser(a: i32, b: i32) -> Result<i32, String> {\n    if b == 0 {\n        return Err(String::from(\"division par zéro\"));\n    }\n    Ok(a / b)\n}\n\nfn main() {\n    for b in [2, 0] {\n        match diviser(10, b) {\n            Ok(r) => println!(\"{}\", r),\n            Err(e) => println!(\"Erreur : {}\", e),\n        }\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Erreurs",
+   "titre": "Ce n'est pas un nombre",
+   "mots": "nombre invalide convertir int parse saisie texte",
+   "explain": "Convertir un texte en nombre échoue si le texte n'est pas un nombre. On gère ce cas au lieu de planter.",
+   "stdin": "",
+   "sortie": "12 → 12\nabc → pas un nombre",
+   "variable": false,
+   "id": "r074",
+   "code": {
+    "python": "for texte in [\"12\", \"abc\"]:\n    try:\n        print(texte, \"→\", int(texte))\n    except ValueError:\n        print(texte, \"→ pas un nombre\")\n",
+    "javascript": "for (const texte of [\"12\", \"abc\"]) {\n  const n = Number(texte);\n  if (Number.isNaN(n)) {\n    console.log(texte, \"→ pas un nombre\");\n  } else {\n    console.log(texte, \"→\", n);\n  }\n}\n",
+    "bash": "for texte in 12 abc; do\n  if [[ \"$texte\" =~ ^-?[0-9]+$ ]]; then\n    echo \"$texte → $texte\"\n  else\n    echo \"$texte → pas un nombre\"\n  fi\ndone\n",
+    "rust": "fn main() {\n    for texte in [\"12\", \"abc\"] {\n        match texte.parse::<i32>() {\n            Ok(n) => println!(\"{} → {}\", texte, n),\n            Err(_) => println!(\"{} → pas un nombre\", texte),\n        }\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Erreurs",
+   "titre": "Fichier introuvable",
+   "mots": "fichier absent introuvable inexistant ouvrir erreur",
+   "explain": "Ouvrir un fichier qui n'existe pas déclenche une erreur : on l'attrape pour afficher un message clair.",
+   "stdin": "",
+   "sortie": "fichier introuvable",
+   "variable": false,
+   "id": "r075",
+   "code": {
+    "python": "try:\n    open(\"absent.txt\", encoding=\"utf-8\").read()\nexcept FileNotFoundError:\n    print(\"fichier introuvable\")\n",
+    "javascript": "const fs = require(\"fs\");\n\ntry {\n  fs.readFileSync(\"absent.txt\", \"utf8\");\n} catch (e) {\n  console.log(\"fichier introuvable\");\n}\n",
+    "bash": "if ! cat absent.txt 2>/dev/null; then\n  echo \"fichier introuvable\"\nfi\n",
+    "rust": "use std::fs;\n\nfn main() {\n    match fs::read_to_string(\"absent.txt\") {\n        Ok(contenu) => println!(\"{}\", contenu),\n        Err(_) => println!(\"fichier introuvable\"),\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Erreurs",
+   "titre": "Lever sa propre erreur",
+   "mots": "raise throw lever erreur personnalisée vérifier mot de passe validation",
+   "explain": "On peut lever soi-même une erreur quand une valeur est mauvaise : raise en Python, throw en JavaScript, Err en Rust.",
+   "stdin": "",
+   "sortie": "abc → mot de passe trop court\nsicasica2026 → accepté",
+   "variable": false,
+   "id": "r076",
+   "code": {
+    "python": "def verifier(mdp):\n    if len(mdp) < 8:\n        raise ValueError(\"mot de passe trop court\")\n\nfor mdp in [\"abc\", \"sicasica2026\"]:\n    try:\n        verifier(mdp)\n        print(mdp, \"→ accepté\")\n    except ValueError as e:\n        print(mdp, \"→\", e)\n",
+    "javascript": "function verifier(mdp) {\n  if (mdp.length < 8) throw new Error(\"mot de passe trop court\");\n}\n\nfor (const mdp of [\"abc\", \"sicasica2026\"]) {\n  try {\n    verifier(mdp);\n    console.log(mdp, \"→ accepté\");\n  } catch (e) {\n    console.log(mdp, \"→\", e.message);\n  }\n}\n",
+    "bash": "verifier() {\n  if (( ${#1} < 8 )); then\n    echo \"mot de passe trop court\"\n    return 1\n  fi\n}\n\nfor mdp in abc sicasica2026; do\n  if msg=$(verifier \"$mdp\"); then\n    echo \"$mdp → accepté\"\n  else\n    echo \"$mdp → $msg\"\n  fi\ndone\n",
+    "rust": "fn verifier(mdp: &str) -> Result<(), String> {\n    if mdp.len() < 8 {\n        return Err(String::from(\"mot de passe trop court\"));\n    }\n    Ok(())\n}\n\nfn main() {\n    for mdp in [\"abc\", \"sicasica2026\"] {\n        match verifier(mdp) {\n            Ok(()) => println!(\"{} → accepté\", mdp),\n            Err(e) => println!(\"{} → {}\", mdp, e),\n        }\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Erreurs",
+   "titre": "Toujours exécuter (finally)",
+   "mots": "finally toujours nettoyer fermer ressource après",
+   "explain": "Le bloc finally s'exécute quoi qu'il arrive, erreur ou non : idéal pour fermer un fichier. Bash n'en a pas (on écrit simplement la suite), et Rust nettoie via un objet qui se ferme tout seul (Drop).",
+   "stdin": "",
+   "sortie": "ouverture\nerreur attrapée\nfermeture",
+   "variable": false,
+   "id": "r077",
+   "code": {
+    "python": "try:\n    print(\"ouverture\")\n    raise ValueError(\"oups\")\nexcept ValueError:\n    print(\"erreur attrapée\")\nfinally:\n    print(\"fermeture\")\n",
+    "javascript": "try {\n  console.log(\"ouverture\");\n  throw new Error(\"oups\");\n} catch (e) {\n  console.log(\"erreur attrapée\");\n} finally {\n  console.log(\"fermeture\");\n}\n",
+    "bash": "{ echo \"ouverture\"; false; } || echo \"erreur attrapée\"\necho \"fermeture\"\n",
+    "rust": "struct Fermeture;\n\nimpl Drop for Fermeture {\n    fn drop(&mut self) {\n        println!(\"fermeture\");\n    }\n}\n\nfn main() {\n    let _garde = Fermeture;\n    println!(\"ouverture\");\n    let r: Result<i32, String> = Err(String::from(\"oups\"));\n    if r.is_err() {\n        println!(\"erreur attrapée\");\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Erreurs",
+   "titre": "Réessayer après un échec",
+   "mots": "réessayer retry échec tentative boucle essais",
+   "explain": "Quand une opération peut échouer (réseau, fichier), on réessaie quelques fois avant d'abandonner. Ici elle réussit au 3e essai.",
+   "stdin": "",
+   "sortie": "essai 1 échoué\nessai 2 échoué\nessai 3 réussi",
+   "variable": false,
+   "id": "r078",
+   "code": {
+    "python": "def operation(essai):\n    if essai < 3:\n        raise RuntimeError(\"raté\")\n    return \"réussi\"\n\nfor essai in range(1, 6):\n    try:\n        print(\"essai\", essai, operation(essai))\n        break\n    except RuntimeError:\n        print(\"essai\", essai, \"échoué\")\n",
+    "javascript": "function operation(essai) {\n  if (essai < 3) throw new Error(\"raté\");\n  return \"réussi\";\n}\n\nfor (let essai = 1; essai <= 5; essai++) {\n  try {\n    console.log(\"essai\", essai, operation(essai));\n    break;\n  } catch (e) {\n    console.log(\"essai\", essai, \"échoué\");\n  }\n}\n",
+    "bash": "operation() {\n  (( $1 >= 3 )) && echo \"réussi\"\n}\n\nfor essai in 1 2 3 4 5; do\n  if r=$(operation \"$essai\"); then\n    echo \"essai $essai $r\"\n    break\n  else\n    echo \"essai $essai échoué\"\n  fi\ndone\n",
+    "rust": "fn operation(essai: i32) -> Result<&'static str, String> {\n    if essai < 3 {\n        return Err(String::from(\"raté\"));\n    }\n    Ok(\"réussi\")\n}\n\nfn main() {\n    for essai in 1..=5 {\n        match operation(essai) {\n            Ok(r) => {\n                println!(\"essai {} {}\", essai, r);\n                break;\n            }\n            Err(_) => println!(\"essai {} échoué\", essai),\n        }\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Erreurs",
+   "titre": "Valeur de secours",
+   "mots": "défaut secours repli si erreur par défaut convertir",
+   "explain": "Si la conversion échoue, on prend une valeur de secours (ici 0) au lieu de planter.",
+   "stdin": "",
+   "sortie": "0",
+   "variable": false,
+   "id": "r079",
+   "code": {
+    "python": "try:\n    n = int(\"x\")\nexcept ValueError:\n    n = 0\nprint(n)\n",
+    "javascript": "let n = Number.parseInt(\"x\");\nif (Number.isNaN(n)) n = 0;\nconsole.log(n);\n",
+    "bash": "n=\"x\"\n[[ \"$n\" =~ ^-?[0-9]+$ ]] || n=0\necho \"$n\"\n",
+    "rust": "fn main() {\n    let n = \"x\".parse::<i32>().unwrap_or(0);\n    println!(\"{}\", n);\n}\n"
+   }
+  },
+  {
+   "theme": "Erreurs",
+   "titre": "Ignorer une erreur",
+   "mots": "ignorer pass continuer silencieux erreur sans importance",
+   "explain": "Parfois une erreur n'a pas d'importance : on l'ignore et on continue. À utiliser avec prudence, pour ne pas cacher un vrai problème.",
+   "stdin": "",
+   "sortie": "on continue",
+   "variable": false,
+   "id": "r080",
+   "code": {
+    "python": "try:\n    int(\"x\")\nexcept ValueError:\n    pass\nprint(\"on continue\")\n",
+    "javascript": "try {\n  JSON.parse(\"pas du json\");\n} catch (e) {\n  // on ignore\n}\nconsole.log(\"on continue\");\n",
+    "bash": "cat absent.txt 2>/dev/null || true\necho \"on continue\"\n",
+    "rust": "fn main() {\n    let _ = \"x\".parse::<i32>();\n    println!(\"on continue\");\n}\n"
+   }
+  },
+  {
+   "theme": "Cyber/réseau",
+   "titre": "Un port est-il ouvert ?",
+   "mots": "port ouvert fermé scan socket connexion tcp nmap réseau",
+   "explain": "Un port est une « porte » d'un ordinateur. On essaie de s'y connecter : si ça marche, un programme écoute derrière. Ici on teste seulement ta propre machine (127.0.0.1). Ne scanne jamais une machine sans autorisation.",
+   "stdin": "",
+   "sortie": "port 1 : fermé",
+   "variable": false,
+   "id": "r081",
+   "code": {
+    "python": "import socket\n\ntry:\n    socket.create_connection((\"127.0.0.1\", 1), timeout=1).close()\n    print(\"port 1 : ouvert\")\nexcept OSError:\n    print(\"port 1 : fermé\")\n",
+    "javascript": "const net = require(\"net\");\n\nconst s = net.connect({ port: 1, host: \"127.0.0.1\" });\ns.setTimeout(1000);\ns.on(\"connect\", () => { console.log(\"port 1 : ouvert\"); s.destroy(); });\ns.on(\"error\", () => console.log(\"port 1 : fermé\"));\ns.on(\"timeout\", () => { console.log(\"port 1 : fermé\"); s.destroy(); });\n",
+    "bash": "if (exec 3<>/dev/tcp/127.0.0.1/1) 2>/dev/null; then\n  echo \"port 1 : ouvert\"\nelse\n  echo \"port 1 : fermé\"\nfi\n",
+    "rust": "use std::net::TcpStream;\nuse std::time::Duration;\n\nfn main() {\n    let adresse = \"127.0.0.1:1\".parse().unwrap();\n    match TcpStream::connect_timeout(&adresse, Duration::from_secs(1)) {\n        Ok(_) => println!(\"port 1 : ouvert\"),\n        Err(_) => println!(\"port 1 : fermé\"),\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Cyber/réseau",
+   "titre": "Empreinte d'un mot (hash djb2)",
+   "mots": "hash empreinte condensat djb2 checksum mot de passe",
+   "explain": "Une fonction de hachage transforme un texte en un nombre fixe : le même texte donne toujours la même empreinte, et on ne retrouve pas le texte à partir d'elle. djb2 est une version simple, pour comprendre. Pour de vrai on utilise SHA-256 ou mieux.",
+   "stdin": "",
+   "sortie": "sica → 2090724069",
+   "variable": false,
+   "id": "r082",
+   "code": {
+    "python": "mot = \"sica\"\nh = 5381\nfor c in mot:\n    h = (h * 33 + ord(c)) & 0xFFFFFFFF\nprint(mot, \"→\", h)\n",
+    "javascript": "const mot = \"sica\";\nlet h = 5381;\nfor (const c of mot) {\n  h = (h * 33 + c.charCodeAt(0)) % 4294967296;\n}\nconsole.log(mot, \"→\", h);\n",
+    "bash": "mot=\"sica\"\nh=5381\nfor ((i = 0; i < ${#mot}; i++)); do\n  code=$(printf '%d' \"'${mot:i:1}\")\n  h=$(( (h * 33 + code) & 0xFFFFFFFF ))\ndone\necho \"$mot → $h\"\n",
+    "rust": "fn main() {\n    let mot = \"sica\";\n    let mut h: u32 = 5381;\n    for c in mot.chars() {\n        h = h.wrapping_mul(33).wrapping_add(c as u32);\n    }\n    println!(\"{} → {}\", mot, h);\n}\n"
+   }
+  },
+  {
+   "theme": "Cyber/réseau",
+   "titre": "Adresse IP valide ?",
+   "mots": "ip adresse valide vérifier octets format ipv4 regex",
+   "explain": "Une adresse IPv4 a 4 nombres entre 0 et 255 séparés par des points. On vérifie ces deux règles.",
+   "stdin": "",
+   "sortie": "192.168.1.10 → valide\n300.1.1.1 → invalide\n1.2.3 → invalide",
+   "variable": false,
+   "id": "r083",
+   "code": {
+    "python": "def ip_valide(ip):\n    morceaux = ip.split(\".\")\n    return len(morceaux) == 4 and all(m.isdigit() and int(m) <= 255 for m in morceaux)\n\nfor ip in [\"192.168.1.10\", \"300.1.1.1\", \"1.2.3\"]:\n    print(ip, \"→\", \"valide\" if ip_valide(ip) else \"invalide\")\n",
+    "javascript": "function ipValide(ip) {\n  const morceaux = ip.split(\".\");\n  return morceaux.length === 4 && morceaux.every(m => /^\\d+$/.test(m) && Number(m) <= 255);\n}\n\nfor (const ip of [\"192.168.1.10\", \"300.1.1.1\", \"1.2.3\"]) {\n  console.log(ip, \"→\", ipValide(ip) ? \"valide\" : \"invalide\");\n}\n",
+    "bash": "ip_valide() {\n  local m\n  IFS='.' read -ra morceaux <<< \"$1\"\n  (( ${#morceaux[@]} == 4 )) || return 1\n  for m in \"${morceaux[@]}\"; do\n    [[ \"$m\" =~ ^[0-9]+$ ]] && (( 10#$m <= 255 )) || return 1\n  done\n}\n\nfor ip in 192.168.1.10 300.1.1.1 1.2.3; do\n  if ip_valide \"$ip\"; then echo \"$ip → valide\"; else echo \"$ip → invalide\"; fi\ndone\n",
+    "rust": "fn ip_valide(ip: &str) -> bool {\n    let morceaux: Vec<&str> = ip.split('.').collect();\n    morceaux.len() == 4 && morceaux.iter().all(|m| m.parse::<u8>().is_ok())\n}\n\nfn main() {\n    for ip in [\"192.168.1.10\", \"300.1.1.1\", \"1.2.3\"] {\n        println!(\"{} → {}\", ip, if ip_valide(ip) { \"valide\" } else { \"invalide\" });\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Cyber/réseau",
+   "titre": "Adresse privée ou publique",
+   "mots": "ip privée publique rfc1918 réseau local 192.168 10.0",
+   "explain": "Trois blocs d'adresses sont réservés aux réseaux locaux (privés) : 10.x.x.x, 172.16 à 172.31, et 192.168.x.x. Tout le reste est public, visible depuis Internet.",
+   "stdin": "",
+   "sortie": "192.168.1.10 → privée\n8.8.8.8 → publique\n10.0.0.5 → privée\n172.20.1.1 → privée\n172.40.0.1 → publique",
+   "variable": false,
+   "id": "r084",
+   "code": {
+    "python": "def privee(ip):\n    a, b, *_ = [int(x) for x in ip.split(\".\")]\n    return a == 10 or (a == 172 and 16 <= b <= 31) or (a == 192 and b == 168)\n\nfor ip in [\"192.168.1.10\", \"8.8.8.8\", \"10.0.0.5\", \"172.20.1.1\", \"172.40.0.1\"]:\n    print(ip, \"→\", \"privée\" if privee(ip) else \"publique\")\n",
+    "javascript": "function privee(ip) {\n  const [a, b] = ip.split(\".\").map(Number);\n  return a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168);\n}\n\nfor (const ip of [\"192.168.1.10\", \"8.8.8.8\", \"10.0.0.5\", \"172.20.1.1\", \"172.40.0.1\"]) {\n  console.log(ip, \"→\", privee(ip) ? \"privée\" : \"publique\");\n}\n",
+    "bash": "privee() {\n  local a b\n  IFS='.' read -r a b _ <<< \"$1\"\n  (( a == 10 || (a == 172 && b >= 16 && b <= 31) || (a == 192 && b == 168) ))\n}\n\nfor ip in 192.168.1.10 8.8.8.8 10.0.0.5 172.20.1.1 172.40.0.1; do\n  if privee \"$ip\"; then echo \"$ip → privée\"; else echo \"$ip → publique\"; fi\ndone\n",
+    "rust": "fn privee(ip: &str) -> bool {\n    let n: Vec<u32> = ip.split('.').map(|x| x.parse().unwrap()).collect();\n    n[0] == 10 || (n[0] == 172 && n[1] >= 16 && n[1] <= 31) || (n[0] == 192 && n[1] == 168)\n}\n\nfn main() {\n    for ip in [\"192.168.1.10\", \"8.8.8.8\", \"10.0.0.5\", \"172.20.1.1\", \"172.40.0.1\"] {\n        println!(\"{} → {}\", ip, if privee(ip) { \"privée\" } else { \"publique\" });\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Cyber/réseau",
+   "titre": "Combien d'hôtes dans un réseau ?",
+   "mots": "masque cidr hôtes sous-réseau /24 calcul réseau subnet",
+   "explain": "Un réseau /24 réserve 24 bits pour le réseau, il en reste 8 pour les machines : 2^8 = 256 adresses, moins 2 (l'adresse du réseau et celle de diffusion) = 254 machines.",
+   "stdin": "",
+   "sortie": "/24 → 254 hôtes\n/26 → 62 hôtes\n/30 → 2 hôtes",
+   "variable": false,
+   "id": "r085",
+   "code": {
+    "python": "for cidr in [24, 26, 30]:\n    print(f\"/{cidr} →\", 2 ** (32 - cidr) - 2, \"hôtes\")\n",
+    "javascript": "for (const cidr of [24, 26, 30]) {\n  console.log(`/${cidr} →`, 2 ** (32 - cidr) - 2, \"hôtes\");\n}\n",
+    "bash": "for cidr in 24 26 30; do\n  echo \"/$cidr → $(( (1 << (32 - cidr)) - 2 )) hôtes\"\ndone\n",
+    "rust": "fn main() {\n    for cidr in [24, 26, 30] {\n        println!(\"/{} → {} hôtes\", cidr, 2_u32.pow(32 - cidr) - 2);\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Cyber/réseau",
+   "titre": "Chiffre de César",
+   "mots": "césar chiffrement décalage cryptographie cipher coder message secret",
+   "explain": "Le plus vieux chiffrement : chaque lettre est décalée de 3 places dans l'alphabet (a devient d, b devient e…). Facile à casser, mais parfait pour comprendre le principe.",
+   "stdin": "",
+   "sortie": "bonjour → erqmrxu",
+   "variable": false,
+   "id": "r086",
+   "code": {
+    "python": "message = \"bonjour\"\ncode = \"\"\nfor c in message:\n    code += chr((ord(c) - 97 + 3) % 26 + 97)\nprint(message, \"→\", code)\n",
+    "javascript": "const message = \"bonjour\";\nlet code = \"\";\nfor (const c of message) {\n  code += String.fromCharCode((c.charCodeAt(0) - 97 + 3) % 26 + 97);\n}\nconsole.log(message, \"→\", code);\n",
+    "bash": "message=\"bonjour\"\ncode=$(echo \"$message\" | tr 'a-z' 'd-za-c')\necho \"$message → $code\"\n",
+    "rust": "fn main() {\n    let message = \"bonjour\";\n    let code: String = message\n        .chars()\n        .map(|c| ((c as u8 - b'a' + 3) % 26 + b'a') as char)\n        .collect();\n    println!(\"{} → {}\", message, code);\n}\n"
+   }
+  },
+  {
+   "theme": "Cyber/réseau",
+   "titre": "Mot de passe « aléatoire » reproductible",
+   "mots": "mot de passe générer aléatoire random graine seed générateur",
+   "explain": "Un générateur congruentiel linéaire fabrique des nombres qui semblent aléatoires mais se répètent avec la même graine (42). Pratique pour tester, mais JAMAIS pour de vrais mots de passe : on utilise alors le module secrets (Python) ou crypto (JavaScript).",
+   "stdin": "",
+   "sortie": "bqxgje98",
+   "variable": false,
+   "id": "r087",
+   "code": {
+    "python": "alphabet = \"abcdefghijklmnopqrstuvwxyz0123456789\"\nx = 42\nmdp = \"\"\nfor _ in range(8):\n    x = (x * 1664525 + 1013904223) % 4294967296\n    mdp += alphabet[x % len(alphabet)]\nprint(mdp)\n",
+    "javascript": "const alphabet = \"abcdefghijklmnopqrstuvwxyz0123456789\";\nlet x = 42;\nlet mdp = \"\";\nfor (let i = 0; i < 8; i++) {\n  x = (x * 1664525 + 1013904223) % 4294967296;\n  mdp += alphabet[x % alphabet.length];\n}\nconsole.log(mdp);\n",
+    "bash": "alphabet=\"abcdefghijklmnopqrstuvwxyz0123456789\"\nx=42\nmdp=\"\"\nfor i in 1 2 3 4 5 6 7 8; do\n  x=$(( (x * 1664525 + 1013904223) % 4294967296 ))\n  mdp+=\"${alphabet:$(( x % ${#alphabet} )):1}\"\ndone\necho \"$mdp\"\n",
+    "rust": "fn main() {\n    let alphabet: Vec<char> = \"abcdefghijklmnopqrstuvwxyz0123456789\".chars().collect();\n    let mut x: u64 = 42;\n    let mut mdp = String::new();\n    for _ in 0..8 {\n        x = (x * 1664525 + 1013904223) % 4294967296;\n        mdp.push(alphabet[(x % alphabet.len() as u64) as usize]);\n    }\n    println!(\"{}\", mdp);\n}\n"
+   }
+  },
+  {
+   "theme": "Cyber/réseau",
+   "titre": "Texte en hexadécimal",
+   "mots": "hexadécimal hex octets encoder bytes représentation dump",
+   "explain": "Chaque caractère est stocké sur un octet, qu'on écrit souvent en deux chiffres hexadécimaux. Les outils d'analyse (Wireshark, xxd) affichent tout en hexa.",
+   "stdin": "",
+   "sortie": "53696361",
+   "variable": false,
+   "id": "r088",
+   "code": {
+    "python": "texte = \"Sica\"\nprint(texte.encode().hex())\n",
+    "javascript": "const texte = \"Sica\";\nconsole.log(Buffer.from(texte).toString(\"hex\"));\n",
+    "bash": "texte=\"Sica\"\nprintf '%s' \"$texte\" | od -An -tx1 | tr -d ' \\n'\necho\n",
+    "rust": "fn main() {\n    let texte = \"Sica\";\n    let hex: String = texte.bytes().map(|b| format!(\"{:02x}\", b)).collect();\n    println!(\"{}\", hex);\n}\n"
+   }
+  },
+  {
+   "theme": "Maths",
+   "titre": "Racine carrée",
+   "mots": "racine carrée sqrt racine nombre décimales",
+   "explain": "La racine carrée de 144 est 12 car 12 x 12 = 144. On affiche le résultat avec 3 décimales.",
+   "stdin": "",
+   "sortie": "12.000\n1.414",
+   "variable": false,
+   "id": "r089",
+   "code": {
+    "python": "import math\n\nprint(f\"{math.sqrt(144):.3f}\")\nprint(f\"{math.sqrt(2):.3f}\")\n",
+    "javascript": "console.log(Math.sqrt(144).toFixed(3));\nconsole.log(Math.sqrt(2).toFixed(3));\n",
+    "bash": "awk 'BEGIN { printf \"%.3f\\n%.3f\\n\", sqrt(144), sqrt(2) }'\n",
+    "rust": "fn main() {\n    println!(\"{:.3}\", (144.0_f64).sqrt());\n    println!(\"{:.3}\", (2.0_f64).sqrt());\n}\n"
+   }
+  },
+  {
+   "theme": "Maths",
+   "titre": "Nombres premiers",
+   "mots": "premier nombres premiers diviseur crible primalité",
+   "explain": "Un nombre premier n'est divisible que par 1 et par lui-même. Pour savoir si n est premier, on teste s'il a un diviseur entre 2 et n - 1.",
+   "stdin": "",
+   "sortie": "2 3 5 7 11 13 17 19 23 29",
+   "variable": false,
+   "id": "r090",
+   "code": {
+    "python": "for n in range(2, 30):\n    est_premier = True\n    for d in range(2, n):\n        if n % d == 0:\n            est_premier = False\n            break\n    if est_premier:\n        print(n, end=\" \")\nprint()\n",
+    "javascript": "let res = [];\nfor (let n = 2; n < 30; n++) {\n  let estPremier = true;\n  for (let d = 2; d < n; d++) {\n    if (n % d === 0) { estPremier = false; break; }\n  }\n  if (estPremier) res.push(n);\n}\nconsole.log(res.join(\" \"));\n",
+    "bash": "res=\"\"\nfor ((n = 2; n < 30; n++)); do\n  premier=1\n  for ((d = 2; d < n; d++)); do\n    if (( n % d == 0 )); then premier=0; break; fi\n  done\n  (( premier )) && res+=\"$n \"\ndone\necho \"${res% }\"\n",
+    "rust": "fn main() {\n    let mut res: Vec<String> = Vec::new();\n    for n in 2..30 {\n        let mut est_premier = true;\n        for d in 2..n {\n            if n % d == 0 {\n                est_premier = false;\n                break;\n            }\n        }\n        if est_premier {\n            res.push(n.to_string());\n        }\n    }\n    println!(\"{}\", res.join(\" \"));\n}\n"
+   }
+  },
+  {
+   "theme": "Maths",
+   "titre": "PGCD (le plus grand diviseur commun)",
+   "mots": "pgcd euclide diviseur commun fraction simplifier gcd",
+   "explain": "L'algorithme d'Euclide : on remplace (a, b) par (b, reste de a ÷ b) jusqu'à ce que le reste soit 0. Le dernier nombre est le PGCD. Il sert à simplifier les fractions.",
+   "stdin": "",
+   "sortie": "PGCD = 6",
+   "variable": false,
+   "id": "r091",
+   "code": {
+    "python": "a, b = 48, 18\nwhile b != 0:\n    a, b = b, a % b\nprint(\"PGCD =\", a)\n",
+    "javascript": "let a = 48, b = 18;\nwhile (b !== 0) {\n  [a, b] = [b, a % b];\n}\nconsole.log(\"PGCD =\", a);\n",
+    "bash": "a=48\nb=18\nwhile (( b != 0 )); do\n  t=$b\n  b=$(( a % b ))\n  a=$t\ndone\necho \"PGCD = $a\"\n",
+    "rust": "fn main() {\n    let mut a = 48;\n    let mut b = 18;\n    while b != 0 {\n        let t = b;\n        b = a % b;\n        a = t;\n    }\n    println!(\"PGCD = {}\", a);\n}\n"
+   }
+  },
+  {
+   "theme": "Maths",
+   "titre": "Pourcentage",
+   "mots": "pourcentage remise réduction augmentation prix calcul %",
+   "explain": "Calculer 20 % de 150, puis un prix de 80 augmenté de 10 %. On multiplie par le pourcentage et on divise par 100.",
+   "stdin": "",
+   "sortie": "20 % de 150 = 30\n80 + 10 % = 88",
+   "variable": false,
+   "id": "r092",
+   "code": {
+    "python": "print(\"20 % de 150 =\", 150 * 20 // 100)\nprix = 80\nprint(\"80 + 10 % =\", prix + prix * 10 // 100)\n",
+    "javascript": "console.log(\"20 % de 150 =\", Math.floor(150 * 20 / 100));\nconst prix = 80;\nconsole.log(\"80 + 10 % =\", prix + Math.floor(prix * 10 / 100));\n",
+    "bash": "echo \"20 % de 150 = $(( 150 * 20 / 100 ))\"\nprix=80\necho \"80 + 10 % = $(( prix + prix * 10 / 100 ))\"\n",
+    "rust": "fn main() {\n    println!(\"20 % de 150 = {}\", 150 * 20 / 100);\n    let prix = 80;\n    println!(\"80 + 10 % = {}\", prix + prix * 10 / 100);\n}\n"
+   }
+  },
+  {
+   "theme": "Maths",
+   "titre": "Moyenne avec décimales",
+   "mots": "moyenne notes décimales virgule flottante division réelle",
+   "explain": "Contrairement à la division entière, la division « réelle » garde les décimales : 54 ÷ 4 = 13,5.",
+   "stdin": "",
+   "sortie": "13.50",
+   "variable": false,
+   "id": "r093",
+   "code": {
+    "python": "notes = [12, 15, 9, 18]\nmoyenne = sum(notes) / len(notes)\nprint(f\"{moyenne:.2f}\")\n",
+    "javascript": "const notes = [12, 15, 9, 18];\nconst moyenne = notes.reduce((t, n) => t + n, 0) / notes.length;\nconsole.log(moyenne.toFixed(2));\n",
+    "bash": "notes=(12 15 9 18)\nsomme=0\nfor n in \"${notes[@]}\"; do somme=$((somme + n)); done\nawk -v s=\"$somme\" -v c=\"${#notes[@]}\" 'BEGIN { printf \"%.2f\\n\", s / c }'\n",
+    "rust": "fn main() {\n    let notes = [12, 15, 9, 18];\n    let somme: i32 = notes.iter().sum();\n    let moyenne = somme as f64 / notes.len() as f64;\n    println!(\"{:.2}\", moyenne);\n}\n"
+   }
+  },
+  {
+   "theme": "Maths",
+   "titre": "Factorielle avec une boucle",
+   "mots": "factorielle produit multiplier boucle n! combinaisons",
+   "explain": "La factorielle de n est le produit de tous les entiers de 1 à n : 6! = 1 x 2 x 3 x 4 x 5 x 6 = 720.",
+   "stdin": "",
+   "sortie": "6! = 720",
+   "variable": false,
+   "id": "r094",
+   "code": {
+    "python": "n = 6\nproduit = 1\nfor i in range(1, n + 1):\n    produit *= i\nprint(f\"{n}! = {produit}\")\n",
+    "javascript": "const n = 6;\nlet produit = 1;\nfor (let i = 1; i <= n; i++) {\n  produit *= i;\n}\nconsole.log(`${n}! = ${produit}`);\n",
+    "bash": "n=6\nproduit=1\nfor ((i = 1; i <= n; i++)); do\n  produit=$((produit * i))\ndone\necho \"$n! = $produit\"\n",
+    "rust": "fn main() {\n    let n = 6;\n    let mut produit = 1;\n    for i in 1..=n {\n        produit *= i;\n    }\n    println!(\"{}! = {}\", n, produit);\n}\n"
+   }
+  },
+  {
+   "theme": "Maths",
+   "titre": "Suite de Fibonacci",
+   "mots": "fibonacci suite nombre d'or somme précédents",
+   "explain": "Chaque nombre est la somme des deux précédents : 0, 1, 1, 2, 3, 5, 8… Elle apparaît partout dans la nature.",
+   "stdin": "",
+   "sortie": "0 1 1 2 3 5 8 13 21 34",
+   "variable": false,
+   "id": "r095",
+   "code": {
+    "python": "a, b = 0, 1\nres = []\nfor _ in range(10):\n    res.append(a)\n    a, b = b, a + b\nprint(*res)\n",
+    "javascript": "let a = 0, b = 1;\nconst res = [];\nfor (let i = 0; i < 10; i++) {\n  res.push(a);\n  [a, b] = [b, a + b];\n}\nconsole.log(res.join(\" \"));\n",
+    "bash": "a=0\nb=1\nres=()\nfor i in $(seq 1 10); do\n  res+=(\"$a\")\n  t=$((a + b))\n  a=$b\n  b=$t\ndone\necho \"${res[*]}\"\n",
+    "rust": "fn main() {\n    let mut a = 0;\n    let mut b = 1;\n    let mut res: Vec<String> = Vec::new();\n    for _ in 0..10 {\n        res.push(a.to_string());\n        let t = a + b;\n        a = b;\n        b = t;\n    }\n    println!(\"{}\", res.join(\" \"));\n}\n"
+   }
+  },
+  {
+   "theme": "Maths",
+   "titre": "Binaire et hexadécimal",
+   "mots": "binaire hexadécimal base 2 base 16 convertir bits octets",
+   "explain": "Un ordinateur compte en base 2 (binaire) ; les humains aiment la base 16 (hexadécimal : 0-9 puis a-f) qui est plus courte. 13 s'écrit 1101 en binaire, 255 s'écrit ff en hexa.",
+   "stdin": "",
+   "sortie": "13 en binaire : 1101\n255 en hexadécimal : ff",
+   "variable": false,
+   "id": "r096",
+   "code": {
+    "python": "print(\"13 en binaire :\", format(13, \"b\"))\nprint(\"255 en hexadécimal :\", format(255, \"x\"))\n",
+    "javascript": "console.log(\"13 en binaire :\", (13).toString(2));\nconsole.log(\"255 en hexadécimal :\", (255).toString(16));\n",
+    "bash": "n=13\nbin=\"\"\nwhile (( n > 0 )); do\n  bin=\"$(( n % 2 ))$bin\"\n  n=$(( n / 2 ))\ndone\necho \"13 en binaire : $bin\"\nprintf '255 en hexadécimal : %x\\n' 255\n",
+    "rust": "fn main() {\n    println!(\"13 en binaire : {:b}\", 13);\n    println!(\"255 en hexadécimal : {:x}\", 255);\n}\n"
+   }
+  },
+  {
+   "theme": "Dates/heure",
+   "titre": "Date du jour",
+   "mots": "date aujourd'hui jour courante today année mois",
+   "explain": "Afficher la date d'aujourd'hui au format AAAA-MM-JJ. Le résultat change chaque jour, donc l'atelier ne le compare pas. Rust n'a pas de calendrier dans sa bibliothèque standard : on demande à la commande date.",
+   "stdin": "",
+   "sortie": "2026-10-27",
+   "variable": true,
+   "id": "r097",
+   "code": {
+    "python": "from datetime import date\n\nprint(date.today().isoformat())\n",
+    "javascript": "console.log(new Date().toLocaleDateString(\"sv-SE\"));\n",
+    "bash": "date +%F\n",
+    "rust": "use std::process::Command;\n\nfn main() {\n    let sortie = Command::new(\"date\").arg(\"+%F\").output().unwrap();\n    print!(\"{}\", String::from_utf8_lossy(&sortie.stdout));\n}\n"
+   }
+  },
+  {
+   "theme": "Dates/heure",
+   "titre": "Heure actuelle",
+   "mots": "heure maintenant minutes now horloge time",
+   "explain": "Afficher l'heure actuelle (heures:minutes). Le résultat change à chaque minute, donc l'atelier ne le compare pas.",
+   "stdin": "",
+   "sortie": "20:00",
+   "variable": true,
+   "id": "r098",
+   "code": {
+    "python": "from datetime import datetime\n\nprint(datetime.now().strftime(\"%H:%M\"))\n",
+    "javascript": "const maintenant = new Date();\nconst h = String(maintenant.getHours()).padStart(2, \"0\");\nconst m = String(maintenant.getMinutes()).padStart(2, \"0\");\nconsole.log(`${h}:${m}`);\n",
+    "bash": "date +%H:%M\n",
+    "rust": "use std::process::Command;\n\nfn main() {\n    let sortie = Command::new(\"date\").arg(\"+%H:%M\").output().unwrap();\n    print!(\"{}\", String::from_utf8_lossy(&sortie.stdout));\n}\n"
+   }
+  },
+  {
+   "theme": "Dates/heure",
+   "titre": "Quel jour de la semaine ?",
+   "mots": "jour semaine lundi mardi weekday date calendrier",
+   "explain": "Retrouver le jour de la semaine d'une date fixe (le 27 octobre 2026). Python compte les jours à partir de lundi = 0, JavaScript et Rust à partir de dimanche = 0.",
+   "stdin": "",
+   "sortie": "mardi",
+   "variable": false,
+   "id": "r099",
+   "code": {
+    "python": "from datetime import date\n\njours = [\"lundi\", \"mardi\", \"mercredi\", \"jeudi\", \"vendredi\", \"samedi\", \"dimanche\"]\nprint(jours[date(2026, 10, 27).weekday()])\n",
+    "javascript": "const jours = [\"dimanche\", \"lundi\", \"mardi\", \"mercredi\", \"jeudi\", \"vendredi\", \"samedi\"];\nconsole.log(jours[new Date(2026, 9, 27).getDay()]);\n",
+    "bash": "jours=(\"lundi\" \"mardi\" \"mercredi\" \"jeudi\" \"vendredi\" \"samedi\" \"dimanche\")\nn=$(date -d 2026-10-27 +%u)\necho \"${jours[n - 1]}\"\n",
+    "rust": "fn main() {\n    let jours = [\"dimanche\", \"lundi\", \"mardi\", \"mercredi\", \"jeudi\", \"vendredi\", \"samedi\"];\n    let t = [0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4];\n    let (mut y, m, d) = (2026, 10, 27);\n    if m < 3 {\n        y -= 1;\n    }\n    let n = (y + y / 4 - y / 100 + y / 400 + t[m - 1] + d) % 7;\n    println!(\"{}\", jours[n]);\n}\n"
+   }
+  },
+  {
+   "theme": "Dates/heure",
+   "titre": "Écart entre deux dates",
+   "mots": "écart différence jours entre deux dates durée délai combien de jours",
+   "explain": "Combien de jours entre le 1er janvier et le 27 octobre 2026 ? Python et JavaScript soustraient les dates ; Rust n'a pas de calendrier standard, on compte les jours depuis 1970 avec une formule.",
+   "stdin": "",
+   "sortie": "299 jours",
+   "variable": false,
+   "id": "r100",
+   "code": {
+    "python": "from datetime import date\n\necart = date(2026, 10, 27) - date(2026, 1, 1)\nprint(ecart.days, \"jours\")\n",
+    "javascript": "const ecart = Date.UTC(2026, 9, 27) - Date.UTC(2026, 0, 1);\nconsole.log(Math.round(ecart / 86400000), \"jours\");\n",
+    "bash": "debut=$(date -u -d 2026-01-01 +%s)\nfin=$(date -u -d 2026-10-27 +%s)\necho \"$(( (fin - debut) / 86400 )) jours\"\n",
+    "rust": "fn jours(y: i64, m: i64, d: i64) -> i64 {\n    let y = if m <= 2 { y - 1 } else { y };\n    let era = y.div_euclid(400);\n    let yoe = y - era * 400;\n    let mp = (m + 9) % 12;\n    let doy = (153 * mp + 2) / 5 + d - 1;\n    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;\n    era * 146097 + doe - 719468\n}\n\nfn main() {\n    println!(\"{} jours\", jours(2026, 10, 27) - jours(2026, 1, 1));\n}\n"
+   }
+  },
+  {
+   "theme": "Dates/heure",
+   "titre": "Ajouter des jours à une date",
+   "mots": "ajouter jours date futur dans 10 jours échéance timedelta",
+   "explain": "Quelle sera la date dans 10 jours ? Les langages gèrent seuls la fin des mois et les années bissextiles.",
+   "stdin": "",
+   "sortie": "2026-11-06",
+   "variable": false,
+   "id": "r101",
+   "code": {
+    "python": "from datetime import date, timedelta\n\nprint(date(2026, 10, 27) + timedelta(days=10))\n",
+    "javascript": "const d = new Date(Date.UTC(2026, 9, 27 + 10));\nconsole.log(d.toISOString().slice(0, 10));\n",
+    "bash": "date -u -d \"2026-10-27 + 10 days\" +%F\n",
+    "rust": "fn jours(y: i64, m: i64, d: i64) -> i64 {\n    let y = if m <= 2 { y - 1 } else { y };\n    let era = y.div_euclid(400);\n    let yoe = y - era * 400;\n    let mp = (m + 9) % 12;\n    let doy = (153 * mp + 2) / 5 + d - 1;\n    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;\n    era * 146097 + doe - 719468\n}\n\nfn civil(z: i64) -> (i64, i64, i64) {\n    let z = z + 719468;\n    let era = z.div_euclid(146097);\n    let doe = z - era * 146097;\n    let yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;\n    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);\n    let mp = (5 * doy + 2) / 153;\n    let d = doy - (153 * mp + 2) / 5 + 1;\n    let m = if mp < 10 { mp + 3 } else { mp - 9 };\n    let y = yoe + era * 400;\n    (if m <= 2 { y + 1 } else { y }, m, d)\n}\n\nfn main() {\n    let (y, m, d) = civil(jours(2026, 10, 27) + 10);\n    println!(\"{:04}-{:02}-{:02}\", y, m, d);\n}\n"
+   }
+  },
+  {
+   "theme": "Dates/heure",
+   "titre": "Minutes en heures",
+   "mots": "durée minutes heures convertir divmod temps conversion",
+   "explain": "Convertir une durée en minutes en « heures et minutes » : la division entière donne les heures, le reste donne les minutes.",
+   "stdin": "",
+   "sortie": "135 min = 2 h 15 min\n600 min = 10 h 0 min",
+   "variable": false,
+   "id": "r102",
+   "code": {
+    "python": "for minutes in [135, 600]:\n    h, m = divmod(minutes, 60)\n    print(f\"{minutes} min = {h} h {m} min\")\n",
+    "javascript": "for (const minutes of [135, 600]) {\n  const h = Math.floor(minutes / 60);\n  const m = minutes % 60;\n  console.log(`${minutes} min = ${h} h ${m} min`);\n}\n",
+    "bash": "for minutes in 135 600; do\n  echo \"$minutes min = $(( minutes / 60 )) h $(( minutes % 60 )) min\"\ndone\n",
+    "rust": "fn main() {\n    for minutes in [135, 600] {\n        println!(\"{} min = {} h {} min\", minutes, minutes / 60, minutes % 60);\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Dates/heure",
+   "titre": "Timestamp Unix",
+   "mots": "timestamp unix epoch 1970 secondes horodatage",
+   "explain": "Les ordinateurs comptent souvent le temps en secondes écoulées depuis le 1er janvier 1970 (UTC), le « timestamp Unix ». Voici celui du 27 octobre 2026 à minuit UTC.",
+   "stdin": "",
+   "sortie": "1793059200",
+   "variable": false,
+   "id": "r103",
+   "code": {
+    "python": "import calendar\n\nprint(calendar.timegm((2026, 10, 27, 0, 0, 0)))\n",
+    "javascript": "console.log(Date.UTC(2026, 9, 27) / 1000);\n",
+    "bash": "date -u -d 2026-10-27 +%s\n",
+    "rust": "fn jours(y: i64, m: i64, d: i64) -> i64 {\n    let y = if m <= 2 { y - 1 } else { y };\n    let era = y.div_euclid(400);\n    let yoe = y - era * 400;\n    let mp = (m + 9) % 12;\n    let doy = (153 * mp + 2) / 5 + d - 1;\n    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;\n    era * 146097 + doe - 719468\n}\n\nfn main() {\n    println!(\"{}\", jours(2026, 10, 27) * 86400);\n}\n"
+   }
+  },
+  {
+   "theme": "Dates/heure",
+   "titre": "Date écrite en français",
+   "mots": "format français mois lettres mardi 27 octobre date longue strftime",
+   "explain": "Afficher une date « comme on la dit » : le jour de la semaine, le numéro, le mois en lettres et l'année.",
+   "stdin": "",
+   "sortie": "mardi 27 octobre 2026",
+   "variable": false,
+   "id": "r104",
+   "code": {
+    "python": "from datetime import date\n\njours = [\"lundi\", \"mardi\", \"mercredi\", \"jeudi\", \"vendredi\", \"samedi\", \"dimanche\"]\nmois = [\"janvier\", \"février\", \"mars\", \"avril\", \"mai\", \"juin\", \"juillet\",\n        \"août\", \"septembre\", \"octobre\", \"novembre\", \"décembre\"]\nd = date(2026, 10, 27)\nprint(jours[d.weekday()], d.day, mois[d.month - 1], d.year)\n",
+    "javascript": "const jours = [\"dimanche\", \"lundi\", \"mardi\", \"mercredi\", \"jeudi\", \"vendredi\", \"samedi\"];\nconst mois = [\"janvier\", \"février\", \"mars\", \"avril\", \"mai\", \"juin\", \"juillet\",\n  \"août\", \"septembre\", \"octobre\", \"novembre\", \"décembre\"];\nconst d = new Date(2026, 9, 27);\nconsole.log(jours[d.getDay()], d.getDate(), mois[d.getMonth()], d.getFullYear());\n",
+    "bash": "jours=(\"lundi\" \"mardi\" \"mercredi\" \"jeudi\" \"vendredi\" \"samedi\" \"dimanche\")\nmois=(\"janvier\" \"février\" \"mars\" \"avril\" \"mai\" \"juin\" \"juillet\" \"août\" \"septembre\" \"octobre\" \"novembre\" \"décembre\")\nn=$(date -d 2026-10-27 +%u)\necho \"${jours[n - 1]} 27 ${mois[9]} 2026\"\n",
+    "rust": "fn main() {\n    let jours = [\"dimanche\", \"lundi\", \"mardi\", \"mercredi\", \"jeudi\", \"vendredi\", \"samedi\"];\n    let mois = [\"janvier\", \"février\", \"mars\", \"avril\", \"mai\", \"juin\", \"juillet\",\n        \"août\", \"septembre\", \"octobre\", \"novembre\", \"décembre\"];\n    let t = [0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4];\n    let (annee, m, d) = (2026, 10, 27);\n    let y = if m < 3 { annee - 1 } else { annee };\n    let n = (y + y / 4 - y / 100 + y / 400 + t[m - 1] + d) % 7;\n    println!(\"{} {} {} {}\", jours[n], d, mois[m - 1], annee);\n}\n"
+   }
+  },
+  {
+   "theme": "Entrée utilisateur",
+   "titre": "Demander un prénom",
+   "mots": "demander prénom input saisie clavier lire question nom",
+   "explain": "Un programme peut poser une question et attendre la réponse. Dans l'atelier, la réponse est écrite dans la case « Saisie » sous le code (ici : Sica), une ligne par réponse.",
+   "stdin": "Sica\n",
+   "sortie": "Ton prénom ?\nBonjour, Sica !",
+   "variable": false,
+   "id": "r105",
+   "code": {
+    "python": "print(\"Ton prénom ?\")\nprenom = input()\nprint(\"Bonjour,\", prenom + \" !\")\n",
+    "javascript": "const lignes = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\nconsole.log(\"Ton prénom ?\");\nconst prenom = lignes[0];\nconsole.log(`Bonjour, ${prenom} !`);\n",
+    "bash": "echo \"Ton prénom ?\"\nread -r prenom\necho \"Bonjour, $prenom !\"\n",
+    "rust": "use std::io;\n\nfn main() {\n    println!(\"Ton prénom ?\");\n    let mut prenom = String::new();\n    io::stdin().read_line(&mut prenom).unwrap();\n    println!(\"Bonjour, {} !\", prenom.trim());\n}\n"
+   }
+  },
+  {
+   "theme": "Entrée utilisateur",
+   "titre": "Demander un nombre",
+   "mots": "nombre convertir int saisie calcul double",
+   "explain": "Ce que le clavier envoie est toujours du texte : il faut le convertir en nombre pour calculer. Change le nombre dans la case « Saisie » et relance.",
+   "stdin": "21\n",
+   "sortie": "Un nombre ?\nLe double de 21 est 42",
+   "variable": false,
+   "id": "r106",
+   "code": {
+    "python": "print(\"Un nombre ?\")\nn = int(input())\nprint(\"Le double de\", n, \"est\", n * 2)\n",
+    "javascript": "const lignes = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\nconsole.log(\"Un nombre ?\");\nconst n = Number(lignes[0]);\nconsole.log(\"Le double de\", n, \"est\", n * 2);\n",
+    "bash": "echo \"Un nombre ?\"\nread -r n\necho \"Le double de $n est $(( n * 2 ))\"\n",
+    "rust": "use std::io;\n\nfn main() {\n    println!(\"Un nombre ?\");\n    let mut texte = String::new();\n    io::stdin().read_line(&mut texte).unwrap();\n    let n: i32 = texte.trim().parse().unwrap();\n    println!(\"Le double de {} est {}\", n, n * 2);\n}\n"
+   }
+  },
+  {
+   "theme": "Entrée utilisateur",
+   "titre": "Menu à choix",
+   "mots": "menu choix option numéro sélectionner liste",
+   "explain": "Afficher des options numérotées et réagir au choix. Essaie 1, 2 ou 3 dans la case « Saisie ».",
+   "stdin": "2\n",
+   "sortie": "1. Jouer\n2. Options\n3. Quitter\nTu as choisi : Options",
+   "variable": false,
+   "id": "r107",
+   "code": {
+    "python": "print(\"1. Jouer\")\nprint(\"2. Options\")\nprint(\"3. Quitter\")\nchoix = input()\nif choix == \"1\":\n    print(\"Tu as choisi : Jouer\")\nelif choix == \"2\":\n    print(\"Tu as choisi : Options\")\nelif choix == \"3\":\n    print(\"Tu as choisi : Quitter\")\nelse:\n    print(\"Choix inconnu\")\n",
+    "javascript": "const lignes = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\nconsole.log(\"1. Jouer\");\nconsole.log(\"2. Options\");\nconsole.log(\"3. Quitter\");\nconst choix = lignes[0];\nif (choix === \"1\") console.log(\"Tu as choisi : Jouer\");\nelse if (choix === \"2\") console.log(\"Tu as choisi : Options\");\nelse if (choix === \"3\") console.log(\"Tu as choisi : Quitter\");\nelse console.log(\"Choix inconnu\");\n",
+    "bash": "echo \"1. Jouer\"\necho \"2. Options\"\necho \"3. Quitter\"\nread -r choix\ncase \"$choix\" in\n  1) echo \"Tu as choisi : Jouer\" ;;\n  2) echo \"Tu as choisi : Options\" ;;\n  3) echo \"Tu as choisi : Quitter\" ;;\n  *) echo \"Choix inconnu\" ;;\nesac\n",
+    "rust": "use std::io;\n\nfn main() {\n    println!(\"1. Jouer\");\n    println!(\"2. Options\");\n    println!(\"3. Quitter\");\n    let mut choix = String::new();\n    io::stdin().read_line(&mut choix).unwrap();\n    match choix.trim() {\n        \"1\" => println!(\"Tu as choisi : Jouer\"),\n        \"2\" => println!(\"Tu as choisi : Options\"),\n        \"3\" => println!(\"Tu as choisi : Quitter\"),\n        _ => println!(\"Choix inconnu\"),\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Entrée utilisateur",
+   "titre": "Redemander tant que c'est faux",
+   "mots": "valider saisie boucle redemander vérifier entrée invalide",
+   "explain": "Un bon programme redemande tant que la réponse n'est pas valable. Ici les réponses sont « abc », « -5 », puis « 12 » : les deux premières sont refusées.",
+   "stdin": "abc\n-5\n12\n",
+   "sortie": "Entre un nombre positif :\nInvalide\nEntre un nombre positif :\nInvalide\nEntre un nombre positif :\nOK : 12",
+   "variable": false,
+   "id": "r108",
+   "code": {
+    "python": "while True:\n    print(\"Entre un nombre positif :\")\n    texte = input()\n    if texte.isdigit():\n        print(\"OK :\", texte)\n        break\n    print(\"Invalide\")\n",
+    "javascript": "const lignes = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\nlet i = 0;\nwhile (true) {\n  console.log(\"Entre un nombre positif :\");\n  const texte = lignes[i++];\n  if (/^\\d+$/.test(texte)) {\n    console.log(\"OK :\", texte);\n    break;\n  }\n  console.log(\"Invalide\");\n}\n",
+    "bash": "while true; do\n  echo \"Entre un nombre positif :\"\n  read -r texte\n  if [[ \"$texte\" =~ ^[0-9]+$ ]]; then\n    echo \"OK : $texte\"\n    break\n  fi\n  echo \"Invalide\"\ndone\n",
+    "rust": "use std::io;\n\nfn main() {\n    loop {\n        println!(\"Entre un nombre positif :\");\n        let mut texte = String::new();\n        io::stdin().read_line(&mut texte).unwrap();\n        let texte = texte.trim();\n        if !texte.is_empty() && texte.chars().all(|c| c.is_ascii_digit()) {\n            println!(\"OK : {}\", texte);\n            break;\n        }\n        println!(\"Invalide\");\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Entrée utilisateur",
+   "titre": "Lire jusqu'au mot « stop »",
+   "mots": "stop boucle lire plusieurs lignes liste sentinelle fin",
+   "explain": "Lire des mots un par un jusqu'à ce que l'utilisateur écrive « stop », puis les récapituler. Modifie la case « Saisie » pour ajouter des mots.",
+   "stdin": "pomme\nkiwi\nmangue\nstop\n",
+   "sortie": "3 mots : pomme, kiwi, mangue",
+   "variable": false,
+   "id": "r109",
+   "code": {
+    "python": "mots = []\nwhile True:\n    ligne = input()\n    if ligne == \"stop\":\n        break\n    mots.append(ligne)\nprint(len(mots), \"mots :\", \", \".join(mots))\n",
+    "javascript": "const lignes = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\nconst mots = [];\nfor (const ligne of lignes) {\n  if (ligne === \"stop\") break;\n  mots.push(ligne);\n}\nconsole.log(mots.length, \"mots :\", mots.join(\", \"));\n",
+    "bash": "mots=()\nwhile read -r ligne; do\n  [ \"$ligne\" = \"stop\" ] && break\n  mots+=(\"$ligne\")\ndone\nprintf -v liste '%s, ' \"${mots[@]}\"\necho \"${#mots[@]} mots : ${liste%, }\"\n",
+    "rust": "use std::io::{self, BufRead};\n\nfn main() {\n    let mut mots: Vec<String> = Vec::new();\n    for ligne in io::stdin().lock().lines() {\n        let ligne = ligne.unwrap();\n        if ligne == \"stop\" {\n            break;\n        }\n        mots.push(ligne);\n    }\n    println!(\"{} mots : {}\", mots.len(), mots.join(\", \"));\n}\n"
+   }
+  },
+  {
+   "theme": "Entrée utilisateur",
+   "titre": "Deviner un nombre",
+   "mots": "deviner jeu nombre secret plus grand plus petit essai",
+   "explain": "Le petit jeu classique : le secret est 7, et on réagit à chaque proposition. Les propositions sont dans la case « Saisie » : 3, 9 puis 7.",
+   "stdin": "3\n9\n7\n",
+   "sortie": "Plus grand\nPlus petit\nBravo !",
+   "variable": false,
+   "id": "r110",
+   "code": {
+    "python": "secret = 7\nwhile True:\n    essai = int(input())\n    if essai < secret:\n        print(\"Plus grand\")\n    elif essai > secret:\n        print(\"Plus petit\")\n    else:\n        print(\"Bravo !\")\n        break\n",
+    "javascript": "const lignes = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\nconst secret = 7;\nfor (const ligne of lignes) {\n  const essai = Number(ligne);\n  if (essai < secret) console.log(\"Plus grand\");\n  else if (essai > secret) console.log(\"Plus petit\");\n  else {\n    console.log(\"Bravo !\");\n    break;\n  }\n}\n",
+    "bash": "secret=7\nwhile read -r essai; do\n  if (( essai < secret )); then\n    echo \"Plus grand\"\n  elif (( essai > secret )); then\n    echo \"Plus petit\"\n  else\n    echo \"Bravo !\"\n    break\n  fi\ndone\n",
+    "rust": "use std::io::{self, BufRead};\n\nfn main() {\n    let secret = 7;\n    for ligne in io::stdin().lock().lines() {\n        let essai: i32 = ligne.unwrap().trim().parse().unwrap();\n        if essai < secret {\n            println!(\"Plus grand\");\n        } else if essai > secret {\n            println!(\"Plus petit\");\n        } else {\n            println!(\"Bravo !\");\n            break;\n        }\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Entrée utilisateur",
+   "titre": "Mini calculatrice",
+   "mots": "calculatrice opération addition soustraction multiplication calcul saisie",
+   "explain": "Lire deux nombres et une opération. La saisie est : 6, puis +, puis 4. Essaie de changer l'opération par - ou x.",
+   "stdin": "6\n+\n4\n",
+   "sortie": "6 + 4 = 10",
+   "variable": false,
+   "id": "r111",
+   "code": {
+    "python": "a = int(input())\nop = input()\nb = int(input())\nif op == \"+\":\n    print(a, op, b, \"=\", a + b)\nelif op == \"-\":\n    print(a, op, b, \"=\", a - b)\nelif op == \"x\":\n    print(a, op, b, \"=\", a * b)\nelse:\n    print(\"opération inconnue\")\n",
+    "javascript": "const lignes = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\nconst a = Number(lignes[0]);\nconst op = lignes[1];\nconst b = Number(lignes[2]);\nif (op === \"+\") console.log(a, op, b, \"=\", a + b);\nelse if (op === \"-\") console.log(a, op, b, \"=\", a - b);\nelse if (op === \"x\") console.log(a, op, b, \"=\", a * b);\nelse console.log(\"opération inconnue\");\n",
+    "bash": "read -r a\nread -r op\nread -r b\ncase \"$op\" in\n  \"+\") echo \"$a $op $b = $(( a + b ))\" ;;\n  \"-\") echo \"$a $op $b = $(( a - b ))\" ;;\n  \"x\") echo \"$a $op $b = $(( a * b ))\" ;;\n  *) echo \"opération inconnue\" ;;\nesac\n",
+    "rust": "use std::io::{self, BufRead};\n\nfn main() {\n    let lignes: Vec<String> = io::stdin().lock().lines().map(|l| l.unwrap()).collect();\n    let a: i32 = lignes[0].trim().parse().unwrap();\n    let op = lignes[1].trim();\n    let b: i32 = lignes[2].trim().parse().unwrap();\n    match op {\n        \"+\" => println!(\"{} {} {} = {}\", a, op, b, a + b),\n        \"-\" => println!(\"{} {} {} = {}\", a, op, b, a - b),\n        \"x\" => println!(\"{} {} {} = {}\", a, op, b, a * b),\n        _ => println!(\"opération inconnue\"),\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Entrée utilisateur",
+   "titre": "Répondre oui ou non",
+   "mots": "oui non confirmation question o n réponse",
+   "explain": "Poser une question fermée et accepter plusieurs façons de dire oui. On passe la réponse en minuscules pour ne pas être gêné par les majuscules.",
+   "stdin": "O\n",
+   "sortie": "Continuer ? (o/n)\nd'accord",
+   "variable": false,
+   "id": "r112",
+   "code": {
+    "python": "print(\"Continuer ? (o/n)\")\nreponse = input().strip().lower()\nif reponse in (\"o\", \"oui\"):\n    print(\"d'accord\")\nelse:\n    print(\"ok, tant pis\")\n",
+    "javascript": "const lignes = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\nconsole.log(\"Continuer ? (o/n)\");\nconst reponse = lignes[0].trim().toLowerCase();\nif (reponse === \"o\" || reponse === \"oui\") console.log(\"d'accord\");\nelse console.log(\"ok, tant pis\");\n",
+    "bash": "echo \"Continuer ? (o/n)\"\nread -r reponse\nreponse=$(echo \"$reponse\" | tr 'A-Z' 'a-z')\ncase \"$reponse\" in\n  o|oui) echo \"d'accord\" ;;\n  *) echo \"ok, tant pis\" ;;\nesac\n",
+    "rust": "use std::io;\n\nfn main() {\n    println!(\"Continuer ? (o/n)\");\n    let mut reponse = String::new();\n    io::stdin().read_line(&mut reponse).unwrap();\n    let reponse = reponse.trim().to_lowercase();\n    if reponse == \"o\" || reponse == \"oui\" {\n        println!(\"d'accord\");\n    } else {\n        println!(\"ok, tant pis\");\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "🌐 Web · mise en page",
+   "titre": "Centrer un bloc au milieu",
+   "mots": "centrer milieu bloc boite div horizontal vertical center web html css page site",
+   "explain": "Pour centrer une boîte : display: flex sur le PARENT, puis justify-content (gauche-droite) et align-items (haut-bas).",
+   "stdin": "",
+   "sortie": "",
+   "variable": false,
+   "id": "rw01",
+   "code": {
+    "web": "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">  <!-- indispensable pour le téléphone -->\n<style>\nbody {\n    margin: 0;\n    min-height: 100vh;          /* 100vh = toute la hauteur de l'écran */\n    display: flex;              /* le body range ses enfants */\n    justify-content: center;    /* centré de gauche à droite */\n    align-items: center;        /* centré de haut en bas */\n    background: #1d1f27;\n}\n.boite {\n    background: #c0645c;\n    color: white;\n    padding: 30px 40px;         /* espace intérieur : haut/bas 30, gauche/droite 40 */\n    border-radius: 6px;\n}\n</style>\n</head>\n<body>\n<div class=\"boite\">Je suis au milieu</div>\n</body>\n</html>\n"
+   }
+  },
+  {
+   "theme": "🌐 Web · mise en page",
+   "titre": "Deux colonnes côte à côte",
+   "mots": "deux colonnes cote a cote flex gauche droite web html css page site",
+   "explain": "display: flex met les enfants sur une ligne. flex: 1 et flex: 2 partagent la place : la 2e colonne est deux fois plus large.",
+   "stdin": "",
+   "sortie": "",
+   "variable": false,
+   "id": "rw02",
+   "code": {
+    "web": "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">  <!-- indispensable pour le téléphone -->\n<style>\n.ligne {\n    display: flex;      /* les enfants se mettent côte à côte */\n    gap: 15px;          /* espace entre les colonnes */\n}\n.col {\n    padding: 20px;\n    background: #e8e8f0;\n    border-radius: 5px;\n}\n.petite { flex: 1; }    /* 1 part de la place */\n.grande { flex: 2; }    /* 2 parts : deux fois plus large */\n</style>\n</head>\n<body>\n<div class=\"ligne\">\n    <div class=\"col petite\">Colonne 1</div>\n    <div class=\"col grande\">Colonne 2 (deux fois plus large)</div>\n</div>\n</body>\n</html>\n"
+   }
+  },
+  {
+   "theme": "🌐 Web · mise en page",
+   "titre": "Grille de cartes",
+   "mots": "grille cartes grid colonnes galerie carte web html css page site",
+   "explain": "grid avec repeat(auto-fill, minmax(150px, 1fr)) : autant de colonnes que possible, chacune d'au moins 150 px. Ça s'adapte tout seul à la largeur de l'écran.",
+   "stdin": "",
+   "sortie": "",
+   "variable": false,
+   "id": "rw03",
+   "code": {
+    "web": "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">  <!-- indispensable pour le téléphone -->\n<style>\n.grille {\n    display: grid;\n    /* autant de colonnes que possible, au moins 150 px chacune */\n    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));\n    gap: 12px;\n}\n.carte {\n    background: #2a2c36;\n    color: white;\n    padding: 30px 10px;\n    text-align: center;\n    border-radius: 6px;\n}\n</style>\n</head>\n<body>\n<div class=\"grille\">\n    <div class=\"carte\">Carte 1</div>\n    <div class=\"carte\">Carte 2</div>\n    <div class=\"carte\">Carte 3</div>\n    <div class=\"carte\">Carte 4</div>\n    <div class=\"carte\">Carte 5</div>\n</div>\n</body>\n</html>\n"
+   }
+  },
+  {
+   "theme": "🌐 Web · mise en page",
+   "titre": "Barre de menu en haut",
+   "mots": "menu barre navigation nav liens haut header web html css page site",
+   "explain": "<nav> = la zone de navigation. display: flex aligne les liens ; margin-left: auto sur le dernier le pousse tout à droite.",
+   "stdin": "",
+   "sortie": "",
+   "variable": false,
+   "id": "rw04",
+   "code": {
+    "web": "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">  <!-- indispensable pour le téléphone -->\n<style>\n.menu {\n    display: flex;              /* les liens sur une ligne */\n    gap: 20px;\n    background: #16171d;\n    padding: 15px 20px;\n}\n.menu a {\n    color: white;\n    text-decoration: none;      /* enlève le soulignement */\n}\n.menu a:hover { color: #c0645c; }   /* couleur au survol */\n.droite { margin-left: auto; }      /* poussé tout à droite */\n</style>\n</head>\n<body>\n<nav class=\"menu\">\n    <a href=\"#\">Accueil</a>\n    <a href=\"#\">Projets</a>\n    <a href=\"#\">Contact</a>\n    <a href=\"#\" class=\"droite\">Connexion</a>\n</nav>\n</body>\n</html>\n"
+   }
+  },
+  {
+   "theme": "🌐 Web · mise en page",
+   "titre": "Adapter au téléphone (@media)",
+   "mots": "telephone mobile responsive media query ecran petit adapter web html css page site",
+   "explain": "@media (max-width: 600px) { … } : les règles dedans ne s'appliquent QUE si l'écran fait 600 px ou moins. Essaie « 📱 Taille téléphone ».",
+   "stdin": "",
+   "sortie": "",
+   "variable": false,
+   "id": "rw05",
+   "code": {
+    "web": "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">  <!-- indispensable pour le téléphone -->\n<style>\n.ligne {\n    display: flex;              /* sur PC : côte à côte */\n    gap: 10px;\n}\n.col {\n    flex: 1;\n    padding: 30px;\n    background: #7aa2f7;\n    color: white;\n}\n/* seulement si l'écran fait 600 px de large ou MOINS */\n@media (max-width: 600px) {\n    .ligne {\n        flex-direction: column; /* sur téléphone : l'un SOUS l'autre */\n    }\n}\n</style>\n</head>\n<body>\n<div class=\"ligne\">\n    <div class=\"col\">Bloc A</div>\n    <div class=\"col\">Bloc B</div>\n</div>\n</body>\n</html>\n"
+   }
+  },
+  {
+   "theme": "🌐 Web · images",
+   "titre": "Image en haut à droite avec un contour",
+   "mots": "image photo haut droite contour cadre float bordure petite web html css page site",
+   "explain": "La taille va sur la BOÎTE (.image), l'image prend 100 % de sa boîte : le contour colle toujours. Écris la boîte AVANT le texte dans le HTML.",
+   "stdin": "",
+   "sortie": "",
+   "variable": false,
+   "id": "rw06",
+   "code": {
+    "web": "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">  <!-- indispensable pour le téléphone -->\n<style>\n.image {\n    float: right;           /* collée à droite, le texte passe à côté */\n    width: 25%;             /* 25 % de la page */\n    max-width: 280px;       /* mais jamais plus de 280 px */\n    padding: 4px;           /* espace entre le contour et l'image */\n    border: 2px solid #c0645c;\n    border-radius: 5px;\n    margin: 0 0 10px 15px;  /* haut droite bas gauche */\n}\n.image img {\n    width: 100%;            /* l'image remplit sa boîte */\n    height: auto;           /* la hauteur suit, sans déformer */\n    display: block;         /* enlève le petit vide sous l'image */\n}\n</style>\n</head>\n<body>\n<div class=\"image\">\n    <img src=\"photo.jpg\" alt=\"ma photo\">   <!-- remplace photo.jpg par ton image -->\n</div>\n<h1>Mon titre</h1>\n<p>Le texte passe à gauche de l'image, parce qu'elle flotte à droite.</p>\n</body>\n</html>\n"
+   }
+  },
+  {
+   "theme": "🌐 Web · images",
+   "titre": "Image qui ne dépasse jamais (responsive)",
+   "mots": "image responsive taille adapter depasse max-width trop grande web html css page site",
+   "explain": "max-width: 100% = l'image peut être plus petite que sa taille réelle, mais jamais plus large que son parent. height: auto garde les proportions.",
+   "stdin": "",
+   "sortie": "",
+   "variable": false,
+   "id": "rw07",
+   "code": {
+    "web": "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">  <!-- indispensable pour le téléphone -->\n<style>\n.photo {\n    max-width: 100%;    /* jamais plus large que la page */\n    height: auto;       /* garde les proportions */\n    display: block;\n}\n</style>\n</head>\n<body>\n<img class=\"photo\" src=\"photo.jpg\" alt=\"ma photo\">\n</body>\n</html>\n"
+   }
+  },
+  {
+   "theme": "🌐 Web · images",
+   "titre": "Image de fond qui remplit la page",
+   "mots": "fond background image page cover fixe remplir web html css page site",
+   "explain": "background-size: cover remplit tout sans déformer (l'image est rognée si besoin). background-attachment: fixed : le fond ne bouge pas quand on défile.",
+   "stdin": "",
+   "sortie": "",
+   "variable": false,
+   "id": "rw08",
+   "code": {
+    "web": "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">  <!-- indispensable pour le téléphone -->\n<style>\nbody {\n    background-image: url(\"fond.jpg\");   /* toujours url(\"…\") */\n    background-size: cover;              /* remplit tout l'écran */\n    background-position: center;\n    background-repeat: no-repeat;\n    background-attachment: fixed;        /* reste en place quand on défile */\n    color: white;\n    min-height: 100vh;\n}\n</style>\n</head>\n<body>\n<h1>Mon site</h1>\n<p>Le fond remplit tout l'écran.</p>\n</body>\n</html>\n"
+   }
+  },
+  {
+   "theme": "🌐 Web · images",
+   "titre": "Deux fonds : un fixe, un qui défile",
+   "mots": "deux images fond background fixe scroll defile plusieurs web html css page site",
+   "explain": "Plusieurs images séparées par des virgules : la 1re de la liste est posée AU-DESSUS. Chaque ligne suit le même ordre.",
+   "stdin": "",
+   "sortie": "",
+   "variable": false,
+   "id": "rw09",
+   "code": {
+    "web": "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">  <!-- indispensable pour le téléphone -->\n<style>\nbody {\n    min-height: 100vh;\n    /* 1re image = AU-DESSUS (la petite), 2e = derrière (la grande) */\n    background-image: url(\"photo.jpg\"), url(\"fond.jpg\");\n    background-size: 30%, cover;\n    background-position: right top, center;\n    background-repeat: no-repeat;          /* 1 seule valeur = pour les deux */\n    background-attachment: scroll, fixed;  /* la petite défile, la grande reste */\n    color: white;\n}\n</style>\n</head>\n<body>\n<h1>Deux fonds</h1>\n</body>\n</html>\n"
+   }
+  },
+  {
+   "theme": "🌐 Web · images",
+   "titre": "Image ronde avec une ombre",
+   "mots": "image ronde cercle avatar photo profil ombre border-radius web html css page site",
+   "explain": "border-radius: 50% transforme un carré en cercle. object-fit: cover évite que la photo soit écrasée.",
+   "stdin": "",
+   "sortie": "",
+   "variable": false,
+   "id": "rw10",
+   "code": {
+    "web": "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">  <!-- indispensable pour le téléphone -->\n<style>\n.avatar {\n    width: 150px;\n    height: 150px;          /* largeur = hauteur : un carré… */\n    border-radius: 50%;     /* … qui devient un cercle */\n    object-fit: cover;      /* la photo remplit sans être écrasée */\n    border: 3px solid white;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);  /* x y flou couleur */\n}\n</style>\n</head>\n<body>\n<img class=\"avatar\" src=\"photo.jpg\" alt=\"mon avatar\">\n</body>\n</html>\n"
+   }
+  },
+  {
+   "theme": "🌐 Web · texte",
+   "titre": "Encadré jaune « astuce »",
+   "mots": "encadre jaune astuce tips avertissement fond couleur boite web html css page site",
+   "explain": "Le point devant .astuce = « tous les éléments qui ont class=\"astuce\" ». width: fit-content arrête le fond au texte.",
+   "stdin": "",
+   "sortie": "",
+   "variable": false,
+   "id": "rw11",
+   "code": {
+    "web": "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">  <!-- indispensable pour le téléphone -->\n<style>\n.astuce {\n    background-color: #fff3cd;       /* fond jaune clair */\n    color: #856404;                  /* texte brun foncé */\n    border-left: 5px solid #f0ad4e;  /* barre à gauche */\n    padding: 12px 15px;              /* espace intérieur */\n    border-radius: 5px;\n    width: fit-content;              /* le fond s'arrête au texte */\n}\n</style>\n</head>\n<body>\n<p class=\"astuce\">💡 Pense à sauvegarder ton travail !</p>\n</body>\n</html>\n"
+   }
+  },
+  {
+   "theme": "🌐 Web · texte",
+   "titre": "Changer la police et la taille",
+   "mots": "police font taille texte ecriture gras italique interligne web html css page site",
+   "explain": "font-family : la police (la 2e est la roue de secours). font-size : la taille. line-height : l'espace entre les lignes.",
+   "stdin": "",
+   "sortie": "",
+   "variable": false,
+   "id": "rw12",
+   "code": {
+    "web": "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">  <!-- indispensable pour le téléphone -->\n<style>\nbody {\n    font-family: Georgia, serif;   /* si Georgia manque : une police serif */\n    font-size: 18px;               /* taille du texte normal */\n    line-height: 1.6;              /* espace entre les lignes */\n}\nh1 {\n    font-family: Arial, sans-serif;\n    font-size: 40px;\n    font-weight: bold;             /* gras */\n    text-transform: uppercase;     /* tout en MAJUSCULES */\n    letter-spacing: 3px;           /* espace entre les lettres */\n}\n</style>\n</head>\n<body>\n<h1>Grand titre</h1>\n<p>Un paragraphe <strong>en gras</strong> et <em>en italique</em>.</p>\n</body>\n</html>\n"
+   }
+  },
+  {
+   "theme": "🌐 Web · texte",
+   "titre": "Texte lisible sur une image",
+   "mots": "texte lisible fond transparent rgba image fond sombre opacite web html css page site",
+   "explain": "rgba(0, 0, 0, 0.6) = noir à 60 %. Le 4e nombre va de 0 (invisible) à 1 (opaque) : on voit encore l'image derrière.",
+   "stdin": "",
+   "sortie": "",
+   "variable": false,
+   "id": "rw13",
+   "code": {
+    "web": "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">  <!-- indispensable pour le téléphone -->\n<style>\nbody {\n    background: url(\"fond.jpg\") center / cover;\n    min-height: 100vh;\n}\n.texte {\n    background-color: rgba(0, 0, 0, 0.6);   /* noir à 60 % */\n    color: white;\n    padding: 15px 20px;\n    border-radius: 5px;\n    max-width: 500px;\n}\n</style>\n</head>\n<body>\n<div class=\"texte\">\n    <p>Ce texte reste lisible même sur une image de fond.</p>\n</div>\n</body>\n</html>\n"
+   }
+  },
+  {
+   "theme": "🌐 Web · texte",
+   "titre": "Liste qui s'ouvre au clic",
+   "mots": "liste details summary ouvrir fermer deroulant accordeon clic web html css page site",
+   "explain": "<details> = un bloc qui s'ouvre au clic, <summary> = ce qu'on voit fermé. On ferme les balises dans l'ordre INVERSE où on les a ouvertes.",
+   "stdin": "",
+   "sortie": "",
+   "variable": false,
+   "id": "rw14",
+   "code": {
+    "web": "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">  <!-- indispensable pour le téléphone -->\n<style>\nsummary {\n    cursor: pointer;          /* la petite main */\n    font-weight: bold;\n}\ndetails {\n    background: #eef;\n    padding: 10px;\n    border-radius: 5px;\n}\n</style>\n</head>\n<body>\n<details>                 <!-- 1. j'ouvre -->\n    <summary>Villes</summary>\n    <ul>                  <!-- 2. j'ouvre -->\n        <li>Vice City</li>\n        <li>Liberty City</li>\n    </ul>                 <!-- je ferme le 2 -->\n</details>                <!-- je ferme le 1 -->\n</body>\n</html>\n"
+   }
+  },
+  {
+   "theme": "🌐 Web · texte",
+   "titre": "Titre avec une ombre et un dégradé",
+   "mots": "titre ombre text-shadow degrade gradient couleur effet web html css page site",
+   "explain": "text-shadow : x, y, flou, couleur. Le dégradé se met en fond puis on le « découpe » avec la forme des lettres (background-clip: text).",
+   "stdin": "",
+   "sortie": "",
+   "variable": false,
+   "id": "rw15",
+   "code": {
+    "web": "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">  <!-- indispensable pour le téléphone -->\n<style>\n.ombre {\n    color: white;\n    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);  /* x y flou couleur */\n}\n.degrade {\n    background: linear-gradient(90deg, #c0645c, #7aa2f7);  /* gauche → droite */\n    -webkit-background-clip: text;  /* le fond prend la forme des lettres */\n    background-clip: text;\n    color: transparent;             /* on laisse voir le dégradé */\n}\nbody { background: #555; font-size: 30px; }\n</style>\n</head>\n<body>\n<h1 class=\"ombre\">Ombre</h1>\n<h1 class=\"degrade\">Dégradé</h1>\n</body>\n</html>\n"
+   }
+  },
+  {
+   "theme": "🌐 Web · formulaires",
+   "titre": "Bouton qui change au survol",
+   "mots": "bouton survol hover button joli effet clic web html css page site",
+   "explain": ":hover = « quand la souris est dessus ». transition rend le changement doux.",
+   "stdin": "",
+   "sortie": "",
+   "variable": false,
+   "id": "rw16",
+   "code": {
+    "web": "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">  <!-- indispensable pour le téléphone -->\n<style>\n.bouton {\n    background: #c0645c;\n    color: white;\n    border: none;\n    padding: 10px 20px;\n    border-radius: 4px;\n    font-size: 16px;\n    cursor: pointer;           /* la petite main */\n    transition: 0.2s;          /* changement en douceur */\n}\n.bouton:hover {                /* quand la souris est dessus */\n    background: #a8524b;\n    transform: translateY(-2px);   /* il monte un peu */\n}\n</style>\n</head>\n<body>\n<button class=\"bouton\">Envoyer</button>\n</body>\n</html>\n"
+   }
+  },
+  {
+   "theme": "🌐 Web · formulaires",
+   "titre": "Formulaire de contact",
+   "mots": "formulaire contact input champ label textarea envoyer form web html css page site",
+   "explain": "<label for=\"x\"> se relie au champ id=\"x\" : cliquer sur le texte met le curseur dans le champ. required = champ obligatoire.",
+   "stdin": "",
+   "sortie": "",
+   "variable": false,
+   "id": "rw17",
+   "code": {
+    "web": "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">  <!-- indispensable pour le téléphone -->\n<style>\n.form {\n    display: flex;\n    flex-direction: column;   /* un champ sous l'autre */\n    gap: 6px;\n    max-width: 350px;\n}\n.form input, .form textarea {     /* la virgule = même règle pour les deux */\n    padding: 8px;\n    border: 1px solid #aaa;\n    border-radius: 4px;\n    font: inherit;                /* même police que la page */\n}\n.form button {\n    margin-top: 8px;\n    padding: 10px;\n    background: #2a7;\n    color: white;\n    border: none;\n    border-radius: 4px;\n}\n</style>\n</head>\n<body>\n<form class=\"form\">\n    <label for=\"nom\">Nom</label>\n    <input id=\"nom\" type=\"text\" placeholder=\"Ton nom\" required>\n\n    <label for=\"mail\">E-mail</label>\n    <input id=\"mail\" type=\"email\" placeholder=\"toi@exemple.fr\">\n\n    <label for=\"msg\">Message</label>\n    <textarea id=\"msg\" rows=\"4\"></textarea>\n\n    <button type=\"submit\">Envoyer</button>\n</form>\n</body>\n</html>\n"
+   }
+  },
+  {
+   "theme": "🌐 Web · formulaires",
+   "titre": "Lien qui ressemble à un bouton",
+   "mots": "lien bouton a href style ressembler web html css page site",
+   "explain": "Un lien <a> peut avoir le look d'un bouton : display: inline-block lui permet d'avoir un padding.",
+   "stdin": "",
+   "sortie": "",
+   "variable": false,
+   "id": "rw18",
+   "code": {
+    "web": "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">  <!-- indispensable pour le téléphone -->\n<style>\n.lien-bouton {\n    display: inline-block;      /* pour accepter padding et marges */\n    background: #7aa2f7;\n    color: white;\n    padding: 10px 18px;\n    border-radius: 4px;\n    text-decoration: none;      /* pas de soulignement */\n}\n.lien-bouton:hover { background: #5a82d7; }\n</style>\n</head>\n<body>\n<a class=\"lien-bouton\" href=\"https://cnam.fr\">Aller au site du Cnam</a>\n</body>\n</html>\n"
+   }
+  },
+  {
+   "theme": "🌐 Web · formulaires",
+   "titre": "Tableau avec bordures",
+   "mots": "tableau table ligne colonne bordure th td web html css page site",
+   "explain": "<table> > <tr> (une ligne) > <th> (titre) ou <td> (case). border-collapse: collapse fusionne les doubles bordures.",
+   "stdin": "",
+   "sortie": "",
+   "variable": false,
+   "id": "rw19",
+   "code": {
+    "web": "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">  <!-- indispensable pour le téléphone -->\n<style>\n.tab {\n    border-collapse: collapse;   /* une seule bordure entre les cases */\n}\n.tab th, .tab td {\n    border: 1px solid #999;\n    padding: 8px 14px;\n}\n.tab th { background: #2a2c36; color: white; }\n.tab tr:nth-child(odd) td { background: #f1f1f6; }   /* une ligne sur deux */\n</style>\n</head>\n<body>\n<table class=\"tab\">\n    <tr><th>Jeu</th><th>Ville</th></tr>\n    <tr><td>GTA III</td><td>Liberty City</td></tr>\n    <tr><td>Vice City</td><td>Vice City</td></tr>\n</table>\n</body>\n</html>\n"
+   }
+  },
+  {
+   "theme": "🌐 Web · formulaires",
+   "titre": "Case à cocher et liste déroulante",
+   "mots": "case cocher checkbox select liste deroulante option radio choix web html css page site",
+   "explain": "<select> + <option> = une liste déroulante. type=\"checkbox\" = case à cocher, type=\"radio\" = un seul choix parmi plusieurs (même name).",
+   "stdin": "",
+   "sortie": "",
+   "variable": false,
+   "id": "rw20",
+   "code": {
+    "web": "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">  <!-- indispensable pour le téléphone -->\n<style>\nselect { padding: 5px; border-radius: 4px; }\ninput[type=\"checkbox\"], input[type=\"radio\"] {\n    accent-color: #c0645c;   /* couleur de la coche */\n    transform: scale(1.2);   /* un peu plus grand */\n}\n</style>\n</head>\n<body>\n<label>Ville :\n    <select>\n        <option>Vice City</option>\n        <option>Liberty City</option>\n    </select>\n</label>\n<p><label><input type=\"checkbox\" checked> J'accepte</label></p>\n<p>\n    <label><input type=\"radio\" name=\"n\" checked> Débutant</label>\n    <label><input type=\"radio\" name=\"n\"> Confirmé</label>\n</p>\n</body>\n</html>\n"
+   }
+  }
+ ],
+ "defis": [
+  {
+   "theme": "Bases",
+   "titre": "Échange les deux valeurs",
+   "mots": "échanger swap",
+   "explain": "Les variables a et b valent 3 et 8. Fais en sorte que le programme affiche : a=8 b=3 (échange-les avant l'affichage).",
+   "stdin": "",
+   "sortie": "a=8 b=3",
+   "variable": false,
+   "id": "d01",
+   "indice": "Python et JavaScript peuvent le faire en une ligne ; sinon il faut une variable temporaire pour ne pas perdre une valeur.",
+   "solution": {
+    "python": "a = 3\nb = 8\na, b = b, a\nprint(f\"a={a} b={b}\")\n",
+    "javascript": "let a = 3;\nlet b = 8;\n[a, b] = [b, a];\nconsole.log(`a=${a} b=${b}`);\n",
+    "bash": "a=3\nb=8\ntmp=$a\na=$b\nb=$tmp\necho \"a=$a b=$b\"\n",
+    "rust": "fn main() {\n    let mut a = 3;\n    let mut b = 8;\n    std::mem::swap(&mut a, &mut b);\n    println!(\"a={} b={}\", a, b);\n}\n"
+   },
+   "depart": {
+    "python": "a = 3\nb = 8\n# ✏️ à toi d'écrire ici\nprint(f\"a={a} b={b}\")\n",
+    "javascript": "let a = 3;\nlet b = 8;\n// ✏️ à toi d'écrire ici\nconsole.log(`a=${a} b=${b}`);\n",
+    "bash": "a=3\nb=8\n# ✏️ à toi d'écrire ici\necho \"a=$a b=$b\"\n",
+    "rust": "fn main() {\n    let mut a = 3;\n    let mut b = 8;\n    // ✏️ à toi d'écrire ici\n    println!(\"a={} b={}\", a, b);\n}\n"
+   }
+  },
+  {
+   "theme": "Bases",
+   "titre": "Minutes en heures",
+   "mots": "minutes heures division reste",
+   "explain": "La variable total vaut 135 minutes. Affiche : 2 h 15 min (les heures entières, puis les minutes qui restent).",
+   "stdin": "",
+   "sortie": "2 h 15 min",
+   "variable": false,
+   "id": "d02",
+   "indice": "Les heures sont la division entière par 60, les minutes sont le reste de cette division.",
+   "solution": {
+    "python": "total = 135\nh = total // 60\nm = total % 60\nprint(h, \"h\", m, \"min\")\n",
+    "javascript": "const total = 135;\nconst h = Math.floor(total / 60);\nconst m = total % 60;\nconsole.log(h, \"h\", m, \"min\");\n",
+    "bash": "total=135\nh=$(( total / 60 ))\nm=$(( total % 60 ))\necho \"$h h $m min\"\n",
+    "rust": "fn main() {\n    let total = 135;\n    let h = total / 60;\n    let m = total % 60;\n    println!(\"{} h {} min\", h, m);\n}\n"
+   },
+   "depart": {
+    "python": "total = 135\n# ✏️ à toi d'écrire ici\n",
+    "javascript": "const total = 135;\n// ✏️ à toi d'écrire ici\n",
+    "bash": "total=135\n# ✏️ à toi d'écrire ici\n",
+    "rust": "fn main() {\n    let total = 135;\n    // ✏️ à toi d'écrire ici\n}\n"
+   }
+  },
+  {
+   "theme": "Texte",
+   "titre": "Palindrome",
+   "mots": "palindrome inverser miroir",
+   "explain": "Un palindrome se lit pareil dans les deux sens (kayak). Pour chaque mot de la liste, affiche « mot : oui » ou « mot : non ».",
+   "stdin": "",
+   "sortie": "kayak : oui\nsica : non",
+   "variable": false,
+   "id": "d03",
+   "indice": "Compare le mot avec ce même mot lu à l'envers.",
+   "solution": {
+    "python": "for mot in [\"kayak\", \"sica\"]:\n    est = mot == mot[::-1]\n    print(mot, \":\", \"oui\" if est else \"non\")\n",
+    "javascript": "for (const mot of [\"kayak\", \"sica\"]) {\n  const est = mot === [...mot].reverse().join(\"\");\n  console.log(mot, \":\", est ? \"oui\" : \"non\");\n}\n",
+    "bash": "for mot in kayak sica; do\n  if [ \"$mot\" = \"$(echo \"$mot\" | rev)\" ]; then r=\"oui\"; else r=\"non\"; fi\n  echo \"$mot : $r\"\ndone\n",
+    "rust": "fn main() {\n    for mot in [\"kayak\", \"sica\"] {\n        let envers: String = mot.chars().rev().collect();\n        println!(\"{} : {}\", mot, if mot == envers { \"oui\" } else { \"non\" });\n    }\n}\n"
+   },
+   "depart": {
+    "python": "for mot in [\"kayak\", \"sica\"]:\n    # ✏️ à toi d'écrire ici\n    pass\n",
+    "javascript": "for (const mot of [\"kayak\", \"sica\"]) {\n  // ✏️ à toi d'écrire ici\n}\n",
+    "bash": "for mot in kayak sica; do\n  # ✏️ à toi d'écrire ici\n  :\ndone\n",
+    "rust": "fn main() {\n    for mot in [\"kayak\", \"sica\"] {\n        // ✏️ à toi d'écrire ici\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Texte",
+   "titre": "Compter les voyelles",
+   "mots": "voyelles compter lettres aeiou",
+   "explain": "Compte les voyelles (a e i o u) du mot « programmation » et affiche seulement le nombre.",
+   "stdin": "",
+   "sortie": "5",
+   "variable": false,
+   "id": "d04",
+   "indice": "Parcours les lettres et augmente un compteur quand la lettre est dans « aeiou ».",
+   "solution": {
+    "python": "mot = \"programmation\"\ncompteur = 0\nfor lettre in mot:\n    if lettre in \"aeiou\":\n        compteur += 1\nprint(compteur)\n",
+    "javascript": "const mot = \"programmation\";\nlet compteur = 0;\nfor (const lettre of mot) {\n  if (\"aeiou\".includes(lettre)) compteur++;\n}\nconsole.log(compteur);\n",
+    "bash": "mot=\"programmation\"\ncompteur=0\nseul=\"${mot//[^aeiou]/}\"\ncompteur=${#seul}\necho \"$compteur\"\n",
+    "rust": "fn main() {\n    let mot = \"programmation\";\n    let mut compteur = 0;\n    for lettre in mot.chars() {\n        if \"aeiou\".contains(lettre) {\n            compteur += 1;\n        }\n    }\n    println!(\"{}\", compteur);\n}\n"
+   },
+   "depart": {
+    "python": "mot = \"programmation\"\ncompteur = 0\n# ✏️ à toi d'écrire ici\nprint(compteur)\n",
+    "javascript": "const mot = \"programmation\";\nlet compteur = 0;\n// ✏️ à toi d'écrire ici\nconsole.log(compteur);\n",
+    "bash": "mot=\"programmation\"\ncompteur=0\n# ✏️ à toi d'écrire ici\necho \"$compteur\"\n",
+    "rust": "fn main() {\n    let mot = \"programmation\";\n    let mut compteur = 0;\n    // ✏️ à toi d'écrire ici\n    println!(\"{}\", compteur);\n}\n"
+   }
+  },
+  {
+   "theme": "Listes",
+   "titre": "Somme des nombres pairs",
+   "mots": "somme pairs liste",
+   "explain": "Affiche la somme des nombres pairs de la liste (de 1 à 10).",
+   "stdin": "",
+   "sortie": "30",
+   "variable": false,
+   "id": "d05",
+   "indice": "Garde un total ; ajoute-lui chaque nombre dont le reste de la division par 2 vaut 0.",
+   "solution": {
+    "python": "nombres = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\ntotal = 0\nfor n in nombres:\n    if n % 2 == 0:\n        total += n\nprint(total)\n",
+    "javascript": "const nombres = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];\nlet total = 0;\nfor (const n of nombres) {\n  if (n % 2 === 0) total += n;\n}\nconsole.log(total);\n",
+    "bash": "nombres=(1 2 3 4 5 6 7 8 9 10)\ntotal=0\nfor n in \"${nombres[@]}\"; do\n  if (( n % 2 == 0 )); then total=$((total + n)); fi\ndone\necho \"$total\"\n",
+    "rust": "fn main() {\n    let nombres = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];\n    let mut total = 0;\n    for n in nombres {\n        if n % 2 == 0 {\n            total += n;\n        }\n    }\n    println!(\"{}\", total);\n}\n"
+   },
+   "depart": {
+    "python": "nombres = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\ntotal = 0\n# ✏️ à toi d'écrire ici\nprint(total)\n",
+    "javascript": "const nombres = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];\nlet total = 0;\n// ✏️ à toi d'écrire ici\nconsole.log(total);\n",
+    "bash": "nombres=(1 2 3 4 5 6 7 8 9 10)\ntotal=0\n# ✏️ à toi d'écrire ici\necho \"$total\"\n",
+    "rust": "fn main() {\n    let nombres = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];\n    let mut total = 0;\n    // ✏️ à toi d'écrire ici\n    println!(\"{}\", total);\n}\n"
+   }
+  },
+  {
+   "theme": "Listes",
+   "titre": "Le deuxième plus grand",
+   "mots": "deuxième second maximum trier",
+   "explain": "Affiche le deuxième plus grand nombre de la liste [4, 9, 2, 7] (donc 7).",
+   "stdin": "",
+   "sortie": "7",
+   "variable": false,
+   "id": "d06",
+   "indice": "Si tu tries la liste dans l'ordre croissant, il est l'avant-dernier.",
+   "solution": {
+    "python": "nombres = [4, 9, 2, 7]\nprint(sorted(nombres)[-2])\n",
+    "javascript": "const nombres = [4, 9, 2, 7];\nconsole.log([...nombres].sort((a, b) => a - b).at(-2));\n",
+    "bash": "nombres=(4 9 2 7)\nprintf '%s\\n' \"${nombres[@]}\" | sort -n | tail -2 | head -1\n",
+    "rust": "fn main() {\n    let mut nombres = vec![4, 9, 2, 7];\n    nombres.sort();\n    println!(\"{}\", nombres[nombres.len() - 2]);\n}\n"
+   },
+   "depart": {
+    "python": "nombres = [4, 9, 2, 7]\n# ✏️ à toi d'écrire ici\n",
+    "javascript": "const nombres = [4, 9, 2, 7];\n// ✏️ à toi d'écrire ici\n",
+    "bash": "nombres=(4 9 2 7)\n# ✏️ à toi d'écrire ici\n",
+    "rust": "fn main() {\n    let mut nombres = vec![4, 9, 2, 7];\n    // ✏️ à toi d'écrire ici\n}\n"
+   }
+  },
+  {
+   "theme": "Dictionnaires",
+   "titre": "Compter les lettres",
+   "mots": "compter lettres dictionnaire banane fréquence",
+   "explain": "Compte combien de fois chaque lettre apparaît dans « banane ». Affiche une lettre par ligne, dans l'ordre alphabétique : « a 3 », « b 1 », « n 2 »… (même format que la recette « Compter les mots »).",
+   "stdin": "",
+   "sortie": "a 2\nb 1\ne 1\nn 2",
+   "variable": false,
+   "id": "d07",
+   "indice": "Pour chaque lettre : si elle est déjà dans le dictionnaire, ajoute 1 ; sinon commence à 1.",
+   "solution": {
+    "python": "mot = \"banane\"\ncompte = {}\nfor lettre in mot:\n    compte[lettre] = compte.get(lettre, 0) + 1\nfor lettre in sorted(compte):\n    print(lettre, compte[lettre])\n",
+    "javascript": "const mot = \"banane\";\nconst compte = {};\nfor (const lettre of mot) {\n  compte[lettre] = (compte[lettre] ?? 0) + 1;\n}\nfor (const lettre of Object.keys(compte).sort()) {\n  console.log(lettre, compte[lettre]);\n}\n",
+    "bash": "mot=\"banane\"\ndeclare -A compte\nfor ((i = 0; i < ${#mot}; i++)); do\n  lettre=\"${mot:i:1}\"\n  compte[$lettre]=$(( ${compte[$lettre]:-0} + 1 ))\ndone\nfor lettre in $(printf '%s\\n' \"${!compte[@]}\" | sort); do\n  echo \"$lettre ${compte[$lettre]}\"\ndone\n",
+    "rust": "use std::collections::BTreeMap;\n\nfn main() {\n    let mot = \"banane\";\n    let mut compte: BTreeMap<char, i32> = BTreeMap::new();\n    for lettre in mot.chars() {\n        *compte.entry(lettre).or_insert(0) += 1;\n    }\n    for (lettre, n) in &compte {\n        println!(\"{} {}\", lettre, n);\n    }\n}\n"
+   },
+   "depart": {
+    "python": "mot = \"banane\"\ncompte = {}\n# ✏️ à toi d'écrire ici\nfor lettre in sorted(compte):\n    print(lettre, compte[lettre])\n",
+    "javascript": "const mot = \"banane\";\nconst compte = {};\n// ✏️ à toi d'écrire ici\nfor (const lettre of Object.keys(compte).sort()) {\n  console.log(lettre, compte[lettre]);\n}\n",
+    "bash": "mot=\"banane\"\ndeclare -A compte\n# ✏️ à toi d'écrire ici\nfor lettre in $(printf '%s\\n' \"${!compte[@]}\" | sort); do\n  echo \"$lettre ${compte[$lettre]}\"\ndone\n",
+    "rust": "use std::collections::BTreeMap;\n\nfn main() {\n    let mot = \"banane\";\n    let mut compte: BTreeMap<char, i32> = BTreeMap::new();\n    // ✏️ à toi d'écrire ici\n    for (lettre, n) in &compte {\n        println!(\"{} {}\", lettre, n);\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Dictionnaires",
+   "titre": "Qui a le meilleur score ?",
+   "mots": "meilleur score maximum dictionnaire gagnant",
+   "explain": "Affiche le nom de la personne qui a le plus gros score dans le dictionnaire (seulement le nom).",
+   "stdin": "",
+   "sortie": "sica",
+   "variable": false,
+   "id": "d08",
+   "indice": "Cherche la clé dont la valeur est la plus grande : max() avec une clé de comparaison, ou une boucle qui retient le meilleur.",
+   "solution": {
+    "python": "scores = {\"lea\": 3, \"sica\": 9, \"tom\": 5}\nmeilleur = \"\"\nmeilleur = max(scores, key=scores.get)\nprint(meilleur)\n",
+    "javascript": "const scores = { lea: 3, sica: 9, tom: 5 };\nlet meilleur = \"\";\nmeilleur = Object.keys(scores).reduce((a, b) => (scores[a] > scores[b] ? a : b));\nconsole.log(meilleur);\n",
+    "bash": "declare -A scores=([lea]=3 [sica]=9 [tom]=5)\nmeilleur=\"\"\nmax=-1\nfor nom in \"${!scores[@]}\"; do\n  if (( scores[$nom] > max )); then max=${scores[$nom]}; meilleur=$nom; fi\ndone\necho \"$meilleur\"\n",
+    "rust": "use std::collections::HashMap;\n\nfn main() {\n    let scores = HashMap::from([(\"lea\", 3), (\"sica\", 9), (\"tom\", 5)]);\n    let mut meilleur = \"\";\n    meilleur = scores.iter().max_by_key(|(_, &pts)| pts).unwrap().0;\n    println!(\"{}\", meilleur);\n}\n"
+   },
+   "depart": {
+    "python": "scores = {\"lea\": 3, \"sica\": 9, \"tom\": 5}\nmeilleur = \"\"\n# ✏️ à toi d'écrire ici\nprint(meilleur)\n",
+    "javascript": "const scores = { lea: 3, sica: 9, tom: 5 };\nlet meilleur = \"\";\n// ✏️ à toi d'écrire ici\nconsole.log(meilleur);\n",
+    "bash": "declare -A scores=([lea]=3 [sica]=9 [tom]=5)\nmeilleur=\"\"\n# ✏️ à toi d'écrire ici\necho \"$meilleur\"\n",
+    "rust": "use std::collections::HashMap;\n\nfn main() {\n    let scores = HashMap::from([(\"lea\", 3), (\"sica\", 9), (\"tom\", 5)]);\n    let mut meilleur = \"\";\n    // ✏️ à toi d'écrire ici\n    println!(\"{}\", meilleur);\n}\n"
+   }
+  },
+  {
+   "theme": "Conditions",
+   "titre": "FizzBuzz sur quelques nombres",
+   "mots": "fizzbuzz multiple 3 5 15",
+   "explain": "Pour chaque nombre de la liste [9, 10, 15, 7], affiche Fizz s'il est multiple de 3, Buzz s'il est multiple de 5, FizzBuzz s'il est multiple des deux, sinon le nombre lui-même.",
+   "stdin": "",
+   "sortie": "Fizz\nBuzz\nFizzBuzz\n7",
+   "variable": false,
+   "id": "d09",
+   "indice": "Teste d'abord le cas « multiple de 15 » : sinon les cas 3 et 5 le masquent.",
+   "solution": {
+    "python": "for n in [9, 10, 15, 7]:\n    if n % 15 == 0:\n        print(\"FizzBuzz\")\n    elif n % 3 == 0:\n        print(\"Fizz\")\n    elif n % 5 == 0:\n        print(\"Buzz\")\n    else:\n        print(n)\n",
+    "javascript": "for (const n of [9, 10, 15, 7]) {\n  if (n % 15 === 0) console.log(\"FizzBuzz\");\n  else if (n % 3 === 0) console.log(\"Fizz\");\n  else if (n % 5 === 0) console.log(\"Buzz\");\n  else console.log(n);\n}\n",
+    "bash": "for n in 9 10 15 7; do\n  if (( n % 15 == 0 )); then echo \"FizzBuzz\"\n  elif (( n % 3 == 0 )); then echo \"Fizz\"\n  elif (( n % 5 == 0 )); then echo \"Buzz\"\n  else echo \"$n\"\n  fi\ndone\n",
+    "rust": "fn main() {\n    for n in [9, 10, 15, 7] {\n        if n % 15 == 0 {\n            println!(\"FizzBuzz\");\n        } else if n % 3 == 0 {\n            println!(\"Fizz\");\n        } else if n % 5 == 0 {\n            println!(\"Buzz\");\n        } else {\n            println!(\"{}\", n);\n        }\n    }\n}\n"
+   },
+   "depart": {
+    "python": "for n in [9, 10, 15, 7]:\n    # ✏️ à toi d'écrire ici\n    pass\n",
+    "javascript": "for (const n of [9, 10, 15, 7]) {\n  // ✏️ à toi d'écrire ici\n}\n",
+    "bash": "for n in 9 10 15 7; do\n  # ✏️ à toi d'écrire ici\n  :\ndone\n",
+    "rust": "fn main() {\n    for n in [9, 10, 15, 7] {\n        // ✏️ à toi d'écrire ici\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Conditions",
+   "titre": "Le plus grand de trois",
+   "mots": "maximum trois nombres comparer sans max",
+   "explain": "Sans utiliser max(), affiche le plus grand des trois nombres a, b et c.",
+   "stdin": "",
+   "sortie": "11",
+   "variable": false,
+   "id": "d10",
+   "indice": "Garde le plus grand vu jusqu'ici dans une variable, et compare-le aux autres un par un.",
+   "solution": {
+    "python": "a, b, c = 8, 3, 11\nplus_grand = a\nif b > plus_grand:\n    plus_grand = b\nif c > plus_grand:\n    plus_grand = c\nprint(plus_grand)\n",
+    "javascript": "const a = 8, b = 3, c = 11;\nlet plusGrand = a;\nif (b > plusGrand) plusGrand = b;\nif (c > plusGrand) plusGrand = c;\nconsole.log(plusGrand);\n",
+    "bash": "a=8\nb=3\nc=11\nplus_grand=$a\n(( b > plus_grand )) && plus_grand=$b\n(( c > plus_grand )) && plus_grand=$c\necho \"$plus_grand\"\n",
+    "rust": "fn main() {\n    let (a, b, c) = (8, 3, 11);\n    let mut plus_grand = a;\n    if b > plus_grand {\n        plus_grand = b;\n    }\n    if c > plus_grand {\n        plus_grand = c;\n    }\n    println!(\"{}\", plus_grand);\n}\n"
+   },
+   "depart": {
+    "python": "a, b, c = 8, 3, 11\nplus_grand = a\n# ✏️ à toi d'écrire ici\nprint(plus_grand)\n",
+    "javascript": "const a = 8, b = 3, c = 11;\nlet plusGrand = a;\n// ✏️ à toi d'écrire ici\nconsole.log(plusGrand);\n",
+    "bash": "a=8\nb=3\nc=11\nplus_grand=$a\n# ✏️ à toi d'écrire ici\necho \"$plus_grand\"\n",
+    "rust": "fn main() {\n    let (a, b, c) = (8, 3, 11);\n    let mut plus_grand = a;\n    // ✏️ à toi d'écrire ici\n    println!(\"{}\", plus_grand);\n}\n"
+   }
+  },
+  {
+   "theme": "Boucles",
+   "titre": "Table de 9",
+   "mots": "table multiplication 9 boucle",
+   "explain": "Affiche la table de 9 de 1 à 5, au même format que la recette « Table de multiplication » : 9 x 1 = 9, 9 x 2 = 18, etc.",
+   "stdin": "",
+   "sortie": "9 x 1 = 9\n9 x 2 = 18\n9 x 3 = 27\n9 x 4 = 36\n9 x 5 = 45",
+   "variable": false,
+   "id": "d11",
+   "indice": "Une boucle de 1 à 5 ; à chaque tour, affiche 9, le numéro du tour, et leur produit.",
+   "solution": {
+    "python": "for i in range(1, 6):\n    print(f\"9 x {i} = {9 * i}\")\n",
+    "javascript": "for (let i = 1; i <= 5; i++) {\n  console.log(`9 x ${i} = ${9 * i}`);\n}\n",
+    "bash": "for i in 1 2 3 4 5; do\n  echo \"9 x $i = $((9 * i))\"\ndone\n",
+    "rust": "fn main() {\n    for i in 1..=5 {\n        println!(\"9 x {} = {}\", i, 9 * i);\n    }\n}\n"
+   },
+   "depart": {
+    "python": "# ✏️ à toi d'écrire ici\n",
+    "javascript": "// ✏️ à toi d'écrire ici\n",
+    "bash": "# ✏️ à toi d'écrire ici\n",
+    "rust": "fn main() {\n    // ✏️ à toi d'écrire ici\n}\n"
+   }
+  },
+  {
+   "theme": "Boucles",
+   "titre": "Un triangle d'étoiles",
+   "mots": "triangle étoiles pyramide motif boucle",
+   "explain": "Affiche un triangle de 4 lignes : une étoile sur la première ligne, deux sur la deuxième, et ainsi de suite jusqu'à quatre.",
+   "stdin": "",
+   "sortie": "*\n**\n***\n****",
+   "variable": false,
+   "id": "d12",
+   "indice": "À la ligne numéro i, répète le caractère « * » i fois.",
+   "solution": {
+    "python": "for i in range(1, 5):\n    print(\"*\" * i)\n",
+    "javascript": "for (let i = 1; i <= 4; i++) {\n  console.log(\"*\".repeat(i));\n}\n",
+    "bash": "for i in 1 2 3 4; do\n  printf '%*s\\n' \"$i\" '' | tr ' ' '*'\ndone\n",
+    "rust": "fn main() {\n    for i in 1..=4 {\n        println!(\"{}\", \"*\".repeat(i));\n    }\n}\n"
+   },
+   "depart": {
+    "python": "# ✏️ à toi d'écrire ici\n",
+    "javascript": "// ✏️ à toi d'écrire ici\n",
+    "bash": "# ✏️ à toi d'écrire ici\n",
+    "rust": "fn main() {\n    // ✏️ à toi d'écrire ici\n}\n"
+   }
+  },
+  {
+   "theme": "Fonctions",
+   "titre": "Est-ce un nombre premier ?",
+   "mots": "premier fonction diviseur est_premier",
+   "explain": "Complète la fonction est_premier(n) : elle doit répondre vrai pour un nombre premier (divisible seulement par 1 et lui-même, 1 n'est pas premier). Le programme affiche les nombres premiers de 2 à 19.",
+   "stdin": "",
+   "sortie": "2 3 5 7 11 13 17 19",
+   "variable": false,
+   "id": "d13",
+   "indice": "Si un nombre d entre 2 et n - 1 divise n, alors n n'est pas premier.",
+   "solution": {
+    "python": "def est_premier(n):\n    premier = n >= 2\n    for d in range(2, n):\n        if n % d == 0:\n            premier = False\n    return premier\n\nprint(*[n for n in range(2, 20) if est_premier(n)])\n",
+    "javascript": "function estPremier(n) {\n  let premier = n >= 2;\n  for (let d = 2; d < n; d++) {\n    if (n % d === 0) premier = false;\n  }\n  return premier;\n}\n\nconst res = [];\nfor (let n = 2; n < 20; n++) {\n  if (estPremier(n)) res.push(n);\n}\nconsole.log(res.join(\" \"));\n",
+    "bash": "est_premier() {\n  local n=$1 d\n  premier=1\n  for ((d = 2; d < n; d++)); do\n    if (( n % d == 0 )); then premier=0; fi\n  done\n  (( premier == 1 ))\n}\n\nres=()\nfor n in $(seq 2 19); do\n  est_premier \"$n\" && res+=(\"$n\")\ndone\necho \"${res[*]}\"\n",
+    "rust": "fn est_premier(n: u32) -> bool {\n    let mut premier = n >= 2;\n    for d in 2..n {\n        if n % d == 0 {\n            premier = false;\n        }\n    }\n    premier\n}\n\nfn main() {\n    let res: Vec<String> = (2..20).filter(|&n| est_premier(n)).map(|n| n.to_string()).collect();\n    println!(\"{}\", res.join(\" \"));\n}\n"
+   },
+   "depart": {
+    "python": "def est_premier(n):\n    premier = n >= 2\n    # ✏️ à toi d'écrire ici\n    pass\n    return premier\n\nprint(*[n for n in range(2, 20) if est_premier(n)])\n",
+    "javascript": "function estPremier(n) {\n  let premier = n >= 2;\n  // ✏️ à toi d'écrire ici\n  return premier;\n}\n\nconst res = [];\nfor (let n = 2; n < 20; n++) {\n  if (estPremier(n)) res.push(n);\n}\nconsole.log(res.join(\" \"));\n",
+    "bash": "est_premier() {\n  local n=$1 d\n  premier=1\n  # ✏️ à toi d'écrire ici\n  :\n  (( premier == 1 ))\n}\n\nres=()\nfor n in $(seq 2 19); do\n  est_premier \"$n\" && res+=(\"$n\")\ndone\necho \"${res[*]}\"\n",
+    "rust": "fn est_premier(n: u32) -> bool {\n    let mut premier = n >= 2;\n    // ✏️ à toi d'écrire ici\n    premier\n}\n\nfn main() {\n    let res: Vec<String> = (2..20).filter(|&n| est_premier(n)).map(|n| n.to_string()).collect();\n    println!(\"{}\", res.join(\" \"));\n}\n"
+   }
+  },
+  {
+   "theme": "Fonctions",
+   "titre": "Une fonction moyenne",
+   "mots": "moyenne fonction liste somme division",
+   "explain": "Complète la fonction moyenne(liste) pour qu'elle renvoie la moyenne (avec décimales). Le programme affiche la moyenne de 12, 15, 9, 18 avec 2 décimales : 13.50.",
+   "stdin": "",
+   "sortie": "13.50",
+   "variable": false,
+   "id": "d14",
+   "indice": "Moyenne = somme des valeurs ÷ nombre de valeurs. Attention à bien faire une division « réelle ».",
+   "solution": {
+    "python": "def moyenne(liste):\n    resultat = 0\n    resultat = sum(liste) / len(liste)\n    return resultat\n\nprint(f\"{moyenne([12, 15, 9, 18]):.2f}\")\n",
+    "javascript": "function moyenne(liste) {\n  let resultat = 0;\n  resultat = liste.reduce((t, n) => t + n, 0) / liste.length;\n  return resultat;\n}\n\nconsole.log(moyenne([12, 15, 9, 18]).toFixed(2));\n",
+    "bash": "moyenne() {\n  local somme=0 n\n  resultat=\"0.00\"\n  for n in \"$@\"; do somme=$((somme + n)); done\n  resultat=$(awk -v s=\"$somme\" -v c=\"$#\" 'BEGIN { printf \"%.2f\", s / c }')\n  echo \"$resultat\"\n}\n\nmoyenne 12 15 9 18\n",
+    "rust": "fn moyenne(liste: &[i32]) -> f64 {\n    let mut resultat = 0.0;\n    resultat = liste.iter().sum::<i32>() as f64 / liste.len() as f64;\n    resultat\n}\n\nfn main() {\n    println!(\"{:.2}\", moyenne(&[12, 15, 9, 18]));\n}\n"
+   },
+   "depart": {
+    "python": "def moyenne(liste):\n    resultat = 0\n    # ✏️ à toi d'écrire ici\n    pass\n    return resultat\n\nprint(f\"{moyenne([12, 15, 9, 18]):.2f}\")\n",
+    "javascript": "function moyenne(liste) {\n  let resultat = 0;\n  // ✏️ à toi d'écrire ici\n  return resultat;\n}\n\nconsole.log(moyenne([12, 15, 9, 18]).toFixed(2));\n",
+    "bash": "moyenne() {\n  local somme=0 n\n  resultat=\"0.00\"\n  # ✏️ à toi d'écrire ici\n  :\n  echo \"$resultat\"\n}\n\nmoyenne 12 15 9 18\n",
+    "rust": "fn moyenne(liste: &[i32]) -> f64 {\n    let mut resultat = 0.0;\n    // ✏️ à toi d'écrire ici\n    resultat\n}\n\nfn main() {\n    println!(\"{:.2}\", moyenne(&[12, 15, 9, 18]));\n}\n"
+   }
+  },
+  {
+   "theme": "Classes",
+   "titre": "L'aire d'un rectangle",
+   "mots": "rectangle aire méthode classe largeur hauteur",
+   "explain": "Complète la méthode aire() de la classe Rectangle : elle doit renvoyer largeur x hauteur. Le programme affiche l'aire d'un rectangle de 4 sur 3 (donc 12).",
+   "stdin": "",
+   "sortie": "12",
+   "variable": false,
+   "id": "d15",
+   "indice": "Dans la méthode, les valeurs de l'objet s'appellent self.l et self.h (this.l / this.h en JavaScript).",
+   "solution": {
+    "python": "class Rectangle:\n    def __init__(self, l, h):\n        self.l = l\n        self.h = h\n\n    def aire(self):\n        resultat = 0\n        resultat = self.l * self.h\n        return resultat\n\nprint(Rectangle(4, 3).aire())\n",
+    "javascript": "class Rectangle {\n  constructor(l, h) {\n    this.l = l;\n    this.h = h;\n  }\n\n  aire() {\n    let resultat = 0;\n    resultat = this.l * this.h;\n    return resultat;\n  }\n}\n\nconsole.log(new Rectangle(4, 3).aire());\n",
+    "bash": "declare -A r=([l]=4 [h]=3)\n\naire() {\n  local -n obj=$1\n  resultat=0\n  resultat=$(( obj[l] * obj[h] ))\n  echo \"$resultat\"\n}\n\naire r\n",
+    "rust": "struct Rectangle {\n    l: i32,\n    h: i32,\n}\n\nimpl Rectangle {\n    fn aire(&self) -> i32 {\n        let mut resultat = 0;\n        resultat = self.l * self.h;\n        resultat\n    }\n}\n\nfn main() {\n    println!(\"{}\", Rectangle { l: 4, h: 3 }.aire());\n}\n"
+   },
+   "depart": {
+    "python": "class Rectangle:\n    def __init__(self, l, h):\n        self.l = l\n        self.h = h\n\n    def aire(self):\n        resultat = 0\n        # ✏️ à toi d'écrire ici\n        pass\n        return resultat\n\nprint(Rectangle(4, 3).aire())\n",
+    "javascript": "class Rectangle {\n  constructor(l, h) {\n    this.l = l;\n    this.h = h;\n  }\n\n  aire() {\n    let resultat = 0;\n    // ✏️ à toi d'écrire ici\n    return resultat;\n  }\n}\n\nconsole.log(new Rectangle(4, 3).aire());\n",
+    "bash": "declare -A r=([l]=4 [h]=3)\n\naire() {\n  local -n obj=$1\n  resultat=0\n  # ✏️ à toi d'écrire ici\n  :\n  echo \"$resultat\"\n}\n\naire r\n",
+    "rust": "struct Rectangle {\n    l: i32,\n    h: i32,\n}\n\nimpl Rectangle {\n    fn aire(&self) -> i32 {\n        let mut resultat = 0;\n        // ✏️ à toi d'écrire ici\n        resultat\n    }\n}\n\nfn main() {\n    println!(\"{}\", Rectangle { l: 4, h: 3 }.aire());\n}\n"
+   }
+  },
+  {
+   "theme": "Classes",
+   "titre": "Un retrait protégé",
+   "mots": "compte retirer solde protection refuser classe",
+   "explain": "Complète la méthode retirer() : elle ne retire l'argent que si le solde est suffisant (sinon elle ne fait rien). Le programme retire 30 puis 200 d'un compte de 100 et affiche le solde final : 70.",
+   "stdin": "",
+   "sortie": "solde : 70",
+   "variable": false,
+   "id": "d16",
+   "indice": "Compare le montant demandé au solde avant de soustraire.",
+   "solution": {
+    "python": "class Compte:\n    def __init__(self, solde):\n        self.solde = solde\n\n    def retirer(self, montant):\n        if montant <= self.solde:\n            self.solde -= montant\n\nc = Compte(100)\nc.retirer(30)\nc.retirer(200)\nprint(\"solde :\", c.solde)\n",
+    "javascript": "class Compte {\n  constructor(solde) {\n    this.solde = solde;\n  }\n\n  retirer(montant) {\n    if (montant <= this.solde) this.solde -= montant;\n  }\n}\n\nconst c = new Compte(100);\nc.retirer(30);\nc.retirer(200);\nconsole.log(\"solde :\", c.solde);\n",
+    "bash": "declare -A c=([solde]=100)\n\nretirer() {\n  local -n obj=$1\n  local montant=$2\n  if (( montant <= obj[solde] )); then obj[solde]=$(( obj[solde] - montant )); fi\n}\n\nretirer c 30\nretirer c 200\necho \"solde : ${c[solde]}\"\n",
+    "rust": "struct Compte {\n    solde: i32,\n}\n\nimpl Compte {\n    fn retirer(&mut self, montant: i32) {\n        if montant <= self.solde {\n            self.solde -= montant;\n        }\n    }\n}\n\nfn main() {\n    let mut c = Compte { solde: 100 };\n    c.retirer(30);\n    c.retirer(200);\n    println!(\"solde : {}\", c.solde);\n}\n"
+   },
+   "depart": {
+    "python": "class Compte:\n    def __init__(self, solde):\n        self.solde = solde\n\n    def retirer(self, montant):\n        # ✏️ à toi d'écrire ici\n        pass\n\nc = Compte(100)\nc.retirer(30)\nc.retirer(200)\nprint(\"solde :\", c.solde)\n",
+    "javascript": "class Compte {\n  constructor(solde) {\n    this.solde = solde;\n  }\n\n  retirer(montant) {\n    // ✏️ à toi d'écrire ici\n  }\n}\n\nconst c = new Compte(100);\nc.retirer(30);\nc.retirer(200);\nconsole.log(\"solde :\", c.solde);\n",
+    "bash": "declare -A c=([solde]=100)\n\nretirer() {\n  local -n obj=$1\n  local montant=$2\n  # ✏️ à toi d'écrire ici\n  :\n}\n\nretirer c 30\nretirer c 200\necho \"solde : ${c[solde]}\"\n",
+    "rust": "struct Compte {\n    solde: i32,\n}\n\nimpl Compte {\n    fn retirer(&mut self, montant: i32) {\n        // ✏️ à toi d'écrire ici\n    }\n}\n\nfn main() {\n    let mut c = Compte { solde: 100 };\n    c.retirer(30);\n    c.retirer(200);\n    println!(\"solde : {}\", c.solde);\n}\n"
+   }
+  },
+  {
+   "theme": "Fichiers",
+   "titre": "Écrire 1, 2, 3 dans un fichier",
+   "mots": "fichier écrire boucle lignes nombres relire",
+   "explain": "Écris les nombres 1, 2 et 3 dans le fichier nombres.txt, un par ligne, puis le programme les relit et les affiche.",
+   "stdin": "",
+   "sortie": "1\n2\n3",
+   "variable": false,
+   "id": "d17",
+   "indice": "Ouvre le fichier en écriture, et à chaque tour de boucle écris le nombre suivi d'un retour à la ligne.",
+   "solution": {
+    "python": "open(\"nombres.txt\", \"w\").close()\nwith open(\"nombres.txt\", \"w\", encoding=\"utf-8\") as f:\n    for n in range(1, 4):\n        f.write(f\"{n}\\n\")\nprint(open(\"nombres.txt\", encoding=\"utf-8\").read().strip())\n",
+    "javascript": "const fs = require(\"fs\");\n\nfs.writeFileSync(\"nombres.txt\", \"\");\nfor (let n = 1; n <= 3; n++) {\n  fs.appendFileSync(\"nombres.txt\", `${n}\\n`);\n}\nconsole.log(fs.readFileSync(\"nombres.txt\", \"utf8\").trim());\n",
+    "bash": ": > nombres.txt\nfor n in 1 2 3; do\n  echo \"$n\" >> nombres.txt\ndone\ncat nombres.txt\n",
+    "rust": "use std::fs;\nuse std::io::Write;\n\nfn main() {\n    fs::write(\"nombres.txt\", \"\").unwrap();\n    let mut f = fs::OpenOptions::new().append(true).open(\"nombres.txt\").unwrap();\n    for n in 1..=3 {\n        writeln!(f, \"{}\", n).unwrap();\n    }\n    println!(\"{}\", fs::read_to_string(\"nombres.txt\").unwrap().trim());\n}\n"
+   },
+   "depart": {
+    "python": "open(\"nombres.txt\", \"w\").close()\n# ✏️ à toi d'écrire ici\nprint(open(\"nombres.txt\", encoding=\"utf-8\").read().strip())\n",
+    "javascript": "const fs = require(\"fs\");\n\nfs.writeFileSync(\"nombres.txt\", \"\");\n// ✏️ à toi d'écrire ici\nconsole.log(fs.readFileSync(\"nombres.txt\", \"utf8\").trim());\n",
+    "bash": ": > nombres.txt\n# ✏️ à toi d'écrire ici\ncat nombres.txt\n",
+    "rust": "use std::fs;\nuse std::io::Write;\n\nfn main() {\n    fs::write(\"nombres.txt\", \"\").unwrap();\n    // ✏️ à toi d'écrire ici\n    println!(\"{}\", fs::read_to_string(\"nombres.txt\").unwrap().trim());\n}\n"
+   }
+  },
+  {
+   "theme": "Fichiers",
+   "titre": "Lire un fichier en majuscules",
+   "mots": "fichier lire majuscules upper lignes",
+   "explain": "Le fichier fruits.txt contient trois fruits. Affiche chaque ligne en MAJUSCULES.",
+   "stdin": "",
+   "sortie": "POMME\nKIWI\nMANGUE",
+   "variable": false,
+   "id": "d18",
+   "indice": "Parcours les lignes du fichier et applique la mise en majuscules à chacune.",
+   "solution": {
+    "python": "with open(\"fruits.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"pomme\\nkiwi\\nmangue\\n\")\nfor ligne in open(\"fruits.txt\", encoding=\"utf-8\"):\n    print(ligne.strip().upper())\n",
+    "javascript": "const fs = require(\"fs\");\n\nfs.writeFileSync(\"fruits.txt\", \"pomme\\nkiwi\\nmangue\\n\");\nfor (const ligne of fs.readFileSync(\"fruits.txt\", \"utf8\").trim().split(\"\\n\")) {\n  console.log(ligne.toUpperCase());\n}\n",
+    "bash": "printf 'pomme\\nkiwi\\nmangue\\n' > fruits.txt\nwhile IFS= read -r ligne; do\n  echo \"${ligne^^}\"\ndone < fruits.txt\n",
+    "rust": "use std::fs;\n\nfn main() {\n    fs::write(\"fruits.txt\", \"pomme\\nkiwi\\nmangue\\n\").unwrap();\n    for ligne in fs::read_to_string(\"fruits.txt\").unwrap().lines() {\n        println!(\"{}\", ligne.to_uppercase());\n    }\n}\n"
+   },
+   "depart": {
+    "python": "with open(\"fruits.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"pomme\\nkiwi\\nmangue\\n\")\n# ✏️ à toi d'écrire ici\n",
+    "javascript": "const fs = require(\"fs\");\n\nfs.writeFileSync(\"fruits.txt\", \"pomme\\nkiwi\\nmangue\\n\");\n// ✏️ à toi d'écrire ici\n",
+    "bash": "printf 'pomme\\nkiwi\\nmangue\\n' > fruits.txt\n# ✏️ à toi d'écrire ici\n",
+    "rust": "use std::fs;\n\nfn main() {\n    fs::write(\"fruits.txt\", \"pomme\\nkiwi\\nmangue\\n\").unwrap();\n    // ✏️ à toi d'écrire ici\n}\n"
+   }
+  },
+  {
+   "theme": "Erreurs",
+   "titre": "Diviser sans planter",
+   "mots": "diviser zéro try except erreur boucle",
+   "explain": "La fonction diviser(10, d) signale une erreur quand d vaut 0. Pour chaque d de la liste [2, 0, 5], affiche le résultat, ou le mot « erreur » quand la division est impossible. Le programme ne doit pas s'arrêter.",
+   "stdin": "",
+   "sortie": "5\nerreur\n2",
+   "variable": false,
+   "id": "d19",
+   "indice": "Entoure l'appel de la fonction d'un « essaie / en cas d'erreur ».",
+   "solution": {
+    "python": "def diviser(a, b):\n    if b == 0:\n        raise ValueError(\"division par zéro\")\n    return a // b\n\nfor d in [2, 0, 5]:\n    try:\n        print(diviser(10, d))\n    except ValueError:\n        print(\"erreur\")\n",
+    "javascript": "function diviser(a, b) {\n  if (b === 0) throw new Error(\"division par zéro\");\n  return Math.floor(a / b);\n}\n\nfor (const d of [2, 0, 5]) {\n  try {\n    console.log(diviser(10, d));\n  } catch (e) {\n    console.log(\"erreur\");\n  }\n}\n",
+    "bash": "diviser() {\n  if (( $2 == 0 )); then return 1; fi\n  echo $(( $1 / $2 ))\n}\n\nfor d in 2 0 5; do\n  if r=$(diviser 10 \"$d\"); then\n    echo \"$r\"\n  else\n    echo \"erreur\"\n  fi\ndone\n",
+    "rust": "fn diviser(a: i32, b: i32) -> Result<i32, String> {\n    if b == 0 {\n        return Err(String::from(\"division par zéro\"));\n    }\n    Ok(a / b)\n}\n\nfn main() {\n    for d in [2, 0, 5] {\n        match diviser(10, d) {\n            Ok(r) => println!(\"{}\", r),\n            Err(_) => println!(\"erreur\"),\n        }\n    }\n}\n"
+   },
+   "depart": {
+    "python": "def diviser(a, b):\n    if b == 0:\n        raise ValueError(\"division par zéro\")\n    return a // b\n\nfor d in [2, 0, 5]:\n    # ✏️ à toi d'écrire ici\n    pass\n",
+    "javascript": "function diviser(a, b) {\n  if (b === 0) throw new Error(\"division par zéro\");\n  return Math.floor(a / b);\n}\n\nfor (const d of [2, 0, 5]) {\n  // ✏️ à toi d'écrire ici\n}\n",
+    "bash": "diviser() {\n  if (( $2 == 0 )); then return 1; fi\n  echo $(( $1 / $2 ))\n}\n\nfor d in 2 0 5; do\n  # ✏️ à toi d'écrire ici\n  :\ndone\n",
+    "rust": "fn diviser(a: i32, b: i32) -> Result<i32, String> {\n    if b == 0 {\n        return Err(String::from(\"division par zéro\"));\n    }\n    Ok(a / b)\n}\n\nfn main() {\n    for d in [2, 0, 5] {\n        // ✏️ à toi d'écrire ici\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Erreurs",
+   "titre": "Additionner les nombres valides",
+   "mots": "somme valides ignorer erreur convertir texte",
+   "explain": "La liste [\"12\", \"x\", \"7\"] mélange des nombres et du texte. Affiche la somme des éléments qui sont de vrais nombres (donc 19), sans planter sur « x ».",
+   "stdin": "",
+   "sortie": "19",
+   "variable": false,
+   "id": "d20",
+   "indice": "Essaie de convertir chaque élément en nombre ; en cas d'échec, passe au suivant.",
+   "solution": {
+    "python": "total = 0\nfor texte in [\"12\", \"x\", \"7\"]:\n    try:\n        total += int(texte)\n    except ValueError:\n        pass\nprint(total)\n",
+    "javascript": "let total = 0;\nfor (const texte of [\"12\", \"x\", \"7\"]) {\n  const n = Number(texte);\n  if (!Number.isNaN(n)) total += n;\n}\nconsole.log(total);\n",
+    "bash": "total=0\nfor texte in 12 x 7; do\n  if [[ \"$texte\" =~ ^-?[0-9]+$ ]]; then total=$((total + texte)); fi\ndone\necho \"$total\"\n",
+    "rust": "fn main() {\n    let mut total = 0;\n    for texte in [\"12\", \"x\", \"7\"] {\n        if let Ok(n) = texte.parse::<i32>() {\n            total += n;\n        }\n    }\n    println!(\"{}\", total);\n}\n"
+   },
+   "depart": {
+    "python": "total = 0\nfor texte in [\"12\", \"x\", \"7\"]:\n    # ✏️ à toi d'écrire ici\n    pass\nprint(total)\n",
+    "javascript": "let total = 0;\nfor (const texte of [\"12\", \"x\", \"7\"]) {\n  // ✏️ à toi d'écrire ici\n}\nconsole.log(total);\n",
+    "bash": "total=0\nfor texte in 12 x 7; do\n  # ✏️ à toi d'écrire ici\n  :\ndone\necho \"$total\"\n",
+    "rust": "fn main() {\n    let mut total = 0;\n    for texte in [\"12\", \"x\", \"7\"] {\n        // ✏️ à toi d'écrire ici\n    }\n    println!(\"{}\", total);\n}\n"
+   }
+  },
+  {
+   "theme": "Cyber/réseau",
+   "titre": "César avec un décalage de 5",
+   "mots": "césar chiffrement décalage 5 sica",
+   "explain": "Chiffre le mot « sica » avec un décalage de 5 lettres (s devient x…) et affiche : sica → xnhf.",
+   "stdin": "",
+   "sortie": "sica → xnhf",
+   "variable": false,
+   "id": "d21",
+   "indice": "Pour une lettre : position dans l'alphabet + 5, modulo 26 pour revenir à « a » après « z ».",
+   "solution": {
+    "python": "message = \"sica\"\ncode = \"\"\nfor c in message:\n    code += chr((ord(c) - 97 + 5) % 26 + 97)\nprint(message, \"→\", code)\n",
+    "javascript": "const message = \"sica\";\nlet code = \"\";\nfor (const c of message) {\n  code += String.fromCharCode((c.charCodeAt(0) - 97 + 5) % 26 + 97);\n}\nconsole.log(message, \"→\", code);\n",
+    "bash": "message=\"sica\"\ncode=\"\"\ncode=$(echo \"$message\" | tr 'a-z' 'f-za-e')\necho \"$message → $code\"\n",
+    "rust": "fn main() {\n    let message = \"sica\";\n    let mut code = String::new();\n    for c in message.chars() {\n        code.push(((c as u8 - b'a' + 5) % 26 + b'a') as char);\n    }\n    println!(\"{} → {}\", message, code);\n}\n"
+   },
+   "depart": {
+    "python": "message = \"sica\"\ncode = \"\"\n# ✏️ à toi d'écrire ici\nprint(message, \"→\", code)\n",
+    "javascript": "const message = \"sica\";\nlet code = \"\";\n// ✏️ à toi d'écrire ici\nconsole.log(message, \"→\", code);\n",
+    "bash": "message=\"sica\"\ncode=\"\"\n# ✏️ à toi d'écrire ici\necho \"$message → $code\"\n",
+    "rust": "fn main() {\n    let message = \"sica\";\n    let mut code = String::new();\n    // ✏️ à toi d'écrire ici\n    println!(\"{} → {}\", message, code);\n}\n"
+   }
+  },
+  {
+   "theme": "Cyber/réseau",
+   "titre": "Mot de passe solide ?",
+   "mots": "mot de passe solide faible vérifier majuscule chiffre longueur",
+   "explain": "Complète solide(mdp) : un mot de passe est solide s'il a au moins 8 caractères, au moins un chiffre ET au moins une majuscule. Le programme teste trois mots de passe et affiche « solide » ou « faible » pour chacun.",
+   "stdin": "",
+   "sortie": "Sica2026!x → solide\nabc → faible\nsicasica1 → faible",
+   "variable": false,
+   "id": "d22",
+   "indice": "Trois conditions à combiner avec « et » : la longueur, un chiffre quelque part, une majuscule quelque part.",
+   "solution": {
+    "python": "def solide(mdp):\n    resultat = False\n    resultat = len(mdp) >= 8 and any(c.isdigit() for c in mdp) and any(c.isupper() for c in mdp)\n    return resultat\n\nfor mdp in [\"Sica2026!x\", \"abc\", \"sicasica1\"]:\n    print(mdp, \"→\", \"solide\" if solide(mdp) else \"faible\")\n",
+    "javascript": "function solide(mdp) {\n  let resultat = false;\n  resultat = mdp.length >= 8 && /[0-9]/.test(mdp) && /[A-Z]/.test(mdp);\n  return resultat;\n}\n\nfor (const mdp of [\"Sica2026!x\", \"abc\", \"sicasica1\"]) {\n  console.log(mdp, \"→\", solide(mdp) ? \"solide\" : \"faible\");\n}\n",
+    "bash": "solide() {\n  resultat=1\n  [[ ${#1} -ge 8 && \"$1\" =~ [[:digit:]] && \"$1\" =~ [[:upper:]] ]] && resultat=0\n  return $resultat\n}\n\nfor mdp in 'Sica2026!x' abc sicasica1; do\n  if solide \"$mdp\"; then echo \"$mdp → solide\"; else echo \"$mdp → faible\"; fi\ndone\n",
+    "rust": "fn solide(mdp: &str) -> bool {\n    let mut resultat = false;\n    resultat = mdp.len() >= 8\n        && mdp.chars().any(|c| c.is_ascii_digit())\n        && mdp.chars().any(|c| c.is_ascii_uppercase());\n    resultat\n}\n\nfn main() {\n    for mdp in [\"Sica2026!x\", \"abc\", \"sicasica1\"] {\n        println!(\"{} → {}\", mdp, if solide(mdp) { \"solide\" } else { \"faible\" });\n    }\n}\n"
+   },
+   "depart": {
+    "python": "def solide(mdp):\n    resultat = False\n    # ✏️ à toi d'écrire ici\n    pass\n    return resultat\n\nfor mdp in [\"Sica2026!x\", \"abc\", \"sicasica1\"]:\n    print(mdp, \"→\", \"solide\" if solide(mdp) else \"faible\")\n",
+    "javascript": "function solide(mdp) {\n  let resultat = false;\n  // ✏️ à toi d'écrire ici\n  return resultat;\n}\n\nfor (const mdp of [\"Sica2026!x\", \"abc\", \"sicasica1\"]) {\n  console.log(mdp, \"→\", solide(mdp) ? \"solide\" : \"faible\");\n}\n",
+    "bash": "solide() {\n  resultat=1\n  # ✏️ à toi d'écrire ici\n  :\n  return $resultat\n}\n\nfor mdp in 'Sica2026!x' abc sicasica1; do\n  if solide \"$mdp\"; then echo \"$mdp → solide\"; else echo \"$mdp → faible\"; fi\ndone\n",
+    "rust": "fn solide(mdp: &str) -> bool {\n    let mut resultat = false;\n    // ✏️ à toi d'écrire ici\n    resultat\n}\n\nfn main() {\n    for mdp in [\"Sica2026!x\", \"abc\", \"sicasica1\"] {\n        println!(\"{} → {}\", mdp, if solide(mdp) { \"solide\" } else { \"faible\" });\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Maths",
+   "titre": "Somme des chiffres",
+   "mots": "chiffres somme 2026 modulo division entière",
+   "explain": "Affiche la somme des chiffres du nombre 2026 (2 + 0 + 2 + 6 = 10), sans le transformer en texte.",
+   "stdin": "",
+   "sortie": "10",
+   "variable": false,
+   "id": "d23",
+   "indice": "Le dernier chiffre est le reste de la division par 10 ; on retire ensuite ce chiffre avec une division entière par 10.",
+   "solution": {
+    "python": "n = 2026\ntotal = 0\nwhile n > 0:\n    total += n % 10\n    n //= 10\nprint(total)\n",
+    "javascript": "let n = 2026;\nlet total = 0;\nwhile (n > 0) {\n  total += n % 10;\n  n = Math.floor(n / 10);\n}\nconsole.log(total);\n",
+    "bash": "n=2026\ntotal=0\nwhile (( n > 0 )); do\n  total=$(( total + n % 10 ))\n  n=$(( n / 10 ))\ndone\necho \"$total\"\n",
+    "rust": "fn main() {\n    let mut n = 2026;\n    let mut total = 0;\n    while n > 0 {\n        total += n % 10;\n        n /= 10;\n    }\n    println!(\"{}\", total);\n}\n"
+   },
+   "depart": {
+    "python": "n = 2026\ntotal = 0\n# ✏️ à toi d'écrire ici\nprint(total)\n",
+    "javascript": "let n = 2026;\nlet total = 0;\n// ✏️ à toi d'écrire ici\nconsole.log(total);\n",
+    "bash": "n=2026\ntotal=0\n# ✏️ à toi d'écrire ici\necho \"$total\"\n",
+    "rust": "fn main() {\n    let mut n = 2026;\n    let mut total = 0;\n    // ✏️ à toi d'écrire ici\n    println!(\"{}\", total);\n}\n"
+   }
+  },
+  {
+   "theme": "Maths",
+   "titre": "Les nombres parfaits",
+   "mots": "parfait diviseurs somme 6 28",
+   "explain": "Un nombre est parfait s'il est égal à la somme de ses diviseurs (sans lui-même) : 6 = 1 + 2 + 3. Affiche les nombres parfaits plus petits que 30, un par ligne.",
+   "stdin": "",
+   "sortie": "6\n28",
+   "variable": false,
+   "id": "d24",
+   "indice": "Pour chaque n, additionne les d de 1 à n - 1 qui divisent n, et compare la somme à n.",
+   "solution": {
+    "python": "for n in range(2, 30):\n    somme = sum(d for d in range(1, n) if n % d == 0)\n    if somme == n:\n        print(n)\n",
+    "javascript": "for (let n = 2; n < 30; n++) {\n  let somme = 0;\n  for (let d = 1; d < n; d++) {\n    if (n % d === 0) somme += d;\n  }\n  if (somme === n) console.log(n);\n}\n",
+    "bash": "for n in $(seq 2 29); do\n  somme=0\n  for ((d = 1; d < n; d++)); do\n    if (( n % d == 0 )); then somme=$((somme + d)); fi\n  done\n  if (( somme == n )); then echo \"$n\"; fi\ndone\n",
+    "rust": "fn main() {\n    for n in 2..30 {\n        let mut somme = 0;\n        for d in 1..n {\n            if n % d == 0 {\n                somme += d;\n            }\n        }\n        if somme == n {\n            println!(\"{}\", n);\n        }\n    }\n}\n"
+   },
+   "depart": {
+    "python": "for n in range(2, 30):\n    # ✏️ à toi d'écrire ici\n    pass\n",
+    "javascript": "for (let n = 2; n < 30; n++) {\n  // ✏️ à toi d'écrire ici\n}\n",
+    "bash": "for n in $(seq 2 29); do\n  # ✏️ à toi d'écrire ici\n  :\ndone\n",
+    "rust": "fn main() {\n    for n in 2..30 {\n        // ✏️ à toi d'écrire ici\n    }\n}\n"
+   }
+  },
+  {
+   "theme": "Dates/heure",
+   "titre": "Jours avant Noël",
+   "mots": "noël jours restants écart date",
+   "explain": "On est le 27 octobre 2026. Affiche combien de jours restent avant le 25 décembre 2026, au format « 59 jours » (le nombre exact sera à toi de trouver avec le code).",
+   "stdin": "",
+   "sortie": "59 jours",
+   "variable": false,
+   "id": "d25",
+   "indice": "Soustrais les deux dates. Python et JavaScript savent le faire ; en Bash et Rust on passe par un nombre de secondes ou de jours.",
+   "solution": {
+    "python": "from datetime import date\n\naujourdhui = date(2026, 10, 27)\nnoel = date(2026, 12, 25)\nprint((noel - aujourdhui).days, \"jours\")\n",
+    "javascript": "const aujourdhui = Date.UTC(2026, 9, 27);\nconst noel = Date.UTC(2026, 11, 25);\nconsole.log(Math.round((noel - aujourdhui) / 86400000), \"jours\");\n",
+    "bash": "aujourdhui=$(date -u -d 2026-10-27 +%s)\nnoel=$(date -u -d 2026-12-25 +%s)\necho \"$(( (noel - aujourdhui) / 86400 )) jours\"\n",
+    "rust": "fn jours(y: i64, m: i64, d: i64) -> i64 {\n    let y = if m <= 2 { y - 1 } else { y };\n    let era = y.div_euclid(400);\n    let yoe = y - era * 400;\n    let mp = (m + 9) % 12;\n    let doy = (153 * mp + 2) / 5 + d - 1;\n    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;\n    era * 146097 + doe - 719468\n}\n\nfn main() {\n    let aujourdhui = jours(2026, 10, 27);\n    let noel = jours(2026, 12, 25);\n    println!(\"{} jours\", noel - aujourdhui);\n}\n"
+   },
+   "depart": {
+    "python": "from datetime import date\n\naujourdhui = date(2026, 10, 27)\nnoel = date(2026, 12, 25)\n# ✏️ à toi d'écrire ici\n",
+    "javascript": "const aujourdhui = Date.UTC(2026, 9, 27);\nconst noel = Date.UTC(2026, 11, 25);\n// ✏️ à toi d'écrire ici\n",
+    "bash": "aujourdhui=$(date -u -d 2026-10-27 +%s)\nnoel=$(date -u -d 2026-12-25 +%s)\n# ✏️ à toi d'écrire ici\n",
+    "rust": "fn jours(y: i64, m: i64, d: i64) -> i64 {\n    let y = if m <= 2 { y - 1 } else { y };\n    let era = y.div_euclid(400);\n    let yoe = y - era * 400;\n    let mp = (m + 9) % 12;\n    let doy = (153 * mp + 2) / 5 + d - 1;\n    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;\n    era * 146097 + doe - 719468\n}\n\nfn main() {\n    let aujourdhui = jours(2026, 10, 27);\n    let noel = jours(2026, 12, 25);\n    // ✏️ à toi d'écrire ici\n}\n"
+   }
+  },
+  {
+   "theme": "Dates/heure",
+   "titre": "Dans 100 jours",
+   "mots": "date futur ajouter 100 jours timedelta",
+   "explain": "À partir du 27 octobre 2026, affiche la date qu'il y aura 100 jours plus tard, au format AAAA-MM-JJ.",
+   "stdin": "",
+   "sortie": "2027-02-04",
+   "variable": false,
+   "id": "d26",
+   "indice": "Ajoute 100 jours à la date de départ ; le langage gère tout seul les fins de mois et d'année.",
+   "solution": {
+    "python": "from datetime import date, timedelta\n\ndepart = date(2026, 10, 27)\nprint(depart + timedelta(days=100))\n",
+    "javascript": "const depart = Date.UTC(2026, 9, 27);\nconst d = new Date(depart + 100 * 86400000);\nconsole.log(d.toISOString().slice(0, 10));\n",
+    "bash": "depart=\"2026-10-27\"\ndate -u -d \"$depart + 100 days\" +%F\n",
+    "rust": "fn jours(y: i64, m: i64, d: i64) -> i64 {\n    let y = if m <= 2 { y - 1 } else { y };\n    let era = y.div_euclid(400);\n    let yoe = y - era * 400;\n    let mp = (m + 9) % 12;\n    let doy = (153 * mp + 2) / 5 + d - 1;\n    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;\n    era * 146097 + doe - 719468\n}\n\nfn civil(z: i64) -> (i64, i64, i64) {\n    let z = z + 719468;\n    let era = z.div_euclid(146097);\n    let doe = z - era * 146097;\n    let yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;\n    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);\n    let mp = (5 * doy + 2) / 153;\n    let d = doy - (153 * mp + 2) / 5 + 1;\n    let m = if mp < 10 { mp + 3 } else { mp - 9 };\n    let y = yoe + era * 400;\n    (if m <= 2 { y + 1 } else { y }, m, d)\n}\n\nfn main() {\n    let depart = jours(2026, 10, 27);\n    let (y, m, d) = civil(depart + 100);\n    println!(\"{:04}-{:02}-{:02}\", y, m, d);\n}\n"
+   },
+   "depart": {
+    "python": "from datetime import date, timedelta\n\ndepart = date(2026, 10, 27)\n# ✏️ à toi d'écrire ici\n",
+    "javascript": "const depart = Date.UTC(2026, 9, 27);\n// ✏️ à toi d'écrire ici\n",
+    "bash": "depart=\"2026-10-27\"\n# ✏️ à toi d'écrire ici\n",
+    "rust": "fn jours(y: i64, m: i64, d: i64) -> i64 {\n    let y = if m <= 2 { y - 1 } else { y };\n    let era = y.div_euclid(400);\n    let yoe = y - era * 400;\n    let mp = (m + 9) % 12;\n    let doy = (153 * mp + 2) / 5 + d - 1;\n    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;\n    era * 146097 + doe - 719468\n}\n\nfn civil(z: i64) -> (i64, i64, i64) {\n    let z = z + 719468;\n    let era = z.div_euclid(146097);\n    let doe = z - era * 146097;\n    let yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;\n    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);\n    let mp = (5 * doy + 2) / 153;\n    let d = doy - (153 * mp + 2) / 5 + 1;\n    let m = if mp < 10 { mp + 3 } else { mp - 9 };\n    let y = yoe + era * 400;\n    (if m <= 2 { y + 1 } else { y }, m, d)\n}\n\nfn main() {\n    let depart = jours(2026, 10, 27);\n    // ✏️ à toi d'écrire ici\n}\n"
+   }
+  },
+  {
+   "theme": "Entrée utilisateur",
+   "titre": "Additionner deux nombres lus",
+   "mots": "additionner saisie deux nombres input somme",
+   "explain": "Le programme doit lire deux nombres (un par ligne, dans la case « Saisie ») et afficher leur somme. La saisie prévue est 8 puis 5 : il doit afficher 13.",
+   "stdin": "8\n5\n",
+   "sortie": "13",
+   "variable": false,
+   "id": "d27",
+   "indice": "Lis une ligne, convertis-la en nombre, recommence pour la deuxième, puis additionne.",
+   "solution": {
+    "python": "a = int(input())\nb = int(input())\nprint(a + b)\n",
+    "javascript": "const lignes = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\nconst a = Number(lignes[0]);\nconst b = Number(lignes[1]);\nconsole.log(a + b);\n",
+    "bash": "read -r a\nread -r b\necho $(( a + b ))\n",
+    "rust": "use std::io::{self, BufRead};\n\nfn main() {\n    let lignes: Vec<String> = io::stdin().lock().lines().map(|l| l.unwrap()).collect();\n    let a: i32 = lignes[0].trim().parse().unwrap();\n    let b: i32 = lignes[1].trim().parse().unwrap();\n    println!(\"{}\", a + b);\n}\n"
+   },
+   "depart": {
+    "python": "# ✏️ à toi d'écrire ici\n",
+    "javascript": "const lignes = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n// ✏️ à toi d'écrire ici\n",
+    "bash": "# ✏️ à toi d'écrire ici\n",
+    "rust": "use std::io::{self, BufRead};\n\nfn main() {\n    let lignes: Vec<String> = io::stdin().lock().lines().map(|l| l.unwrap()).collect();\n    // ✏️ à toi d'écrire ici\n}\n"
+   }
+  },
+  {
+   "theme": "Entrée utilisateur",
+   "titre": "Compter les mots d'une phrase",
+   "mots": "compter mots phrase split saisie ligne",
+   "explain": "Lis une phrase (une seule ligne, dans la case « Saisie ») et affiche combien elle contient de mots, au format « 6 mots ».",
+   "stdin": "le chat dort sur le canapé\n",
+   "sortie": "6 mots",
+   "variable": false,
+   "id": "d28",
+   "indice": "Découpe la ligne sur les espaces et compte les morceaux.",
+   "solution": {
+    "python": "phrase = input()\nprint(len(phrase.split()), \"mots\")\n",
+    "javascript": "const lignes = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\nconst phrase = lignes[0];\nconsole.log(phrase.split(\" \").filter(m => m !== \"\").length, \"mots\");\n",
+    "bash": "read -r phrase\nset -- $phrase\necho \"$# mots\"\n",
+    "rust": "use std::io;\n\nfn main() {\n    let mut phrase = String::new();\n    io::stdin().read_line(&mut phrase).unwrap();\n    println!(\"{} mots\", phrase.split_whitespace().count());\n}\n"
+   },
+   "depart": {
+    "python": "# ✏️ à toi d'écrire ici\n",
+    "javascript": "const lignes = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n// ✏️ à toi d'écrire ici\n",
+    "bash": "# ✏️ à toi d'écrire ici\n",
+    "rust": "use std::io;\n\nfn main() {\n    // ✏️ à toi d'écrire ici\n}\n"
+   }
+  }
+ ]
+}

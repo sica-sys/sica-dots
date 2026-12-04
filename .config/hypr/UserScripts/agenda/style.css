@@ -40,3 +40,27 @@ button.cell.today .num { color: @accent; font-weight: bold; }
 .icon { font-size: 26px; }
 .info { font-size: 13px; }
 .card { background-color: alpha(white, 0.05); border-radius: 10px; }
+
+/* Super Productivity dans l'agenda */
+@define-color tache #2f6b4f;
+.chip-sp { background-color: @tache; color: #d9f5e6; border-radius: 4px; padding: 1px 5px; font-size: 11px; }
+.task { background-color: alpha(@tache, 0.55); border-radius: 6px; }
+.section { font-weight: bold; font-size: 12px; color: @discret; }
+button.play { padding: 0 8px; min-height: 0; border-color: alpha(#56d6c0, 0.6); }
+
+/* ➕ fenêtre d'ajout */
+button.choix { padding: 8px 10px; }
+button.choix:checked { background-color: alpha(@accent, 0.35); border-color: @accent; }
+entry { background-color: alpha(white, 0.06); color: @texte; border: 1px solid alpha(@bleu, 0.45); border-radius: 7px; padding: 6px 8px; }
+entry:focus { border-color: @accent; }
+
+/* ☀️ bandeau du résumé du jour */
+.bandeau { color: #f5c66d; font-size: 12px; padding: 6px 10px; background-color: alpha(#f5c66d, 0.08); border-radius: 8px; }
+
+/* 📅 menu déroulant sous la date (agenda_gui.py menu) */
+window.menu-agenda { background-color: transparent; }
+.deroule { background-color: rgba(30, 27, 42, 0.97); border: 1px solid @accent; border-radius: 10px; }
+button.day.selected { background-color: alpha(@bleu, 0.28); }
+button.fermer { border: none; background-color: transparent; padding: 0 6px; }
+.jour-ligne { font-size: 12px; }
+.heure { color: @accent; font-family: monospace; font-size: 12px; }

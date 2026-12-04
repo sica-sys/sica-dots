@@ -1,0 +1,24 @@
+configuration { show-icons: true; }
+* { font: "JetBrainsMono Nerd Font 13"; text-color: #ece6ff; background-color: transparent; }
+/* Cava-Sidebar : panneau à gauche, toute la hauteur (d'après « sidebar ») — couleurs réécrites par ChorusTheme.py */
+window { location: west; anchor: west; height: 100%; width: 460px; padding: 0px; border: 0px 2px 0px 0px; border-color: #7d8ec6;
+         background-color: rgba(14, 12, 24, 0.93); }
+mainbox { padding: 20px 16px; spacing: 14px; children: [ inputbar, message, listview, mode-switcher ]; }
+inputbar { padding: 11px 14px; border-radius: 10px; spacing: 10px; children: [ prompt, entry ];
+           background-color: rgba(125, 142, 198, 0.10); border: 1px solid; border-color: rgba(125, 142, 198, 0.40); }
+prompt { text-color: #7d8ec6; }
+entry { placeholder: "Rechercher…"; placeholder-color: #8a85a8; }
+message { padding: 8px 12px; border-radius: 8px; background-color: rgba(255, 255, 255, 0.06); }
+textbox { text-color: #b9b2d6; }
+listview { columns: 1; lines: 0; dynamic: false; scrollbar: false; fixed-height: false; spacing: 5px; }
+element { padding: 10px 12px; border-radius: 9px; spacing: 12px; }
+element-icon { size: 26px; }
+element-text { vertical-align: 0.5; }
+element selected.normal, element selected.active, element selected.urgent { background-color: #7d8ec6; background-image: linear-gradient(to right, #7d8ec6, #7d8ec6); }
+element-text selected { text-color: #0b0f18; }
+element normal.active, element alternate.active { text-color: #7d8ec6; }
+element normal.urgent, element alternate.urgent { text-color: #f0997b; }
+mode-switcher { spacing: 8px; }
+button { padding: 8px 12px; border-radius: 9px; background-color: rgba(255, 255, 255, 0.06); text-color: #ece6ff; }
+button selected { background-color: #7d8ec6; text-color: #0b0f18; }
+error-message { padding: 14px; border-radius: 12px; border: 2px solid; border-color: #f0997b; }

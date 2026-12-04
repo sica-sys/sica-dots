@@ -1,0 +1,8 @@
+[Unit]
+Description=Machine à remonter le temps : photo de la config si elle a changé
+
+[Service]
+Type=oneshot
+Nice=15
+IOSchedulingClass=idle
+ExecStart=%h/.config/hypr/UserScripts/SauvegardeConfig.sh photo

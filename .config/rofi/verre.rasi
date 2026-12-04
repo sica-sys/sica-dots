@@ -1,0 +1,15 @@
+/* Verre — thème Rofi assorti à Super Productivity (modifie les couleurs ici) */
+* {
+  fond: rgba(21, 18, 31, 0.84);  fond2: rgba(255, 255, 255, 0.06);
+  texte: #f4f1ff;  discret: #b9b2d6;  rose: #c678dd;  bleu: #4f9cf9;
+  background-color: transparent;  text-color: @texte;
+}
+window   { width: 640px; location: center; background-color: @fond; border: 2px; border-color: @bleu; border-radius: 14px; padding: 14px; }
+mainbox  { spacing: 10px; children: [ inputbar, listview ]; }
+inputbar { children: [ prompt, entry ]; spacing: 10px; padding: 10px 14px; background-color: @fond2; border-radius: 10px; }
+prompt   { text-color: @rose; }
+entry    { placeholder: "Rechercher…"; placeholder-color: @discret; }
+listview { lines: 8; spacing: 4px; scrollbar: false; fixed-height: false; }
+element  { padding: 8px 12px; border-radius: 8px; }
+element selected.normal { background-color: rgba(198, 120, 221, 0.85); text-color: #1b1029; }
+element-text, element-icon { background-color: inherit; text-color: inherit; }

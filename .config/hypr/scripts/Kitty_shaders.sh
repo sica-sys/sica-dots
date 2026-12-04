@@ -59,6 +59,9 @@ values=(
   "crt-blue spotlight"
 )
 
+labels=("❓  Comment ça marche ?" "${labels[@]}"); values=("@aide" "${values[@]}"); off=1
+if [ -n "$MENU_RETOUR" ]; then labels=("${labels[0]}" "↩️  Retour" "${labels[@]:1}"); values=("@aide" "@retour" "${values[@]:1}"); off=2; fi
+
 write_state() { if [ -z "$1" ]; then echo "# aucun shader" > "$state"; else echo "custom_shaders $1" > "$state"; fi; }
 reload_kitty() {
   for p in $(pgrep -x kitty); do
@@ -71,7 +74,7 @@ reload_kitty() {
 original="$(cat "$state" 2>/dev/null)"; [ -n "$original" ] || original="# aucun shader"
 "$HOME/.config/hypr/scripts/RofiFocusedWallpaperLink.sh" >/dev/null 2>&1 || true
 
-sel=0
+sel=$off
 while true; do
   choice=$(printf '%s\n' "${labels[@]}" | rofi -dmenu -i -no-custom -format i \
     -p "Kitty Shader" -mesg "Entrée : aperçu | Ctrl+S : garder et quitter | Échap : annuler" \
@@ -83,6 +86,10 @@ while true; do
   [ -n "$choice" ] || break
   v="${values[$choice]}"
   if [ "$v" = "#" ]; then sel=$choice; continue; fi
+  case "$v" in
+    @aide)   echo "$original" > "$state"; reload_kitty; setsid -f python3 "$HOME/.config/hypr/UserScripts/Guide.py" perso >/dev/null 2>&1; break ;;
+    @retour) echo "$original" > "$state"; reload_kitty; setsid -f bash -c "$MENU_RETOUR" >/dev/null 2>&1; break ;;
+  esac
   write_state "$v"; reload_kitty; sel=$choice
   if [ "$rc" -ge 10 ]; then notify-send "Kitty shaders" "Appliqué : ${labels[$choice]}"; break; fi
 done

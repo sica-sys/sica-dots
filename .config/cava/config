@@ -216,14 +216,14 @@
 # >>> Couleur Cava (menu Bureau)
 gradient = 1
 gradient_count = 8
-gradient_color_1 = '#2d3445'
-gradient_color_2 = '#45506a'
-gradient_color_3 = '#5d6c8e'
-gradient_color_4 = '#7588b3'
-gradient_color_5 = '#8b9fca'
-gradient_color_6 = '#a1b1d4'
-gradient_color_7 = '#b6c3de'
-gradient_color_8 = '#ccd5e8'
+gradient_color_1 = '#2b3145'
+gradient_color_2 = '#424c6a'
+gradient_color_3 = '#5a668e'
+gradient_color_4 = '#7180b3'
+gradient_color_5 = '#8897ca'
+gradient_color_6 = '#9eabd4'
+gradient_color_7 = '#b4bede'
+gradient_color_8 = '#cbd1e8'
 # <<< Couleur Cava
 
 # Colors can be one of seven predefined: black, blue, cyan, green, magenta, red, white, yellow.
@@ -255,14 +255,14 @@ gradient_color_8 = '#ccd5e8'
 # for wallust
 ;W gradient = 1
 ;W gradient_count = 8
-;W gradient_color_1 = '#000000'
-;W gradient_color_2 = '#559A70'
-;W gradient_color_3 = '#CCAC00'
-;W gradient_color_4 = '#CC69C8'
-;W gradient_color_5 = '#BCCCCC'
-;W gradient_color_6 = '#0099CC'
-;W gradient_color_7 = '#CC69C8'
-;W gradient_color_8 = '#BCCCCC'
+;W gradient_color_1 = '#000007'
+;W gradient_color_2 = '#8B7684'
+;W gradient_color_3 = '#6B858D'
+;W gradient_color_4 = '#98A4B6'
+;W gradient_color_5 = '#E1E7F7'
+;W gradient_color_6 = '#B2C4D1'
+;W gradient_color_7 = '#CADAF2'
+;W gradient_color_8 = '#E1E7F7'
 
 
 [smoothing]

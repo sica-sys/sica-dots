@@ -9,7 +9,7 @@ VID="$HOME/Videos/Demos"; mkdir -p "$VID"
 slug=$(echo "$NOM" | iconv -f utf8 -t ascii//TRANSLIT 2>/dev/null | tr 'A-Z' 'a-z' | tr -cs 'a-z0-9' '-' | sed 's/^-//; s/-$//')
 m=$(find "$VID" -name '[0-9]*-*.mp4' -printf '%f\n' 2>/dev/null | grep -oE '^[0-9]+' | sort -n | tail -1); N=$(( 10#${m:-0} + 1 ))   # sous-dossiers compris
 # rangé dans tes dossiers : visite complète, sinon le groupe des clips (plusieurs groupes = Demo_selection)
-declare -A DOSSIER=([1]="Kool-dots_natif" [2]="Demo_systme" [3]="Demo_ma-deco" [4]="Demo_musique" [5]="Demo_productivite" [6]="Demo_teaser")
+declare -A DOSSIER=([1]="Kool-dots_natif" [2]="Demo_systme" [3]="Demo_ma-deco" [4]="Demo_musique" [5]="Demo_productivite" [6]="Demo_teaser" [7]="Demo_mes-outils" [8]="Demo_ia" [9]="Demo_cyber")
 grp=$(for c in "${CLIPS[@]}"; do b=$(basename "$c"); echo "${b%%-*}"; done | sort -u)
 if [ "$NOM" = "Visite complète" ]; then SOUS="Demo _visite_complete"
 elif [ "$(echo "$grp" | wc -l)" = 1 ] && [ -n "${DOSSIER[$grp]}" ]; then SOUS="${DOSSIER[$grp]}"
@@ -88,6 +88,9 @@ fin() {
     else
       notify-send -a Démo "Vidéo enregistrée" "$(basename "$OUT")"
     fi
+    # format pour les réseaux (Super+Alt+Z → 🎬 Format) : sur la version floutée s'il y en a une
+    FIN="${OUT%.mp4}-floutee.mp4"; [ -s "$FIN" ] || FIN="$OUT"
+    [ -s "$FIN" ] && "$U/FormatVideo.sh" convertir "$FIN"
   fi
 }
 trap fin EXIT; trap 'exit 0' INT TERM

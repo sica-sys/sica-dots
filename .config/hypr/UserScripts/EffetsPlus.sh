@@ -6,7 +6,8 @@
 U="$HOME/.config/hypr/UserScripts"; CONF="$U/bureau.conf"; S="$HOME/.config/hypr/scripts"
 E="$HOME/.config/hypr/wallpaper_effects"; R="$HOME/.config/hypr/rofi"; TMP="${XDG_RUNTIME_DIR:-/tmp}/effets-plus"
 rasi="$R/config-wallpaper-effect.rasi"
-menu() { local o=(-dmenu -i -p "$1"); [ -f "$rasi" ] && o+=(-config "$rasi"); rofi "${o[@]}"; }
+TH="$(bash "$U/RofiMenus.sh")"
+menu() { local o=(-dmenu -i -p "$1"); [ -f "$TH" ] && o+=(-theme "$TH"); o+=(-theme-str 'window { width: 820px; } listview { lines: 12; columns: 1; } element-icon { enabled: false; }'); rofi "${o[@]}"; }
 get() { local v; v=$(grep -E "^$1=" "$CONF" 2>/dev/null | tail -1 | cut -d= -f2-); echo "${v:-$2}"; }
 set_() { touch "$CONF"; sed -i "/^$1=/d" "$CONF"; echo "$1=$2" >> "$CONF"; }
 
@@ -63,23 +64,38 @@ if [ "$1" = "--appliquer" ]; then
   exit 0
 fi
 
+if [ "$1" = "--choisir" ]; then          # sans menu (fenêtre Bureau → Personnalisation → Fonds) : pixel | teinte | theme NOM | aucun
+  case "$2" in pixel|teinte) appliquer "$2" ;; theme) appliquer theme "${3:-rose-pine}" ;; aucun) set_ effet_actif none; poser "$base" "Fond d'origine" ;; esac
+  exit 0
+fi
+
 pkill -x rofi && exit 0
-lignes=("󰸉  Effets KooLDots…")
+lignes=(); [ -n "$MENU_RETOUR" ] && lignes+=("↩️  Retour au menu")
+lignes+=("🎞️  Fonds animés…" "󰸉  Effets KooLDots…")
 for id in "${IDS[@]}"; do actif "$id" && lignes+=("✦  ${NOM[$id]}"); done
 lignes+=("󰋩  Retirer l'effet (fond d'origine)" "󰒓  Gérer les Effets +")
 choix=$(printf '%s\n' "${lignes[@]}" | menu "Effets")
 case "$choix" in
-  *KooLDots*) exec "$S/WallpaperEffects.sh" ;;
+  "❓"*) setsid -f python3 "$HOME/.config/hypr/UserScripts/Guide.py" perso >/dev/null 2>&1 ;;
+  "↩️  Retour au menu") setsid -f bash -c "$MENU_RETOUR" >/dev/null 2>&1 ;;
+  *"Fonds animés"*) FA_RETOUR="$0" exec "$U/FondAnime.sh" ;;
+  *KooLDots*)
+    # Le menu KooLDots applique ses effets à partir de $E/.wallpaper_base (sans nom de moniteur),
+    # qui ne se remet plus à jour tout seul : on le remet sur ton vrai fond actuel ($base, calculé
+    # plus haut) juste avant d'ouvrir le menu, pour que l'effet parte de la bonne photo.
+    [ -f "$base" ] && cp -f "$base" "$E/.wallpaper_base"
+    exec "$S/WallpaperEffects.sh" ;;
   *"Pixel art"*) appliquer pixel ;;
   *"Teinte Cava"*) appliquer teinte ;;
   *"Thème de couleurs"*)
-    t=$(printf '%s\n' rose-pine catppuccin tokyo-night dracula nord gruvbox | menu "Thème de couleurs")
-    [ -n "$t" ] && appliquer theme "$t" ;;
+    t=$({ echo "↩️  Retour"; printf '%s\n' rose-pine catppuccin tokyo-night dracula nord gruvbox; } | menu "Thème de couleurs")
+    case "$t" in "❓"*) setsid -f python3 "$HOME/.config/hypr/UserScripts/Guide.py" perso >/dev/null 2>&1 ;; "↩️"*) exec "$0" ;; "") ;; *) appliquer theme "$t" ;; esac ;;
   *Retirer*) set_ effet_actif none; poser "$base" "Fond d'origine" ;;
   *Gérer*)
     while :; do
-      g=$( { for id in "${IDS[@]}"; do actif "$id" && e=on || e=off; printf '%-20s : %s\n' "${NOM[$id]}" "$e"; done; } | menu "Activer / désactiver")
+      g=$( { echo "↩️  Retour"; for id in "${IDS[@]}"; do actif "$id" && e=on || e=off; printf '%-20s : %s\n' "${NOM[$id]}" "$e"; done; } | menu "Activer / désactiver")
       [ -z "$g" ] && break
+      [[ "$g" == "↩️"* ]] && exec "$0"
       for id in "${IDS[@]}"; do
         if [[ "$g" == "${NOM[$id]}"* ]]; then
           l=$(get effets_off ''); if actif "$id"; then l="$l,$id"; else l=$(echo ",$l," | sed "s/,$id,/,/g"); fi

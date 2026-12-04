@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # Contour des notifications (swaync) à la couleur de la Cava (« Couleur Cava » du menu Bureau).
 # + la couleur de cava lancé dans le terminal (~/.config/cava/config). Ne touche plus du tout à Chorus.
+# + applis GTK / Qt à la couleur Cava si l'option est sur on (CouleurApplis.py).
 import os, sys, subprocess
 U = os.path.expanduser('~/.config/hypr/UserScripts'); sys.path.insert(0, U)
 from CavaLiquide import conf, palette, rgbhex, hexrgb, melange
@@ -89,15 +90,15 @@ def themes_rofi(cs):
     if not os.path.isdir(ROFI_THEMES): return
     c1, c2 = cs[0], cs[-1]
     commun = """configuration { show-icons: true; }
-* { font: "JetBrainsMono Nerd Font 12"; text-color: #ece6ff; background-color: transparent; }
-window { width: 560px; border-radius: 16px; padding: 14px; %(win)s }
+* { font: "JetBrainsMono Nerd Font 13"; text-color: #ece6ff; background-color: transparent; }
+window { width: 760px; border-radius: 16px; padding: 14px; %(win)s }
 mainbox { spacing: 10px; children: [ inputbar, listview ]; }
-inputbar { padding: 9px 12px; border-radius: 10px; spacing: 8px; children: [ prompt, entry ]; %(inp)s }
+inputbar { padding: 11px 14px; border-radius: 10px; spacing: 10px; children: [ prompt, entry ]; %(inp)s }
 prompt { text-color: %(c1)s; }
 entry { placeholder: "Rechercher…"; placeholder-color: #8a85a8; }
-listview { lines: 8; columns: 1; spacing: 4px; scrollbar: false; fixed-height: false; }
-element { padding: 8px 10px; border-radius: 9px; spacing: 10px; }
-element-icon { size: 22px; }
+listview { lines: 10; columns: 1; spacing: 5px; scrollbar: false; fixed-height: false; }
+element { padding: 10px 12px; border-radius: 9px; spacing: 12px; }
+element-icon { size: 26px; }
 element-text { vertical-align: 0.5; }
 element selected.normal, element selected.active { %(sel)s }
 element-text selected { text-color: %(selt)s; }
@@ -123,31 +124,116 @@ element-text selected { text-color: %(selt)s; }
             pass
 
 
-ALBUM = os.path.expanduser('~/.config/rofi/AlbumPicker-cava.rasi')   # hors de ~/.config/hypr (pas de rechargement auto)
-
-
-def theme_albums(cs):
-    """Menu des albums (AlbumPicker.sh) : grille de pochettes, contour et sélection à la couleur Cava."""
-    c1 = cs[0]; grad = ', '.join(cs) if len(cs) > 1 else '%s, %s' % (c1, c1)
-    txt = """* { font: "JetBrainsMono Nerd Font 11"; text-color: #ece6ff; background-color: transparent; }
-window { width: 1000px; border-radius: 18px; padding: 16px; location: center;
-         background-color: rgba(14, 12, 24, 0.82); border: 2px solid; border-color: %(c1)s; }
-mainbox { spacing: 14px; children: [ inputbar, listview ]; }
-inputbar { padding: 9px 14px; border-radius: 10px; children: [ entry ];
+def themes_rofi_plus(cs):
+    """Trois thèmes Rofi de plus, aux couleurs de la Cava (Super+Ctrl+R) :
+    Cava-Sidebar (d'après « sidebar »), Cava-Sidebar-v2 (d'après « sidebar-v2 »), Cava-FullScreen-v1 (d'après KooL style 3 plein écran)."""
+    if not os.path.isdir(ROFI_THEMES): return
+    c1 = cs[0]; c2 = cs[-1]
+    grad = ', '.join(cs) if len(cs) > 1 else '%s, %s' % (c1, c1)
+    sel = 'background-color: %s; background-image: linear-gradient(to right, %s);' % (c1, grad)
+    base = """configuration { show-icons: true; }
+* { font: "JetBrainsMono Nerd Font 13"; text-color: #ece6ff; background-color: transparent; }
+"""
+    sidebar = base + """/* Cava-Sidebar : panneau à gauche, toute la hauteur (d'après « sidebar ») — couleurs réécrites par ChorusTheme.py */
+window { location: west; anchor: west; height: 100%%; width: 460px; padding: 0px; border: 0px 2px 0px 0px; border-color: %(c1)s;
+         background-color: rgba(14, 12, 24, 0.93); }
+mainbox { padding: 20px 16px; spacing: 14px; children: [ inputbar, message, listview, mode-switcher ]; }
+inputbar { padding: 11px 14px; border-radius: 10px; spacing: 10px; children: [ prompt, entry ];
            background-color: %(fin)s; border: 1px solid; border-color: %(bord)s; }
-entry { placeholder: "Rechercher un album…"; placeholder-color: #8a85a8; }
-listview { columns: 5; lines: 2; spacing: 10px; scrollbar: false; fixed-columns: true; }
-element { orientation: vertical; padding: 10px; border-radius: 12px; spacing: 8px; }
-element-icon { size: 140px; horizontal-align: 0.5; }
+prompt { text-color: %(c1)s; }
+entry { placeholder: "Rechercher…"; placeholder-color: #8a85a8; }
+message { padding: 8px 12px; border-radius: 8px; background-color: rgba(255, 255, 255, 0.06); }
+textbox { text-color: #b9b2d6; }
+listview { columns: 1; lines: 0; dynamic: false; scrollbar: false; fixed-height: false; spacing: 5px; }
+element { padding: 10px 12px; border-radius: 9px; spacing: 12px; }
+element-icon { size: 26px; }
+element-text { vertical-align: 0.5; }
+element selected.normal, element selected.active, element selected.urgent { %(sel)s }
+element-text selected { text-color: #0b0f18; }
+element normal.active, element alternate.active { text-color: %(c2)s; }
+element normal.urgent, element alternate.urgent { text-color: #f0997b; }
+mode-switcher { spacing: 8px; }
+button { padding: 8px 12px; border-radius: 9px; background-color: rgba(255, 255, 255, 0.06); text-color: #ece6ff; }
+button selected { background-color: %(c1)s; text-color: #0b0f18; }
+error-message { padding: 14px; border-radius: 12px; border: 2px solid; border-color: #f0997b; }
+""" % {'c1': c1, 'c2': c2, 'sel': sel, 'fin': rgba(c1, 0.10), 'bord': rgba(c1, 0.40)}
+
+    sidebar2 = base + """/* Cava-Sidebar-v2 : panneau arrondi à gauche, champ en pilule, grande icône de l'élément choisi (d'après « sidebar-v2 ») */
+window { location: west; anchor: west; height: 100%%; width: 560px; padding: 26px; border: 2px 2px 2px 0px; border-color: %(c1)s;
+         border-radius: 0px 34px 34px 0px; background-color: rgba(14, 12, 24, 0.90); }
+mainbox { spacing: 18px; children: [ inputbar, message, listview, icon-current-entry, textbox-current-entry ]; }
+inputbar { spacing: 0px; children: [ prompt, entry, textbox-end ]; }
+prompt { padding: 12px 16px; border-radius: 22px 0px 0px 22px; background-color: %(c1)s; text-color: #0b0f18; vertical-align: 0.5; }
+entry { padding: 12px 14px; background-color: rgba(255, 255, 255, 0.10); placeholder: "Rechercher…"; placeholder-color: #8a85a8; vertical-align: 0.5; }
+textbox-end { expand: false; str: " "; width: 22px; border-radius: 0px 22px 22px 0px; background-color: rgba(255, 255, 255, 0.10); }
+message { padding: 8px 12px; border-radius: 12px; background-color: rgba(255, 255, 255, 0.06); }
+textbox { text-color: #b9b2d6; }
+listview { columns: 4; lines: 6; flow: horizontal; dynamic: false; scrollbar: false; fixed-height: false; spacing: 8px; }
+element { padding: 10px; border-radius: 16px; spacing: 6px; orientation: vertical; children: [ element-icon, element-text ]; }
+element-icon { size: 48px; horizontal-align: 0.5; }
 element-text { horizontal-align: 0.5; vertical-align: 0.5; }
-element selected.normal, element selected.active { background-color: %(sel)s; border: 2px solid; border-color: %(c1)s; }
-element-text selected { text-color: #ffffff; }
-""" % {'c1': c1, 'fin': rgba(c1, 0.10), 'bord': rgba(c1, 0.40), 'sel': rgba(c1, 0.28)}
-    try:
-        os.makedirs(os.path.dirname(ALBUM), exist_ok=True)
-        if not os.path.exists(ALBUM) or open(ALBUM).read() != txt: open(ALBUM, 'w').write(txt)
-    except Exception:
-        pass
+element selected.normal, element selected.active, element selected.urgent { %(sel)s }
+element-text selected { text-color: #0b0f18; }
+element normal.active, element alternate.active { text-color: %(c2)s; }
+icon-current-entry { size: 140px; expand: false; horizontal-align: 0.5; }
+textbox-current-entry { padding: 12px; border-radius: 16px; background-color: %(c1)s; text-color: #0b0f18; placeholder: " "; horizontal-align: 0.5; }
+error-message { padding: 14px; border-radius: 16px; border: 2px solid; border-color: #f0997b; }
+""" % {'c1': c1, 'c2': c2, 'sel': sel}
+
+    plein = """/* Cava-FullScreen-v1 : plein écran, bandeau avec le fond d'écran (d'après KooL style 3 – Full screen v1) — couleurs de la Cava */
+configuration {
+    modi:                       "drun,run,filebrowser";
+    show-icons:                 true;
+    display-drun:               "  apps";
+    display-run:                "  term";
+    display-filebrowser:        "  files";
+    display-window:             "  window";
+    drun-display-format:        "{name}";
+    window-format:              "{w} · {c} · {t}";
+    hover-select:               true;
+    me-select-entry:            "MouseSecondary";
+    me-accept-entry:            "MousePrimary";
+}
+* { font: "JetBrainsMono Nerd Font 13"; text-color: #ece6ff; background-color: transparent; }
+window { fullscreen: true; transparency: "real"; location: center; anchor: center; spacing: 0px;
+         border: 3px 0px 3px 0px; border-color: %(c1)s; border-radius: 30px; background-color: rgba(14, 12, 24, 0.95); }
+mainbox { padding: 12px; orientation: vertical; children: [ inputbar, listbox ]; background-color: transparent; }
+inputbar { padding: 10px 10px 50px 10px; margin: 10px; border-radius: 20px; orientation: horizontal;
+           children: [ entry, dummy, mode-switcher ]; background-color: transparent;
+           background-image: url("~/.config/hypr/rofi/.current_wallpaper_focused", width); }
+entry { expand: false; width: 20%%; padding: 10px; border-radius: 12px; background-color: %(c1)s; text-color: #0b0f18;
+        cursor: text; placeholder: " 🖥️ Search "; placeholder-color: inherit; }
+listbox { spacing: 10px; padding: 10px; orientation: vertical; children: [ message, listview ]; background-color: transparent; }
+listview { columns: 5; lines: 5; cycle: true; dynamic: true; scrollbar: true; layout: vertical; fixed-height: true; fixed-columns: true;
+           spacing: 10px; margin: 10px; border: 0px; background-color: transparent; }
+dummy { expand: true; background-color: transparent; }
+mode-switcher { spacing: 10px; background-color: transparent; }
+button { width: 5%%; padding: 12px; border-radius: 12px; background-color: rgba(255, 255, 255, 0.08); text-color: #ece6ff; cursor: pointer; }
+button selected { background-color: %(c1)s; text-color: #0b0f18; }
+scrollbar { border: 0px; handle-color: %(c1)s; handle-width: 3px; padding: 0px; }
+element { orientation: vertical; padding: 10px; spacing: 10px; border-radius: 12px; background-color: transparent; cursor: pointer; }
+element normal.active, element alternate.active { text-color: %(c2)s; }
+element normal.urgent, element alternate.urgent { text-color: #f0997b; }
+element selected.normal, element selected.active, element selected.urgent { border-radius: 16px; border: 0px 3px 0px 3px; border-color: %(c1)s; %(sel)s }
+element-icon { size: 5%%; background-color: transparent; text-color: inherit; cursor: inherit; }
+element-text { vertical-align: 0.5; horizontal-align: 0.5; background-color: transparent; text-color: inherit; cursor: inherit; }
+element-text selected { text-color: #0b0f18; }
+message { background-color: transparent; border: 0px; }
+textbox { margin: 10px; padding: 12px; border-radius: 10px; background-color: %(c1)s; text-color: #0b0f18; vertical-align: 0.5; horizontal-align: 0.5; }
+error-message { padding: 12px; border-radius: 20px; background-color: rgba(255, 255, 255, 0.08); }
+""" % {'c1': c1, 'c2': c2, 'sel': sel}
+    for nom, txt in (('Cava-Sidebar.rasi', sidebar), ('Cava-Sidebar-v2.rasi', sidebar2), ('Cava-FullScreen-v1.rasi', plein)):
+        p = os.path.join(ROFI_THEMES, nom)
+        try:
+            if not os.path.exists(p) or open(p).read() != txt: open(p, 'w').write(txt)
+        except Exception:
+            pass
+
+
+def menus_suivent_theme():
+    """Met à jour menus-actuel.rasi (le thème que prennent tous mes menus : celui choisi avec Super+Ctrl+R)."""
+    try: subprocess.run(["bash", os.path.join(U, "RofiMenus.sh")], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=5)
+    except Exception: pass
 
 
 def main():
@@ -155,7 +241,13 @@ def main():
     swaync(cs)
     cava_terminal()
     themes_rofi(cs)
-    theme_albums(cs)
+    themes_rofi_plus(cs)
+    menus_suivent_theme()
+    try:                                               # 🪟 applis GTK / Qt (option « Couleur Cava dans les applis »)
+        from CouleurApplis import applis
+        applis(cs)
+    except Exception:
+        pass
 
 
 if __name__ == '__main__':

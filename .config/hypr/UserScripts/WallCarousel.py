@@ -272,6 +272,8 @@ class Carousel(Gtk.Window):
         if not self.items: return
         path = self.items[self.target]; w = www()
         subprocess.run(['pkill', '-x', 'mpvpaper'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try: os.remove(os.path.expanduser('~/.cache/fond-anime/actif'))   # sinon le fond animé revient tout seul au prochain démarrage
+        except FileNotFoundError: pass
         if w:
             subprocess.Popen([w, 'img', path, '--transition-type', 'grow', '--transition-pos', '0.5,0.5',
                               '--transition-duration', '1.2', '--transition-fps', '60'],

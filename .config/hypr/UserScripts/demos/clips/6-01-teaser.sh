@@ -1,6 +1,6 @@
 # nom: Teaser 15 s
 # groupe: 6-Teaser
-# duree: 15
+# duree: 18
 # flou: non
 clip() {
   titre "Ma config Hyprland" "KooL Dots + déco Sica" 2; sleep 2
@@ -10,5 +10,6 @@ clip() {
   cfg cava_couleur degrade; python3 "$U/ChorusTheme.py" >/dev/null 2>&1; fenetre_suivante; sleep 1.5; fenetre_suivante; sleep 1.5
   local avant; avant=$(hyprctl -j getoption general:layout | jq -r ".str // \"dwindle\"")
   disposition scrolling; fenetre_suivante; sleep 1.5; disposition "$avant"; ferme_kits; ws 1
+  titre "Un menu pour tout · IA locale · barre Cyber" "" 2; vu 2.5 "$U/BureauMenu.sh"
   titre "Merci JaKooLit et LinuxBeginnings" "" 2; sleep 2
 }

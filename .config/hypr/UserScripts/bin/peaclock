@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# 🕒 peaclock aux couleurs de la Cava : tape simplement « peaclock » dans n'importe quel terminal.
+#   peaclock            → les 3 horloges (robot | binaire + normale) dans une fenêtre à part, sans traits (relancer = fermer l'ancienne)
+#   peaclock <options>  → une horloge normale aux couleurs Cava, dans ce terminal
+SELF=$(readlink -f "$0"); REAL=
+for p in $(type -ap peaclock); do [ "$(readlink -f "$p")" != "$SELF" ] && { REAL=$p; break; }; done
+[ -z "$REAL" ] && { echo "peaclock n'est pas installé"; exit 1; }
+H="$HOME/.config/hypr/UserScripts/Horloge.sh"
+for a in "$@"; do case "$a" in --config-dir*|-h|--help|-v|--version) exec "$REAL" "$@" ;; esac; done
+[ $# -eq 0 ] || [ "$1" = fenetre ] && { pkill -f -- "--class horloge" 2>/dev/null; sleep 0.3; exec bash "$H" trois; }
+D=$(bash "$H" dir 2>/dev/null)
+[ -n "$D" ] && exec "$REAL" --config-dir="$D" "$@"
+exec "$REAL" "$@"

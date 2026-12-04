@@ -1,7 +1,14 @@
 #!/usr/bin/env bash
 cfg="$HOME/.config/nvim"
 rasi="$HOME/.config/hypr/rofi/config-kitty-theme.rasi"
-menu() { local o=(-dmenu -i -p "$1"); [ -f "$rasi" ] && o+=(-config "$rasi"); rofi "${o[@]}"; }
+menu() {
+  local o=(-dmenu -i -p "$1") r; [ -f "$rasi" ] && o+=(-config "$rasi")
+  r=$({ echo "❓  Comment ça marche ?"; [ -n "$MENU_RETOUR" ] && echo "↩️  Retour"; cat; } | rofi "${o[@]}")
+  case "$r" in
+    "❓"*) setsid -f python3 "$HOME/.config/hypr/UserScripts/Guide.py" perso >/dev/null 2>&1; return 0 ;;
+    "↩️  Retour") setsid -f bash -c "$MENU_RETOUR" >/dev/null 2>&1; return 0 ;;
+  esac
+  [ -n "$r" ] && printf '%s\n' "$r"; return 0; }
 splash_list() {
   { nvim --headless "+lua io.stdout:write(table.concat(require('milli').list(), '\n'))" +qa 2>/dev/null
     ls "$HOME/.local/share/nvim/milli/splashes" 2>/dev/null | sed 's/\..*$//'

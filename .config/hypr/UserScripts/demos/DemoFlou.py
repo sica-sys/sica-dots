@@ -229,6 +229,10 @@ def flouter(video, f, L):
     out = f[:-4] + '.en-cours.mp4'
     notif('Flou', 'Floutage en cours… (%d passage%s)' % (len(segs), 's' if len(segs) > 1 else ''))
     open(RUN + '/flou-info.txt', 'w').write('%s\n%.2f\n%.2f\n' % (os.path.basename(floutee(f)), dur, time.time()))
+    try: os.remove(RUN + '/flou-progres.txt')
+    except OSError: pass
+    subprocess.Popen(['python3', os.path.join(os.path.dirname(D), 'FfProgress.py'), '--fichier', RUN + '/flou-progres.txt', '--duree', str(dur or 0),
+                      '--titre', 'Flou de la vidéo', '--sortie', floutee(f)], start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     r = sh(['ffmpeg', '-y', '-v', 'error', '-progress', RUN + '/flou-progres.txt', '-i', video, '-filter_complex', ';'.join(filtres), '-map', '[%s]' % cur,
             '-map', '0:a?', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-c:a', 'copy', out])
     if r.returncode == 0 and os.path.getsize(out) > 0:

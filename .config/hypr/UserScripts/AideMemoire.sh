@@ -1,25 +1,22 @@
 #!/usr/bin/env bash
-# Aide-mémoire en français (Super+H ou clic gauche sur HINT! dans la Waybar). Tape pour filtrer, Échap pour fermer.
+# Aide-mémoire en français (Super+H ou clic gauche sur HINT! dans la Waybar) : la liste ci-dessous est LA source, affichée par AidePoste.py.
 # Clic droit sur HINT! = chercher dans TOUS les raccourcis (KeyBinds.sh de KooL).
-pkill -x rofi && exit 0
 S="Super"   # touche Windows
 L=( \
   "━━━━━━━━" "BASES" "" \
-  "$S Entrée" "Terminal" "Kitty" \
-  "$S D" "Lanceur d'applications" "Rofi (thème : $S Ctrl R)" \
-  "$S E" "Fichiers" "Thunar" \
-  "$S B" "Navigateur" "" \
-  "$S Q" "Fermer la fenêtre" "$S Shift Q = forcer" \
-  "$S A" "Hyprview (vue des fenêtres)" "$S Alt L = choisir la disposition" \
-  "$S Alt 1 / 2 / 3 / 4" "Disposition de l'espace" "dwindle · master · scrolling · monocle" \
+  "$S Z" "🏠 Menu principal du bureau" "tout ce qu'on a créé, rangé par catégories · aussi clic molette sur la Cava" \
+  "$S Z → 🎨 Personnalisation…" "Tout ce qui change le look" "fonds, effets, fond animé, flou, opacité, animations, shaders Kitty, Cava, Platine, Waybar, Rofi, fiche perso, Neovim" \
   "$S H" "Cet aide-mémoire" "clic droit sur HINT! = tous les raccourcis" \
-  "$S Shift K" "Chercher un raccourci" "" \
-  "$S Shift E" "Réglages KooL" "" \
+  "━━━━━━━━" "DISPOSITION DES FENÊTRES" "" \
+  "$S Shift I" "Dwindle : séparation verticale ↔ horizontale" "marche seulement en Dwindle" \
+  "$S Alt S" "Scrolling : défilement vertical ↔ horizontal" "marche seulement en Scrolling" \
   "━━━━━━━━" "FONDS ET COULEURS" "" \
   "$S W" "Carrousel de fonds d'écran" "fait maison" \
   "$S Shift W" "Effets + (pixel art, teinte Cava, thèmes)" "« Gérer les Effets + » pour en cacher" \
   "Ctrl Alt W" "Fond d'écran au hasard" "" \
-  "Clic molette sur la Cava" "Menu Bureau" "couleur, style, goutte, barre, platine" \
+  "$S Shift W → 🎞️ Fonds animés" "Vidéo en fond d'écran (mpvpaper)" "~/Vidéos/Fonds-animés · pause en plein écran · mode léger · 🖼️ revenir au fond fixe" \
+  "Réglages Cava → 🪟" "Couleur Cava dans les applis GTK / Qt" "on/off · 🔍 liste des applis concernées · pas Electron ni Zen" \
+  "Clic molette sur la Cava" "🏠 Menu principal (comme Super+Z)" "Réglages Cava… et Réglages Platine… dedans" \
   "$S Shift A" "Animations + « A Bordure Cava »" "les2 · rotation · battement · off" \
   "$S Alt O" "Niveau de flou" "désactivé → ultra, gardé au redémarrage" \
   "$S Ctrl O" "Opacité des fenêtres" "100 → 55 %, gardée au redémarrage" \
@@ -27,45 +24,73 @@ L=( \
   "━━━━━━━━" "WAYBAR" "" \
   "$S Ctrl B" "Style de la Waybar" "" \
   "$S Alt B" "Disposition de la Waybar" "" \
-  "Ctrl Alt B" "Cacher / montrer la Waybar" "" \
+  "$S Ctrl Alt B" "Cacher / montrer la Waybar" "" \
+  "$S X" "◧ Panneau Sica (bord droit)" "boutons rapides, musique, Mon PC, éléments masqués du tiroir · Échap ou ✕ pour fermer" \
   "$S Alt R" "Recharger Waybar, notifications, Rofi" "" \
   "$S Alt Y" "Bascule barre Cyber (boite a outils cybersecurite)" "" \
+  "Barre Cyber → 🫧" "Bulle deb (Bubbles) + conteneurs Podman" "vif = VM allumée · pâle = éteinte · 🐳2 = conteneurs · clic = terminal deb · clic droit = menu (Pods, aide-mémoire bulle)" \
+  "Barre Cyber → 🔐" "Coffres chiffrés (gocryptfs)" "pâle = fermé · 🔓 Coffre 24 min = ouvert · clic = ouvrir (mot de passe) / refermer · clic droit = menu (délai, verrouillage, mot de passe)" \
+  "🟠 Bordure orange" "Fenêtre de la bulle deb (pas ton PC)" "terminal deb, Zen, Burp…" \
+  "deb : zen" "🦊 Zen Browser dans la bulle" "télécharger le .ovpn TryHackMe ici (tryhackme.com → Access)" \
+  "deb : thm · thm-ip · thm-off" "🎯 VPN TryHackMe DANS la bulle" "le .ovpn de ~/Downloads est rangé dans ~/thm · le 🎯 de la barre = VPN du PC" \
+  "deb : burp" "🕷️ Burp Suite (dans sa propre fenêtre)" "proxy 127.0.0.1:8080 dans Zen · journal : /tmp/burp.log" \
   "Clic gauche / droit sur la Cava" "Lecteur / pause" "" \
   "Clic gauche / droit sur le profil" "Fiche perso / fiche pro" "fiche perso : touches A à G pour le style" \
   "Clic sur la date, l'heure, la météo" "Calendrier, agenda, météo" "" \
+  "Super Z → ☀️ Ma journée" "Rendez-vous, tâches SP, notes épinglées, météo, santé" "notification discrète au 1er démarrage (réglable : Super Z → Agenda → 🔔) · aussi en bandeau dans l'agenda et les notes" \
+  "Clic droit sur la date" "📝 Bloc-notes" "Ctrl+Z annuler · Ctrl+Maj+Z / Ctrl+Y refaire · Ctrl+N nouvelle · Ctrl+F chercher · Ctrl+P épingler · notes dans ~/Notes" \
+  "Notes : Ctrl+Z" "↩️ Annuler" "efface la dernière frappe ou suppression (autant de fois que tu veux)" \
+  "Notes : Ctrl+Maj+Z · Ctrl+Y" "↪️ Refaire" "remet ce que tu viens d'annuler" \
+  "$S Shift Z" "🗂️ Espaces spéciaux (tiroirs)" "ouvrir / fermer un tiroir · envoyer la fenêtre active dedans · ➕ ajouter · ➖ retirer" \
+  "$S O" "📝 Menu des notes" "tes notes · nouvelle note · ⚡ note rapide (Entrée = 📥 boîte, Ctrl+Entrée = + Super Productivity) · 📥 boîte de réception" \
+  "Notes : / en début de ligne" "Menu mise en forme + priorité au clavier" "flèches + Entrée · Échap = écrire un vrai /" \
+  "Notes : 1! … 5! en fin de ligne" "Priorité en couleur" "🟥 1! urgent · 🟧 2! · 🟨 3! · 🟩 4! · 🟦 5! quand j'ai le temps · pastille dans la liste" \
+  "Notes : ✅ → Super Productivity ▾" "Chaque case ☐ = 1 tâche" "les lignes sous une case vont dans ses notes · aussi : ligne, sélection, toute la note" \
+  "Icône 😄 (à gauche du centre)" "Santé de la config" "😄 tout va bien · 🙂 12 = mises à jour · 😟 2 = problèmes · clic = page Santé · clic droit = menu Santé" \
   "━━━━━━━━" "MUSIQUE ET OUTILS" "" \
   "$S Shift M" "RofiBeats (radios)" "" \
+  "Clic sur la Cava → 🤍" "❤️ J'aime sur le titre en cours" "retrouvés dans la grille ♪ Albums → ❤️ J'aime (tout jouer, retirer) · liste ~/Musique/.jaime" \
   "$S Alt A" "Mes séries" "" \
+  "$S Alt G" "🎓 Menu Apprendre" "Atelier de code (🧭 Parcours), ateliers cyber, Révisions, CTF, entretien" \
   "$S Alt V" "Presse-papier" "" \
   "$S Alt E" "Emojis (en français)" "tape « coeur », « mdr »…" \
-  "$S S" "Recherche web" "" \
+  "$S Alt I" "🤖 Fenêtre IA locale" "💬 question rapide · texte sélectionné (expliquer, traduire, corriger, reformuler, résumer) · 🔤 capture → IA · 📝 note · 🛡️ scan · ☀️ par quoi commencer · 🎵 titre · 🎧 humeur · ⚡ instantané · 🧠 modèle" \
+  "Notes → 🤖 IA ▾" "IA sur la note" "résumer (➕ ajouter) · en cases ☐ (✅ → SP) · corriger (✍️ remplacer, ancienne gardée)" \
+  "♪ Albums → 🎧 / 🎵" "Playlist d'humeur · parle-moi de ce titre" "l'IA choisit des artistes de ~/Musique, mpv joue · sans les paroles" \
+  "Terminal : ia …" "ia \"trouver les gros fichiers\" → commande + Exécuter ? o/N" "commande 2>&1 | ia = explique la sortie · ia -e \"texte\"" \
+  "$S S" "🔎 Recherche web (DuckDuckGo)" "w … Wikipédia · yt … YouTube · gh … GitHub · map … carte · tr … traduction · g … Google" \
   "$S Shift N" "Centre de notifications" "" \
   "Ctrl Alt P" "Menu d'extinction" "wlogout" \
   "━━━━━━━━" "CAPTURES ET VIDÉOS" "" \
-  "Impr" "Capture d'écran" "Shift Impr = zone · Alt Impr = fenêtre" \
-  "$S Shift S" "Capture d'une zone + annotations" "swappy" \
+  "$S Impr" "Capture d'écran rapide" "$S Shift Impr = zone · $S Ctrl Impr = dans 5 s · $S Ctrl Shift Impr = dans 10 s" \
+  "$S Shift S" "Capture d'une zone + annotations" "swappy : flèches, texte, cadres, puis enregistrer ou copier" \
+  "$S Alt 6" "Capture de la fenêtre active seulement" "" \
   "$S Favoris (étoile)" "Enregistrer l'écran" "démarrer / arrêter · ~/Videos/Recordings" \
   "$S Alt Z" "Démos vidéo de la config" "groupes, visite complète, options" \
+  "$S Alt Z → 🖼️ Diaporama" "Plusieurs photos → une vidéo" "durée, fondu / zoom / glissé, musique, format 🎬 · ~/Videos/Diaporamas" \
+  "$S Z → 🎥 Mode présentation" "Cacher les infos perso pour filmer" "titre de fenêtre, musique, 👤, IP/VPN, notifications · 🔴 REC dans la barre · clic sur 🎥 = sortir · aussi dans Super+Alt+Z" \
   "$S Alt Échap" "Arrêter la démo" "la config revient comme avant" \
-  "$S Alt F" "Flouter un passage de la vidéo" "1er appui : encadrer la zone (clic = tout l'écran) · 2e appui : fin" \
+  "$S Alt F" "🌫️ Flou" "pendant un enregistrement = début / fin d'un passage flouté · sinon menu : zone ou fenêtre floue EN DIRECT, ou flouter une vidéo déjà faite" \
+  "━━━━━━━━" "TEXTE ET CALCULS" "" \
+  "$S Alt T" "Menu Texte" "aussi dans le menu Bureau (clic molette sur la Cava)" \
+  "$S Shift T" "Lire le texte d'une zone (OCR)" "encadrer → texte copié, Ctrl+V pour coller" \
+  "$S Ctrl T" "Traduire la sélection" "surligner à la souris · français → anglais, le reste → français" \
+  "Super Z → 🍅 Pomodoro" "25/5, 50/10, 15/3 ou tes durées (ex. 40/8)" "🍅 18:42 dans la barre · clic = pause · clic droit = menu · aussi dans le menu du module SP" \
+  "$S Alt C" "Calculatrice et conversions" "« 20 € en $ », « 5 km en miles », « 25 % de 1840 » · résultat copié" \
+  "$S Alt C → 🧮 Carnet" "Carnet de calcul à variables" "loyer = 650 puis loyer * 12 · somme · moyenne · ans · ❓ Aide dans le carnet · carnets dans ~/Notes/Calculs" \
+  "━━━━━━━━" "ENTRETIEN DE LA CONFIG" "" \
+  "Santé → ⏪ Remonter le temps" "Remonter le temps" "photos de la config par date · restaurer un fichier ou tout · dans la page Santé ($S Shift D)" \
+  "Santé → 🛡️ Avant la MAJ Hyprland" "Photo complète avant une mise à jour" "config entière + paquets + version Hyprland · retour : Remonter le temps (page Santé) · on garde les 5 dernières" \
+  "$S Shift D" "🩺 Page Santé" "score + emoji, mises à jour, sauvegardes · répare ce qui est sans risque" \
   "━━━━━━━━" "TERMINAL ET NEOVIM" "" \
   "$S Alt K" "Shaders Kitty" "" \
   "$S Alt N" "Dashboards Neovim" "" \
   "$S Alt M" "Modules Neovim" "activer / désactiver" \
-  "$S Alt X" "Thème de la barre Neovim" "lualine" \
+  "$S Z → Neovim" "Thème de la barre Neovim (Lualine)" "carte 5 · plus de raccourci" \
   "Neovim : Ctrl F" "Chercher dans le fichier" "Entrée pour y aller" \
   "Neovim : Espace U" "Historique d'annulation" "undotree" \
   "Neovim : :w" "Enregistrer sans quitter" ":wq = enregistrer et quitter" \
 )
-# affichage avec Rofi (thème Cava si présent) : touche · action · détail
-T="$HOME/.config/hypr/rofi/themes/Cava-Verre-opaque.rasi"; O=(); [ -f "$T" ] && O=(-theme "$T")
-esc() { local x="${1//&/&amp;}"; x="${x//</&lt;}"; printf '%s' "${x//>/&gt;}"; }
-for ((i=0; i<${#L[@]}; i+=3)); do
-  k="${L[i]}"; a="${L[i+1]}"; d="${L[i+2]}"
-  if [[ "$k" == ━* ]]; then printf '<b>━━━━  %s  ━━━━</b>\n' "$(esc "$a")"; continue; fi
-  pad=$(( 34 - ${#k} )); [ $pad -lt 1 ] && pad=1
-  printf '<b>%s</b>%*s%s' "$(esc "$k")" $pad '' "$(esc "$a")"
-  [ -n "$d" ] && printf "  <span alpha='55%%'>· %s</span>" "$(esc "$d")"; echo
-done | rofi -dmenu -i -markup-rows -no-custom -p "Aide-mémoire" "${O[@]}" \
-  -theme-str 'window { width: 1100px; } mainbox { children: [ inputbar, message, listview ]; } textbox { text-color: #9a94b8; } listview { lines: 18; } element-icon { enabled: false; } entry { placeholder: "Tape pour filtrer (ex. flou, waybar)…"; }' \
-  -mesg "Super+H ou clic gauche sur HINT! · clic droit sur HINT! = chercher dans tous les raccourcis" >/dev/null
+# --liste → les lignes « touche⇥action⇥détail » (lues par la fenêtre AidePoste.py) · sans argument → la fenêtre (style HUD, 18/11)
+if [ "${1:-}" = --liste ]; then printf '%s\t%s\t%s\n' "${L[@]}"; exit 0; fi
+exec python3 "$HOME/.config/hypr/UserScripts/AidePoste.py"

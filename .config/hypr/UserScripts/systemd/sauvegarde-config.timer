@@ -1,0 +1,10 @@
+[Unit]
+Description=Photo de la config toutes les heures (seulement si quelque chose a changé)
+
+[Timer]
+OnStartupSec=5min
+OnUnitActiveSec=1h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -74,7 +74,7 @@ window#waybar.empty #window {
 #clock,
 #cpu,
 #disk,
-#idle_inhibitor,
+#idle_inhibitor, #custom-veille,
 #keyboard-state,
 #memory,
 #mode,
@@ -143,7 +143,7 @@ window#waybar.empty #window {
 
 /*-----Indicators----*/
 #custom-hypridle.notactive,
-#idle_inhibitor.activated {
+#idle_inhibitor.activated, #custom-veille.bloquee {
 	color: #39FF14;
     border-bottom: 8px solid rgba(0, 0, 0, 0.2);
 }

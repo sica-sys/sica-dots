@@ -31,9 +31,8 @@ if [[ -z "$animations_list" ]]; then
     exit 0
 fi
 
-# Ajout : « Bordure Cava » tout en haut de la liste (UserScripts/BordureMenu.sh)
-bordure_etat=$(grep -E '^bordure_cava=' "$HOME/.config/hypr/UserScripts/bureau.conf" 2>/dev/null | tail -1 | cut -d= -f2)
-animations_list=$(printf 'A  Bordure Cava : %s\n%s' "${bordure_etat:-off}" "$animations_list")
+animations_list=$(printf '%s\n%s%s' "❓  Comment ça marche ?" "${MENU_RETOUR:+↩️  Retour
+}" "$animations_list")
 
 # Rofi Menu
 "${XDG_CONFIG_HOME:-$HOME/.config}/hypr/scripts/RofiFocusedWallpaperLink.sh" >/dev/null 2>&1 || true
@@ -44,9 +43,11 @@ if [[ -z "$chosen_file" ]]; then
     exit 0
 fi
 
-if [[ "$chosen_file" == "A  Bordure Cava"* ]]; then
-    exec "$HOME/.config/hypr/UserScripts/BordureMenu.sh"
-fi
+choice="$chosen_file"
+case "$choice" in
+  "❓"*) setsid -f python3 "$HOME/.config/hypr/UserScripts/Guide.py" perso >/dev/null 2>&1; exit 0 ;;
+  "↩️"*) setsid -f bash -c "$MENU_RETOUR" >/dev/null 2>&1; exit 0 ;;
+esac
 
 full_path="$animations_dir/$chosen_file.$animation_ext"
 if [[ ! -f "$full_path" ]]; then

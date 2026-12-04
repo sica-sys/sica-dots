@@ -1,9 +1,9 @@
 local M = {}
 
 local defaults = {
-  ["which-key"] = true, ["vim-be-good"] = true, tips = true, store = true,
-  yanky = true, ["float-terminal"] = true, showkeys = false, neoscroll = false, ["snacks-notifier"] = true, ["snacks-scroll"] = false, ["snacks-indent"] = false, ["cellular-automaton"] = true, duck = true, bufferline = true, incline = true, ["snacks-rename"] = true, ["snacks-dim"] = true, ["snacks-input"] = true, oil = true, ["table-mode"] = true,
-  autopairs = true, colorizer = true, undotree = true, image = true, leetcode = false, recherche = true,
+  ["which-key"] = true, tips = true, store = true,
+  yanky = true, ["float-terminal"] = true, showkeys = false, neoscroll = false, ["snacks-notifier"] = true, ["snacks-scroll"] = false, ["snacks-indent"] = false, bufferline = true, incline = true, ["snacks-rename"] = true, ["snacks-dim"] = true, ["snacks-input"] = true, oil = true, ["table-mode"] = true,
+  autopairs = true, colorizer = true, undotree = true, image = true, leetcode = false, recherche = true, autocompletion = true,
 }
 
 local state = {}

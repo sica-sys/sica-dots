@@ -61,6 +61,11 @@ def status():
     try: cur = courant()
     except Exception:
         print(json.dumps({"text": "SP fermé", "class": "off", "tooltip": "Clic du milieu : ouvrir Super Productivity"})); return
+    try:
+        po = json.loads(subprocess.run(["python3", os.path.expanduser("~/.config/hypr/UserScripts/Pomodoro.py"), "etat"], capture_output=True, text=True, timeout=3).stdout or "{}")
+    except Exception: po = {}
+    if po.get("text"):
+        print(json.dumps({"text": po["text"], "class": "running", "tooltip": po.get("tooltip", "")})); return
     if cur:
         open(LAST, "w").write(cur["id"])
         est = f" / {court(cur.get('timeEstimate'))}" if cur.get("timeEstimate") else ""
@@ -89,10 +94,15 @@ def menu():
         est = f" / {court(t.get('timeEstimate'))}" if t.get("timeEstimate") else ""
         lignes.append(f"{'▶' if t['id'] == cid else '○'}  {t['title']}    {court(t.get('timeSpent'))}{est}")
     lignes.append("+  Nouvelle tâche…")
+    lignes.append("🍅  Pomodoro 25 min" + (f" sur « {cur['title'][:30]} »" if cur else " (choisis d'abord une tâche ▶)"))
+    lignes.append("🍅  Pomodoro… (autres durées, options)")
     r = subprocess.run(["rofi", "-theme", os.path.expanduser("~/.config/rofi/verre.rasi"), "-dmenu", "-i", "-p", "Tâches du jour", "-format", "i"],
                        input="\n".join(lignes), capture_output=True, text=True)
     if r.returncode != 0 or not r.stdout.strip(): return
     i = int(r.stdout.strip())
+    P = os.path.expanduser("~/.config/hypr/UserScripts/Pomodoro.py")
+    if i == len(taches) + 1: subprocess.Popen(["python3", P, "start", "25", "5", "15"], start_new_session=True); return
+    if i == len(taches) + 2: subprocess.Popen(["python3", P, "menu"], start_new_session=True); return
     if i == len(taches):
         titre = subprocess.run(["rofi", "-theme", os.path.expanduser("~/.config/rofi/verre.rasi"), "-dmenu", "-p", "Nouvelle tâche"], input="", capture_output=True, text=True).stdout.strip()
         if titre: api("POST", "/tasks", {"title": titre, "dueDay": dt.date.today().isoformat()}); notif(f"« {titre} » ajoutée à aujourd'hui")

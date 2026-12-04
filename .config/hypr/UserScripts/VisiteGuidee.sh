@@ -12,7 +12,7 @@ DIR="$(xdg-user-dir VIDEOS 2>/dev/null)"; [ -d "$DIR" ] || DIR="$HOME/Vidéos"; 
 OUT="$DIR/visite-config-$(date +%Y%m%d-%H%M%S).mp4"
 titre() { [ "$TITRES" = 1 ] && notify-send -a "Visite" -t 2200 "$1" "${2:-}"; }
 ferme() { pkill -x rofi 2>/dev/null; sleep 0.3; }
-ws()    { hyprctl dispatch workspace "$1" >/dev/null 2>&1; }
+ws()    { hyprctl dispatch "hl.dsp.focus({ workspace = $1 })" >/dev/null 2>&1; }   # syntaxe Lua
 lance() { setsid -f "$@" >/dev/null 2>&1; }
 fin()   { ferme; pkill -f "class visite-kitty" 2>/dev/null; pkill -f agenda_gui.py 2>/dev/null; pkill -f NowPlaying.py 2>/dev/null
           [ -n "$PLATINE" ] && pkill -f Platine.py; pkill -INT -x wf-recorder 2>/dev/null; true; }

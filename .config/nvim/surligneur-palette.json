@@ -1,0 +1,10 @@
+[
+  {"fg": "#1e1e2e", "nom": "important", "bold": true, "bg": "#f38ba8"},
+  {"fg": "#89b4fa", "nom": "définition", "bold": true},
+  {"fg": "#a6e3a1", "nom": "exemple", "underline": true},
+  {"fg": "#fab387", "nom": "attention", "bg": "#3b2a1a"},
+  {"fg": "#1e1e2e", "nom": "à retenir", "bg": "#f9e2af"},
+  {"nom": "question", "bg": "#89dceb", "fg": "#1e1e2e"},
+  {"nom": "idée", "bg": "#cba6f7", "fg": "#1e1e2e"},
+  {"nom": "erreur", "fg": "#f38ba8", "bold": true, "underline": true}
+]

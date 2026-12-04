@@ -419,8 +419,7 @@ bind(
 )
 bind("SUPER", "H", exec_cmd("$HOME/.config/hypr/scripts/KeyHints.sh"), { description = "aide / aide-mémoire" })
 bind("SUPER ALT", "R", exec_cmd("$HOME/.config/hypr/scripts/Refresh.sh"), { description = "actualiser la barre et les menus" })
-bind("SUPER ALT", "E", exec_cmd("$HOME/.config/hypr/scripts/RofiEmoji.sh"), { description = "menu des emojis" })
-bind("SUPER", "S", exec_cmd("$HOME/.config/hypr/scripts/RofiSearch.sh"), { description = "recherche web" })
+bind("SUPER ALT", "E", exec_cmd("$HOME/.config/hypr/scripts/RofiEmoji.sh"), { description = "menu des emojis" })bind("SUPER", "S", exec_cmd("$HOME/.config/hypr/scripts/RofiSearch.sh"), { description = "recherche web" })
 bind(
   "SUPER CTRL",
   "S",
@@ -629,7 +628,6 @@ bind(
 )
 bind("CTRL ALT", "L", exec_cmd("$HOME/.config/hypr/scripts/LockScreen.sh"), { description = "verrouiller l'écran" })
 bind("CTRL ALT", "P", exec_cmd("$HOME/.config/hypr/scripts/Wlogout.sh"), { description = "menu d'alimentation" })
-bind("CTRL ALT", "D", exec_cmd("$HOME/.config/hypr/scripts/Dock.sh"), { description = "afficher/masquer le dock" })
 bind("SUPER SHIFT", "N", exec_cmd("swaync-client -t -sw"), { description = "panneau de notifications" })
 bind(
   "SUPER SHIFT",
@@ -894,8 +892,8 @@ bind(
 bind(
   "ALT",
   "Print",
-  exec_cmd("$HOME/.config/hypr/scripts/ScreenShot.sh --active"),
-  { description = "capture de la fenêtre active" }
+  exec_cmd("$HOME/.config/hypr/scripts/GradiaShot.sh"),
+  { description = "capture avec Gradia (sélection puis édition)" }
 )
 bind(
   "SUPER SHIFT",
@@ -948,6 +946,7 @@ bind("SUPER ALT", "up", dispatch("swapwindow", "u"), { description = "échanger 
 bind("SUPER ALT", "down", dispatch("swapwindow", "d"), { description = "échanger la fenêtre vers le bas" })
 bind("SUPER", "G", dispatch("togglegroup", ""), { description = "activer/désactiver le groupe" })
 bind("SUPER", "Tab", dispatch("changegroupactive", "f"), { description = "groupe suivant" })
+bind("SUPER", "L", exec_cmd("$HOME/.config/hypr/scripts/QuickshellOverview.sh"), { description = "Quickshell Overview : grille de workspaces, glisser-déposer" })
 -- SUPER CTRL+Tab is Hyprview Toggle (not change active in group)
 bind("SUPER SHIFT", "Tab", dispatch("changegroupactive", "b"), { description = "groupe précédent" })
 bind("SUPER CTRL", "J", dispatch("moveintogroup", "l"), { description = "déplacer vers la gauche dans le groupe" })

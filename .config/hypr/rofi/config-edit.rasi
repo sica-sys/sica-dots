@@ -57,3 +57,9 @@ element-text {
 element { border: 2px; border-color: transparent; border-radius: 12px; }
 element selected.normal, element selected.active { background-color: rgba(198, 120, 221, 0.24); border-color: #c678dd; text-color: #ffffff; }
 element-text, element-icon { background-color: transparent; text-color: inherit; }
+
+
+/* ===== Liste verticale comme Super+Z (ajout) : une colonne, texte entier ===== */
+window { width: 820px; }
+listview { columns: 1; lines: 14; }
+element-text { margin: 4px 14px 4px 14px; }

@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# 🌧️ rain aux couleurs de la Cava : tape simplement « rain » dans n'importe quel terminal.
+# rain (ncurses) mélange 2 choses : du texte en couleur par défaut (blanc) ET des éléments en vert codé en dur (ex. éclaboussures).
+# On change donc la couleur par défaut (OSC 10) ET la case « vert » de la palette (OSC 4;2 et 4;10, comme pour cmatrix).
+SELF=$(readlink -f "$0"); REAL=
+for p in $(type -ap rain); do [ "$(readlink -f "$p")" != "$SELF" ] && { REAL=$p; break; }; done
+[ -z "$REAL" ] && { echo "rain n'est pas installé (/usr/local/bin/rain)"; exit 1; }
+HEX=$(python3 -c "import sys; sys.path.insert(0,'$HOME/.config/hypr/UserScripts'); import CouleurCava as c; print('%02x/%02x/%02x' % tuple(c.accent()))" 2>/dev/null)
+if [ -n "$HEX" ]; then
+  printf '\e]10;rgb:%s\a\e]4;2;rgb:%s\a\e]4;10;rgb:%s\a' "$HEX" "$HEX" "$HEX"
+fi
+exec "$REAL" "$@"

@@ -2,9 +2,7 @@
   "clock#heure": {
     "interval": 1,
     "format": " {:%H:%M:%S}",
-    "tooltip": false,
-    "on-click": "$HOME/.config/hypr/UserScripts/AgendaMeteo.sh mini",
-    "on-click-right": "$HOME/.config/hypr/UserScripts/AgendaMeteo.sh semaine"
+    "tooltip": false
   },
   "clock#date": {
     "interval": 60,

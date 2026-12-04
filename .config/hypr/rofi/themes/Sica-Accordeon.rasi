@@ -1,0 +1,3 @@
+/* 🚀 Accordéon (Sica, 01/12) : choisi avec Super+Ctrl+R, Super+D ouvre le lanceur en accordéon (UserScripts/Lanceur.py).
+   Les autres menus Rofi gardent le style Cava-Verre-opaque (ce fichier ne fait que le reprendre). */
+@import "~/.config/hypr/rofi/themes/Cava-Verre-opaque.rasi"

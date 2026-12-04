@@ -17,10 +17,13 @@ audio=()
 sink=$(pactl get-default-sink 2>/dev/null)
 [ -n "$sink" ] && audio=(--audio="${sink}.monitor")
 
-notify-send "🎥 Enregistrement" "▶️ Enregistrement démarré${audio:+ (avec le son)}" -t 2500
+fmt=$(cat "$HOME/.local/state/video-format.conf" 2>/dev/null); fmt="${fmt:-paysage}"
+notify-send "🎥 Enregistrement" "▶️ Enregistrement démarré${audio:+ (avec le son)} · format : $fmt" -t 2500
 
 wf-recorder "${audio[@]}" -f "$file"
 
 if [ -f "$file" ]; then
     notify-send "🎥 Enregistrement" "💾 Sauvegardé : $(basename "$file")" -t 3000
+    # format choisi avec Super+Shift+Favoris (vertical, carré, léger, GIF…) — paysage = rien à faire
+    F="$HOME/.config/hypr/UserScripts/FormatVideo.sh"; [ -x "$F" ] && "$F" convertir "$file"
 fi
