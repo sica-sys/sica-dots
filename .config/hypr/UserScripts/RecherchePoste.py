@@ -42,8 +42,13 @@ def chiffre(e):
 
 
 def ouvrir(u, prive=False):
-    if prive and subprocess.run(["which", "firefox"], capture_output=True).returncode == 0: lancer("firefox", "--private-window", u)
-    else: lancer("xdg-open", u)
+    """prive=True : JAMAIS en fenêtre normale (13/12, revue de sécurité) — Firefox ou Zen en navigation privée, sinon on refuse"""
+    if not prive: lancer("xdg-open", u); return
+    import shutil
+    if shutil.which("firefox"): lancer("firefox", "--private-window", u)
+    elif shutil.which("flatpak") and subprocess.run(["flatpak", "info", "app.zen_browser.zen"], capture_output=True).returncode == 0:
+        lancer("flatpak", "run", "app.zen_browser.zen", "--private-window", u)
+    else: lancer("notify-send", "-a", "Recherche", "🕶️ Pas de navigateur privé", "Aucun Firefox ni Zen trouvé : recherche privée annulée.")
 
 
 def lire_hist():
@@ -151,7 +156,8 @@ entry.ai-champ {{ background-color: alpha(#000000,0.3); border: 1px solid alpha(
         i, reste, _p = self.choix(); e, n, m, u = S[i]
         if "{}" not in u: ouvrir(u, prive); self.close(); return
         if not reste: ouvrir(re.sub(r"^(https?://[^/]+).*", r"\1", u), prive); self.close(); return
-        noter_hist(m, reste); ouvrir(u.replace("{}", urllib.parse.quote(reste, safe="")), prive); self.close()
+        if not prive: noter_hist(m, reste)                     # une recherche privée ne va pas dans l'historique
+        ouvrir(u.replace("{}", urllib.parse.quote(reste, safe="")), prive); self.close()
 
     # ── bas ──
     def remplir_bas(self):

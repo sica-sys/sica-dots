@@ -21,14 +21,17 @@ VUE=~/Sauvegarde-ouverte
 export BORG_RELOCATED_REPO_ACCESS_IS_OK=yes BORG_UNKNOWN_UNENCRYPTED_REPO_ACCESS_IS_OK=yes
 
 notif() { notify-send -a "Sauvegarde" -i drive-harddisk "$@"; }
-monte() { mountpoint -q "$M"; }
+DM=/dev/mapper/luks-${LUKS##*/}                            # le disque déverrouillé (nom donné par udisks)
+# 13/12 (revue de sécurité) : « monté » = monté ET c'est bien la partition chiffrée de MON SSD ;
+# un autre disque qui s'appellerait aussi « sauvegardes » ne reçoit jamais la sauvegarde
+monte() { mountpoint -q "$M" && [ "$(readlink -f "$(findmnt -no SOURCE "$M")")" = "$(readlink -f "$DM" 2>/dev/null)" ]; }
 
 branche() { [ -e "$LUKS" ]; }
 ouvrir_disque() {   # déverrouille et monte, en demandant le mot de passe dans une petite fenêtre
   monte && return 0
   branche || { notif "💾 SSD de sauvegarde absent" "Branche-le d'abord."; return 1; }
   kitty --title "Ouvrir le SSD de sauvegarde" -e bash -c "echo '🔐 Mot de passe du SSD de sauvegarde (celui de KeePass, Ctrl+Maj+V pour coller) :'; \
-    until udisksctl unlock -b $LUKS; do echo '↻ Pas le bon, réessaie.'; done; udisksctl mount -b /dev/disk/by-label/sauvegardes >/dev/null" 
+    until udisksctl unlock -b $LUKS; do echo '↻ Pas le bon, réessaie.'; done; udisksctl mount -b $DM >/dev/null" 
   monte
 }
 case "${1:-}" in
@@ -40,7 +43,7 @@ case "${1:-}" in
     exec thunar "$VUE" ;;
   ejecter)
     mountpoint -q "$VUE" && borg umount "$VUE"; rmdir "$VUE" 2>/dev/null
-    if monte; then udisksctl unmount -b /dev/disk/by-label/sauvegardes >/dev/null || { notif "⏏ SSD occupé" "Ferme ce qui l'utilise puis réessaie."; exit 1; }; fi
+    if monte; then udisksctl unmount -b $DM >/dev/null || { notif "⏏ SSD occupé" "Ferme ce qui l'utilise puis réessaie."; exit 1; }; fi
     branche && udisksctl lock -b "$LUKS" >/dev/null 2>&1; udisksctl power-off -b "$LUKS" >/dev/null 2>&1
     notif "⏏ SSD éjecté" "Tu peux le débrancher."; exit 0 ;;
   guetter)   # tourne en service : regarde toutes les 5 s si le SSD vient d'être branché
