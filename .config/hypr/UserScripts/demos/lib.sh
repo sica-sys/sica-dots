@@ -5,11 +5,19 @@ H="$HOME/.config/hypr"; U="$H/UserScripts"; S="$H/scripts"; D="$U/demos"
 RUN="${XDG_RUNTIME_DIR:-/tmp}/demo"; mkdir -p "$RUN"
 OPT="$HOME/.local/state/demos-options.conf"; mkdir -p "${OPT%/*}"   # hors de ~/.config/hypr (sinon rechargement auto)
 opt()   { local v; v=$(grep -E "^$1=" "$OPT" 2>/dev/null | tail -1 | cut -d= -f2); echo "${v:-$2}"; }
-titre() { [ "$(opt titres oui)" = oui ] || return 0      # titre "Grand titre" "sous-titre" [durée]
-          setsid -f python3 "$D/DemoTitre.py" "$1" "${2:-}" "${3:-2.5}" >/dev/null 2>&1; }
+titre() { [ "$(opt titres oui)" = oui ] || return 0      # titre "Grand titre" "sous-titre" [durée] · ton texte/style du Studio (Titres des démos) passe devant
+          setsid -f python3 "$D/DemoTitre.py" "$1" "${2:-}" "${3:-2.5}" --clip "${CLIP_ID:-}" >/dev/null 2>&1; }
+titres_ajoutes() { [ "$(opt titres oui)" = oui ] || return 0; python3 "$D/DemoTitre.py" --ajouts "${CLIP_ID:-}" >/dev/null 2>&1; true; }   # tes titres en plus, au début du clip
+# pause (Super+Maj+*, DemoPause.sh) : chaque « sleep » des clips attend tant que la démo est en pause (le temps de pause ne compte pas)
+sleep() { local n t=0; n=$(awk -v d="${1:-1}" 'BEGIN{printf "%d", d*10}')
+          while [ "$t" -lt "$n" ]; do command sleep 0.1; [ -e "$RUN/pause" ] || t=$((t+1)); done; }
 ferme() { pkill -x rofi 2>/dev/null; sleep 0.3; }
 lance() { setsid -f "$@" >/dev/null 2>&1; }
-ws()    { hyprctl dispatch "hl.dsp.focus({ workspace = $1 })" >/dev/null 2>&1; sleep 0.4; }
+ws()    { local id="$1"                          # pendant les clips : 1, 8 et 9 deviennent des bureaux vides (WS_DEMO, +1, +2), tes fenêtres restent ailleurs
+          if [ -n "${WS_DEMO:-}" ]; then case "$id" in 1) id=$WS_DEMO ;; 8) id=$((WS_DEMO+1)) ;; 9) id=$((WS_DEMO+2)) ;; esac; fi
+          hyprctl dispatch "hl.dsp.focus({ workspace = $id })" >/dev/null 2>&1; sleep 0.4; }
+ws_libre() { local occ n; occ=$(hyprctl -j workspaces | jq -r '.[] | select(.windows > 0) | .id')   # 1er bloc de 3 bureaux vides à partir de 11
+          for n in $(seq 11 3 60); do echo "$occ" | grep -qxE "$n|$((n+1))|$((n+2))" || { echo "$n"; return; }; done; echo 11; }
 # kitty de démo (classe demo-NOM, fermé tout seul à la fin) : kit NOM [commande…]
 KB="$HOME/.local/kitty.app/bin/kitty"; [ -x "$KB" ] || KB=kitty          # ton Kitty 0.49 (shaders), pas l'ancien
 kit()   { local c="$1"; shift

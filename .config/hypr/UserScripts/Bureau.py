@@ -15,6 +15,7 @@ ME = f"python3 {os.path.abspath(__file__)} --montrer"      # « ↩️ Retour »
 
 RUBRIQUES = [  # id, icône, nom, raccourci
     ("accueil", "🏠", "Accueil", ""),
+    ("barres", "🧭", "Barres et bureau", ""),
     ("perso", "🎨", "Personnalisation", ""),
     ("musique", "🎵", "Musique et séries", ""),
     ("outils", "🧰", "Outils", ""),
@@ -22,7 +23,6 @@ RUBRIQUES = [  # id, icône, nom, raccourci
     ("agenda", "📅", "Agenda, notes, météo", ""),
     ("pro", "💼", "Pro", ""),
     ("video", "🎬", "Vidéo", "Super+Alt+Z"),
-    ("barres", "🧭", "Barres et bureau", ""),
     ("sante", "🩺", "Santé et sauvegardes", "Super+Shift+D"),
 ]
 PAR_DEFAUT = ["resume", "revisions", "atelier", "devops", "notes", "carrousel", "albums"]   # avant d'avoir des habitudes
@@ -276,9 +276,9 @@ def main():
     gi.require_version("GdkPixbuf", "2.0")
     from gi.repository import GdkPixbuf, Gio
     ICO = os.path.join(HERE, "icones")
-    ICONES_DEMOS = {"KooL Dots, natif": "linux-containers.png", "Système": "gnome-terminal.png", "Ma déco": "demos/deco.svg", "Musique": "demos/musique.svg",
-                    "Productivité": "super-productivity.svg", "Teaser": "claude-code-mono.png", "Vidéo": "demos/video.svg", "Mes outils": "netoyyage.svg",
-                    "IA locale": "bot.svg", "Cyber": "aws-amazon-detective-64.svg"}
+    ICONES_DEMOS = {"KooL Dots, natif": "demos/kool.svg", "Système": "demos/systeme.svg", "Ma déco": "demos/deco.svg", "Musique": "demos/musique.svg",   # 10/12 : icônes maison, plus de logos
+                    "Productivité": "demos/productivite.svg", "Teaser": "demos/teaser.svg", "Vidéo": "demos/video.svg", "Mes outils": "demos/outils.svg",
+                    "IA locale": "demos/ia.svg", "Cyber": "demos/cyber.svg"}
     ICONES_TUILES = {"series": "cinema.svg", "certifs": "azure-app-service-certificates.svg"}
     _cache_pix = {}
     def pix(nom, larg, haut=None):

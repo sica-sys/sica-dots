@@ -1,11 +1,11 @@
 configuration { show-icons: true; }
 * { font: "JetBrainsMono Nerd Font 13"; text-color: #ece6ff; background-color: transparent; }
 /* Cava-Sidebar-v2 : panneau arrondi à gauche, champ en pilule, grande icône de l'élément choisi (d'après « sidebar-v2 ») */
-window { location: west; anchor: west; height: 100%; width: 560px; padding: 26px; border: 2px 2px 2px 0px; border-color: #7d8ec6;
+window { location: west; anchor: west; height: 100%; width: 560px; padding: 26px; border: 2px 2px 2px 0px; border-color: #39bac6;
          border-radius: 0px 34px 34px 0px; background-color: rgba(14, 12, 24, 0.90); }
 mainbox { spacing: 18px; children: [ inputbar, message, listview, icon-current-entry, textbox-current-entry ]; }
 inputbar { spacing: 0px; children: [ prompt, entry, textbox-end ]; }
-prompt { padding: 12px 16px; border-radius: 22px 0px 0px 22px; background-color: #7d8ec6; text-color: #0b0f18; vertical-align: 0.5; }
+prompt { padding: 12px 16px; border-radius: 22px 0px 0px 22px; background-color: #39bac6; text-color: #0b0f18; vertical-align: 0.5; }
 entry { padding: 12px 14px; background-color: rgba(255, 255, 255, 0.10); placeholder: "Rechercher…"; placeholder-color: #8a85a8; vertical-align: 0.5; }
 textbox-end { expand: false; str: " "; width: 22px; border-radius: 0px 22px 22px 0px; background-color: rgba(255, 255, 255, 0.10); }
 message { padding: 8px 12px; border-radius: 12px; background-color: rgba(255, 255, 255, 0.06); }
@@ -14,9 +14,9 @@ listview { columns: 4; lines: 6; flow: horizontal; dynamic: false; scrollbar: fa
 element { padding: 10px; border-radius: 16px; spacing: 6px; orientation: vertical; children: [ element-icon, element-text ]; }
 element-icon { size: 48px; horizontal-align: 0.5; }
 element-text { horizontal-align: 0.5; vertical-align: 0.5; }
-element selected.normal, element selected.active, element selected.urgent { background-color: #7d8ec6; background-image: linear-gradient(to right, #7d8ec6, #7d8ec6); }
+element selected.normal, element selected.active, element selected.urgent { background-color: #39bac6; background-image: linear-gradient(to right, #39bac6, #39bac6); }
 element-text selected { text-color: #0b0f18; }
-element normal.active, element alternate.active { text-color: #7d8ec6; }
+element normal.active, element alternate.active { text-color: #39bac6; }
 icon-current-entry { size: 140px; expand: false; horizontal-align: 0.5; }
-textbox-current-entry { padding: 12px; border-radius: 16px; background-color: #7d8ec6; text-color: #0b0f18; placeholder: " "; horizontal-align: 0.5; }
+textbox-current-entry { padding: 12px; border-radius: 16px; background-color: #39bac6; text-color: #0b0f18; placeholder: " "; horizontal-align: 0.5; }
 error-message { padding: 14px; border-radius: 16px; border: 2px solid; border-color: #f0997b; }

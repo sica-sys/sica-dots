@@ -4,6 +4,8 @@
    Batteries.py court      → « 54 % · 80 % » (pour les menus)
    Batteries.py resume     → « Batteries 54 % + 80 % · sur batterie, environ 3 h 40 » (pour Ma journée ; « ⚠️ » sous 20 % sur batterie)
    Batteries.py texte      → tout le détail (terminal)       Batteries.py mesurer → mémorise la santé du jour (1 mesure par jour)
+   Batteries.py journal    → (minuteur, chaque minute) sur batterie seulement : note les watts et les 3 programmes les plus gourmands
+   13/12 : partie « Qui consomme ? » (processeur par programme, ≈ watts sur batterie), « Dernière fois sur batterie » et verdict batterie / usage.
    Tout est lu dans /sys/class/power_supply/ (rien n'est installé, rien n'est envoyé). Une valeur que le système ne donne pas n'est pas affichée."""
 import os, sys, json, glob, subprocess, datetime as dt
 
@@ -144,6 +146,77 @@ def evolution(d, hist, aujourdhui=None):
     return ("Depuis le %s · " % dt.date.fromisoformat(j).strftime("%d/%m") + " · ".join(bouts)) if bouts else ""
 
 
+# ── 13/12 : qui consomme ? ──
+CONSO = os.path.expanduser("~/.local/share/batteries/conso.jsonl")
+NOMS_PROG = {"tauonmb": "Tauon (musique)", "Hyprland": "Hyprland (effets du bureau)", "waybar": "Waybar", "cava": "Cava",
+             "zen": "Zen (navigateur)", "firefox": "Firefox", "Isolated Web Co": "Firefox (onglets)", "Isolate": "Firefox (onglets)",
+             "claude": "Claude Code", "nordvpnd": "NordVPN", "ollama": "IA locale (Ollama)", "kitty": "Kitty", "pipewire": "Son (PipeWire)",
+             "Web Content": "Firefox (onglets)", "bitwarden": "Bitwarden", "python3": "Scripts perso (Python)", "swaync": "Notifications"}
+
+
+def instant_cpu():
+    """{nom du programme: temps processeur cumulé (tics)} pour tous les processus"""
+    out = {}
+    for d in glob.glob("/proc/[0-9]*/stat"):
+        try:
+            t = open(d).read(); nom = t[t.index("(") + 1:t.rindex(")")]; f = t[t.rindex(")") + 2:].split()
+            out[nom] = out.get(nom, 0) + int(f[11]) + int(f[12])
+        except Exception: pass
+    return out
+
+
+def gourmands(avant, apres, secondes, n=6):
+    """[(nom lisible, % d'un cœur)] entre deux instantanés, du plus gourmand au moins gourmand"""
+    hz = os.sysconf("SC_CLK_TCK"); L = {}
+    for k, v in apres.items():
+        d = v - avant.get(k, v)
+        if d > 0:
+            nm = NOMS_PROG.get(k, NOMS_PROG.get(k.split("-")[0], k)); L[nm] = L.get(nm, 0) + 100 * d / hz / max(secondes, 0.1)
+    return sorted(L.items(), key=lambda x: -x[1])[:n]
+
+
+def journal_minute():
+    """lancé chaque minute : sur batterie seulement, note watts + % + 3 plus gourmands (mesure sur 3 s)"""
+    import time
+    d = lire_tout()
+    if d["mode"] != "batterie" or not d["watts"]: return
+    a = instant_cpu(); time.sleep(3); g = gourmands(a, instant_cpu(), 3, 3)
+    os.makedirs(os.path.dirname(CONSO), exist_ok=True)
+    with open(CONSO, "a") as f:
+        f.write(json.dumps({"t": int(time.time()), "w": round(d["watts"], 2), "pct": round(d["pct"] or 0, 1),
+                            "top": [[x, round(y)] for x, y in g]}, ensure_ascii=False) + "\n")
+    try:
+        L = open(CONSO).read().splitlines()
+        if len(L) > 20000: open(CONSO, "w").write("\n".join(L[-15000:]) + "\n")
+    except OSError: pass
+
+
+def derniere_seance():
+    """résumé de la dernière période sur batterie (mesures à moins de 5 min d'écart) ou None"""
+    try: L = [json.loads(l) for l in open(CONSO) if l.strip()]
+    except Exception: return None
+    if not L: return None
+    s = [L[-1]]
+    for x in reversed(L[:-1]):
+        if s[0]["t"] - x["t"] > 300: break
+        s.insert(0, x)
+    moy = sum(x["w"] for x in s) / len(s); cpt = {}
+    for x in s:
+        for nm, c in x["top"]: cpt[nm] = cpt.get(nm, 0) + c
+    top = sorted(cpt.items(), key=lambda x: -x[1])[:3]
+    return {"debut": s[0]["t"], "minutes": max(1, (s[-1]["t"] - s[0]["t"]) // 60 + 1), "moy": moy,
+            "de": s[0]["pct"], "a": s[-1]["pct"], "top": [(nm, c / len(s)) for nm, c in top]}
+
+
+def verdict(d):
+    us = [b["usure"] for b in d["bats"] if b["usure"]]
+    if not us: return ""
+    m = min(us)
+    if m >= 80: return "✅ Tes batteries vont bien (santé %d %% au plus bas) : si elles se vident vite, c'est ce qui tourne qui consomme, pas les batteries." % round(m)
+    if m >= 60: return "🟠 Une batterie s'use (santé %d %%) : elle tient moins longtemps, mais la consommation compte aussi." % round(m)
+    return "🔴 Une batterie est très usée (santé %d %%) : c'est sans doute elle le problème." % round(m)
+
+
 # ───────────── fenêtre ─────────────
 def fenetre():
     import gi
@@ -175,7 +248,7 @@ def fenetre():
         for x in n: w.get_style_context().add_class(x)
         return w
 
-    win = Gtk.Window(title="Batteries"); win.set_default_size(900, 560)
+    win = Gtk.Window(title="Batteries"); win.set_default_size(900, 720)
     v = win.get_screen().get_rgba_visual()
     if v: win.set_visual(v)
     win.connect("destroy", Gtk.main_quit)
@@ -186,9 +259,15 @@ def fenetre():
     cartes = Gtk.Box(spacing=16, homogeneous=True); corps.pack_start(cartes, False, False, 0)
     total = cls(Gtk.Label(label="", xalign=0), "total"); total.set_line_wrap(True); corps.pack_start(total, False, False, 0)
     hist = cls(Gtk.Label(label="", xalign=0), "muted"); hist.set_line_wrap(True); corps.pack_start(hist, False, False, 0)
+    verd = cls(Gtk.Label(label="", xalign=0), "total"); verd.set_line_wrap(True); corps.pack_start(verd, False, False, 0)
+    corps.pack_start(cls(Gtk.Label(label="⚡  Qui consomme ? (processeur, mesuré toutes les 5 s)", xalign=0), "gros"), False, False, 0)
+    conso = Gtk.Box(orientation=V, spacing=4); corps.pack_start(conso, False, False, 0)
+    seance = cls(Gtk.Label(label="", xalign=0), "muted"); seance.set_line_wrap(True); corps.pack_start(seance, False, False, 0)
     bas = Gtk.Box(spacing=8); corps.pack_start(bas, False, False, 0)
     info = cls(Gtk.Label(label="", xalign=0), "muted"); info.set_line_wrap(True); corps.pack_start(info, False, False, 0)
     win.add(corps)
+
+    etat_cpu = {}
 
     def dessiner(*_):
         d = lire_tout()
@@ -205,7 +284,29 @@ def fenetre():
             for l in lignes_detail(b): c.pack_start(Gtk.Label(label=l, xalign=0), False, False, 0)
             cartes.pack_start(c, True, True, 0)
         total.set_text("Au total · %d %% · %s" % (round(d["pct"]), etat_phrase(d)))
-        hist.set_text(evolution(d, charger_hist()))
+        hist.set_text(evolution(d, charger_hist())); verd.set_text(verdict(d))
+        import time as _t
+        maintenant = (_t.monotonic(), instant_cpu()); avant = etat_cpu.get("a"); etat_cpu["a"] = maintenant
+        for c in conso.get_children(): conso.remove(c)
+        if avant:
+            g = gourmands(avant[1], maintenant[1], maintenant[0] - avant[0]); tot = sum(x for _n, x in g) or 1
+            for nm, pc in g:
+                r = Gtk.Box(spacing=10); l = Gtk.Label(label=nm, xalign=0); l.set_size_request(260, -1); r.pack_start(l, False, False, 0)
+                br = Gtk.ProgressBar(); br.set_fraction(min(1, pc / 100)); br.set_valign(Gtk.Align.CENTER)
+                if pc >= 40: br.get_style_context().add_class("bas")
+                r.pack_start(br, True, True, 0)
+                txt = "%d %% d'un cœur" % round(pc)
+                if d["mode"] == "batterie" and d["watts"]: txt += " · ≈ %.1f W" % (max(0, d["watts"] - 4) * pc / tot)
+                r.pack_start(cls(Gtk.Label(label=txt), "muted"), False, False, 0); conso.pack_start(r, False, False, 0)
+        else: conso.pack_start(cls(Gtk.Label(label="mesure en cours… (5 s)", xalign=0), "muted"), False, False, 0)
+        conso.show_all()
+        se = derniere_seance()
+        if se:
+            ent = sum(b["full"] for b in d["bats"] if b["full"])
+            seance.set_text("🔋 Dernière fois sur batterie (%s, %d min) : %.0f → %.0f %% · moyenne %.1f W · à ce rythme, batteries pleines ≈ %s · plus gourmands : %s" % (
+                dt.datetime.fromtimestamp(se["debut"]).strftime("%d/%m %H:%M"), se["minutes"], se["de"], se["a"], se["moy"],
+                duree(ent / se["moy"]) if se["moy"] > 0.5 and ent else "?", ", ".join("%s %d %%" % (n, c) for n, c in se["top"])))
+        else: seance.set_text("🔋 Pas encore de mesure sur batterie : débranche le chargeur, la consommation sera notée chaque minute.")
         cartes.show_all(); return True
 
     def memoriser(*_):
@@ -230,6 +331,7 @@ def main(argv):
     if a == "resume": print(resume(lire_tout())); return 0
     if a == "texte": print(texte(lire_tout())); return 0
     if a == "mesurer": mesurer(lire_tout()); print("Santé du jour mémorisée"); return 0
+    if a == "journal": journal_minute(); return 0
     if a in ("-h", "--help"): print(__doc__); return 0
     if deja_ouvert(): return 0
     fenetre(); return 0

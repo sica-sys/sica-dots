@@ -8,7 +8,7 @@ clip() {
   titre "🎵 Musique · 🛠️ Outils · 📅 Agenda" "chaque sous-menu s'ouvre en liste verticale" 2.2; sleep 1
   vu 4 "$U/BureauMenu.sh" musique
   vu 4 "$U/BureauMenu.sh" outils
-  vu 4 "$U/BureauMenu.sh" video
+  lance "$U/BureauMenu.sh" video; sleep 4; ferme_py Bureau.py
   titre "🎨 Personnalisation" "tout ce qui change le look" 2; sleep 1
   vu 4 "$U/BureauMenu.sh" perso
 }

@@ -70,7 +70,18 @@ def batterie():
 
 
 def disque(): u = shutil.disk_usage("/"); return round(100 * u.used / u.total)
-def profil(): return {"performance": "🚀 performance", "balanced": "⚡ équilibré", "power-saver": "🍃 économie"}.get(sh(["powerprofilesctl", "get"]), "")
+def profil():
+    """13/12 : profil d'énergie de Pop!_OS (system76-power) : battery | balanced | performance"""
+    o = sh(["system76-power", "profile"]); m = re.search(r"Power Profile: (\w+)", o)
+    return {"Battery": "battery", "Balanced": "balanced", "Performance": "performance"}.get(m.group(1), "") if m else ""
+
+
+def energie():
+    """13/12 : {heures, watts, pct, sante, mode} via Batteries.py"""
+    try:
+        import Batteries as B; d = B.lire_tout(); us = [b["usure"] for b in d["bats"] if b["usure"]]
+        return {"h": d["heures"], "w": d["watts"], "pct": d["pct"], "sante": min(us) if us else None, "mode": d["mode"]}
+    except Exception: return None
 
 
 # ───────────── son, lumière, musique ─────────────
@@ -112,6 +123,7 @@ def pochette_de(art, url):
 
 # ───────────── boutons rapides ─────────────
 def wifi():
+    if any(l.endswith(":802-3-ethernet") for l in sh(["nmcli", "-t", "-f", "NAME,TYPE", "con", "show", "--active"]).splitlines()): return True, "câble"   # 13/12
     s = next((l.rsplit(":", 1)[0] for l in sh(["nmcli", "-t", "-f", "NAME,TYPE", "con", "show", "--active"]).splitlines() if l.endswith(":802-11-wireless")), "")
     return bool(s), s or "pas connecté"
 
@@ -236,6 +248,14 @@ button.tuile label.nom { font-size: 11px; }
 button.tuile.on label.etat { color: #ecedf2; }
 button.ctrl { border-radius: 10px; }
 scrolledwindow, viewport { background-color: transparent; }
+button.tuile.alerte { border-color: #ffc857; background-color: alpha(#ffc857, 0.12); } button.tuile.alerte label.etat { color: #ffc857; }
+label.num { color: #5b6070; font-size: 9.5px; font-family: "JetBrains Mono", monospace; }
+.en-gros { font-size: 26px; font-weight: 800; color: #5cff9d; font-family: "JetBrains Mono", monospace; }
+.en-gros.bas { color: #ffc857; }
+.gourmand { color: #ffc857; font-size: 11px; border: 1px solid alpha(#ffc857, 0.3); background-color: alpha(#ffc857, 0.08); border-radius: 8px; padding: 3px 8px; }
+button.prof { border-radius: 999px; padding: 1px 6px; } button.prof label { font-size: 11px; }
+button.prof.on { border-color: #c678dd; background-color: alpha(#c678dd, 0.18); }
+.curseur-actif { border-left: 2px solid #c678dd; }
 """
 
 
@@ -265,7 +285,6 @@ def panneau():
     deroulant.souder(w)          # menu soudé à la barre (02/12)
     p = Gtk.CssProvider(); p.load_from_data(css)
     Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), p, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
-    w.connect("key-press-event", lambda _w, e: (Gtk.main_quit(), True)[1] if e.keyval == Gdk.KEY_Escape else False)
     V = Gtk.Orientation.VERTICAL
 
     def cls(x, *c):
@@ -285,12 +304,13 @@ def panneau():
     zb.pack_start(bt, False, False, 0); zb.pack_start(bx, False, False, 0)
     fond = cls(Gtk.Box(orientation=V, spacing=10), "fond")
     sc = Gtk.ScrolledWindow(); sc.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC); sc.add(fond); racine.pack_start(sc, True, True, 0)
-    racine.pack_end(SS.pied("Échap = fermer"), False, False, 0)
-    fil = SS.fil("PANNEAU › ACCUEIL", "PANNEAU"); fil.set_margin_top(10); fond.pack_start(fil, False, False, 0)
+    racine.pack_end(SS.pied("1…9 Tab ←→ B"), False, False, 0)
+    fil = Gtk.Box(); fil.set_margin_top(6); fond.pack_start(fil, False, False, 0)   # 13/12 : fil d'Ariane retiré (place pour ⚡ Énergie)
 
     # ── heure + météo (carte) ──
     ch = SS.carte(); fond.pack_start(ch, False, False, 0)
-    lh = L("", "heure"); ld = L("", "date"); ld.set_line_wrap(True); ch.pack_start(lh, False, False, 0); ch.pack_start(ld, False, False, 0)
+    hl = Gtk.Box(spacing=12); ch.pack_start(hl, False, False, 0)   # 13/12 : heure et date sur une ligne
+    lh = L("", "heure"); ld = L("", "date"); ld.set_line_wrap(True); ld.set_valign(Gtk.Align.CENTER); hl.pack_start(lh, False, False, 0); hl.pack_start(ld, True, True, 0)
 
     def meteo():
         try:
@@ -313,9 +333,10 @@ def panneau():
         b = cls(Gtk.Button(), "tuile"); bb = Gtk.Box(spacing=6); col = Gtk.Box(orientation=V, spacing=0)
         a = L(ic, "ic"); n = L(nom, "nom"); e = L("", "etat"); n.set_line_wrap(True); n.set_max_width_chars(9); e.set_ellipsize(3)   # 2 lignes plutôt que « Ne pas dér… »
         bb.pack_start(a, False, False, 0); bb.pack_start(col, True, True, 0); col.pack_start(n, False, False, 0); col.pack_start(e, False, False, 0)
-        b.add(bb); b.set_tooltip_text(info or nom)
+        nu = L(str(len(tuiles) + 1), "num"); nu.set_valign(Gtk.Align.START); bb.pack_end(nu, False, False, 0)   # 13/12 : touche 1…9
+        b.add(bb); b.set_tooltip_text((info or nom) + f"\nTouche {len(tuiles) + 1}")
         b.connect("button-press-event", lambda _b, ev: ((clic_droit or clic)() if ev.button == 3 else clic(), GLib.timeout_add(700, maj_tuiles))[1] and False)
-        tuiles[cle] = (b, e); return b
+        tuiles[cle] = (b, e); b.clic = clic; return b
 
     def mod(m, k="on-click"):
         try:
@@ -344,7 +365,7 @@ def panneau():
         try: r["bt"] = bluetooth()
         except Exception: r["bt"] = (False, "")
         d = ne_pas_deranger(); r["dnd"] = (d, "oui" if d else "non")
-        v = veille_bloquee(); r["veille"] = (v, "oui" if v else "non")
+        v = veille_bloquee(); r["veille"] = (v, "batterie ↓" if v else "non")
         r["nuit"] = lumiere_nuit(); r["dictee"] = dictee()
         r["theme"] = (False, "clair / sombre"); r["pipette"] = (False, "couleur"); r["rec"] = (False, "écran")
         return r
@@ -354,7 +375,8 @@ def panneau():
             if k not in tuiles: continue
             b, e = tuiles[k]; e.set_text(txt or "")
             if k == "wifi": etat_statut["wifi"] = txt or ""; maj_statut()
-            ctx = b.get_style_context(); (ctx.add_class if on else ctx.remove_class)("on")
+            ctx = b.get_style_context(); al = k == "veille" and on   # 13/12 : veille bloquée = orange (l'écran et le PC ne dorment plus)
+            (ctx.add_class if on and not al else ctx.remove_class)("on"); (ctx.add_class if al else ctx.remove_class)("alerte")
         return False
 
     def maj_tuiles():
@@ -362,7 +384,7 @@ def panneau():
 
     # ── curseurs ──
     curs = SS.carte(spacing=6); fond.pack_start(curs, False, False, 0)
-    echelles = {}
+    echelles = {}; lignes_curs = []
 
     def carres(z, cr, pct, n=20, bouton=True):
         """01/12 : curseur arrondi (piste + partie remplie couleur Cava + petit rond) au lieu des petits carrés"""
@@ -398,7 +420,7 @@ def panneau():
         z.connect("motion-notify-event", glisse)
         z.connect("button-release-event", lambda *_: (etat.update(glisse=False), False)[1])
         z.connect("scroll-event", lambda z, ev: (poser(etat["pct"] + (5 if ev.direction == Gdk.ScrollDirection.UP else -5)), True)[1])
-        echelles[cle] = (z, poser, etat)
+        echelles[cle] = (z, poser, etat); r.cle = cle; lignes_curs.append(r)
 
     curseur("son", "🔊", lambda p: mettre_volume("@DEFAULT_AUDIO_SINK@", p))
     curseur("micro", "🎙", lambda p: mettre_volume("@DEFAULT_AUDIO_SOURCE@", p))
@@ -413,7 +435,7 @@ def panneau():
     cmus = SS.carte(spacing=6); fond.pack_start(cmus, False, False, 0)
     lmus = L("EN LECTURE", "section"); cmus.pack_start(lmus, False, False, 0)
     mus = Gtk.Box(spacing=10); cmus.pack_start(mus, False, False, 0)
-    pochette = Gtk.Image(); pochette.set_size_request(62, 62); pochette.set_valign(Gtk.Align.CENTER); mus.pack_start(pochette, False, False, 0)
+    pochette = Gtk.Image(); pochette.set_size_request(48, 48); pochette.set_valign(Gtk.Align.CENTER); mus.pack_start(pochette, False, False, 0)
     mb = Gtk.Box(orientation=V, spacing=3); mus.pack_start(mb, True, True, 0)
     mt = L("", "titre-musique"); ma = L("", "petit"); mt.set_ellipsize(3); ma.set_ellipsize(3)
     mb.pack_start(mt, False, False, 0); mb.pack_start(ma, False, False, 0)
@@ -439,9 +461,46 @@ def panneau():
         if m["art"] != etat_art["url"]:
             etat_art["url"] = m["art"]
             try:
-                if m["art"]: pochette.set_from_pixbuf(GdkPixbuf.Pixbuf.new_from_file_at_scale(m["art"], 62, 62, True))
+                if m["art"]: pochette.set_from_pixbuf(GdkPixbuf.Pixbuf.new_from_file_at_scale(m["art"], 48, 48, True))
                 else: pochette.set_from_icon_name("audio-x-generic", Gtk.IconSize.DIALOG)
             except Exception: pochette.set_from_icon_name("audio-x-generic", Gtk.IconSize.DIALOG)
+
+    # ── ⚡ énergie (13/12, maquette https://claude.ai/artifact/1aZxwP5sqvmMbWaGtTyfxK) ──
+    cen = SS.carte(spacing=6); fond.pack_start(cen, False, False, 0)
+    te = Gtk.Box(); cen.pack_start(te, False, False, 0)
+    te.pack_start(L("⚡ ÉNERGIE", "section"), True, True, 0); te.pack_end(L("B = détail", "petit", x=1), False, False, 0)
+    eb = Gtk.EventBox(); ebx = Gtk.Box(spacing=12); eb.add(ebx); cen.pack_start(eb, False, False, 0)
+    eb.set_tooltip_text("Clic ou B : fenêtre Batteries (qui consomme, usure)")
+    eb.connect("button-press-event", lambda *_: (lancer(f"python3 {HERE}/Batteries.py"), Gtk.main_quit()))
+    en_h = L("—", "en-gros"); ebx.pack_start(en_h, False, False, 0)
+    en_t = L("", "petit"); en_t.set_line_wrap(True); ebx.pack_start(en_t, True, True, 0)
+    en_g = L("", "gourmand"); en_g.set_ellipsize(3); cen.pack_start(en_g, False, False, 0)
+    pr = Gtk.Box(spacing=6, homogeneous=True); cen.pack_start(pr, False, False, 0); bprof = {}
+    for k, t in (("battery", "🍃 Économie"), ("balanced", "⚖ Équilibré"), ("performance", "🚀 Perf.")):
+        b = cls(Gtk.Button(label=t), "prof"); b.set_can_focus(False)
+        b.connect("clicked", lambda _b, k=k: (subprocess.Popen(["system76-power", "profile", k]), GLib.timeout_add(800, maj_lent)))
+        pr.pack_start(b, True, True, 0); bprof[k] = b
+    cpu_snap = {}
+
+    def lire_energie():
+        """hors interface : énergie + le programme le plus gourmand (écart avec la mesure précédente)"""
+        try:
+            import Batteries as B, time as _t
+            now = (_t.monotonic(), B.instant_cpu()); av = cpu_snap.get("a"); cpu_snap["a"] = now
+            g = B.gourmands(av[1], now[1], now[0] - av[0], 1) if av else []
+        except Exception: g = []
+        GLib.idle_add(montrer_energie, energie(), g)
+
+    def montrer_energie(e, g):
+        if not e: cen.hide(); return False
+        h = e["h"]; hh = f"{int(h)} h {int(h * 60) % 60:02d}" if h else ("100 %" if e["mode"] != "batterie" else "—")
+        en_h.set_text(hh); ctx = en_h.get_style_context(); (ctx.add_class if e["mode"] == "batterie" and h and h < 1 else ctx.remove_class)("bas")
+        etat = {"batterie": "restantes", "charge": "avant d'être pleines", "secteur": "branché"}.get(e["mode"], "")
+        en_t.set_text(" · ".join(x for x in (etat, f"{round(e['pct'])} %" if e["pct"] is not None else "", f"{e['w']:.1f} W" if e["w"] else "",
+                                              f"batteries saines à {round(e['sante'])} %" if e["sante"] and e["sante"] >= 80 else (f"⚠ santé {round(e['sante'])} %" if e["sante"] else "")) if x))
+        if g: en_g.set_text(f"🍽 le plus gourmand : {g[0][0]} · {round(g[0][1])} % d'un cœur"); en_g.show()
+        else: en_g.hide()
+        return False
 
     # ── mon PC ──
     cpc = SS.carte(spacing=6); fond.pack_start(cpc, False, False, 0)
@@ -463,13 +522,12 @@ def panneau():
         lm.set_text(f"MASQUÉS DE LA BARRE · {len(lst)}")
         for i, (nom, m, d, ic, txt) in enumerate(lst):
             b = cls(Gtk.Button(), "tuile"); bb = Gtk.Box(orientation=V)
-            a = L(ic, "ic", x=0.5); a.set_ellipsize(3); a.set_max_width_chars(6); n = L(nom, "nom", x=0.5); n.set_ellipsize(3); bb.pack_start(a, False, False, 0); bb.pack_start(n, False, False, 0)
-            if txt: e = L(txt, "etat", x=0.5); e.set_ellipsize(3); bb.pack_start(e, False, False, 0)
+            a = L(ic, "ic", x=0.5); a.set_ellipsize(3); a.set_max_width_chars(4); bb.pack_start(a, False, False, 0)   # 13/12 : icône seule, nom au survol
             cls(b, "mini")
             b.add(bb)
             aide = "Clic : comme dans la barre" + (" · clic droit : son clic droit" if d.get("on-click-right") else "")
             if m == "backlight": aide = "Molette : plus / moins lumineux"
-            b.set_tooltip_text(f"{nom}\n{aide}")
+            b.set_tooltip_text(f"{nom}" + (f" · {txt}" if txt else "") + f"\n{aide}")
 
             def clic(_b, ev, d=d):
                 k = "on-click-right" if ev.button == 3 else "on-click-middle" if ev.button == 2 else "on-click"
@@ -479,7 +537,7 @@ def panneau():
             if m == "backlight":
                 b.add_events(Gdk.EventMask.SCROLL_MASK)
                 b.connect("scroll-event", lambda _b, ev: (subprocess.Popen(["brightnessctl", "-q", "s", "5%+" if ev.direction == Gdk.ScrollDirection.UP else "5%-"]), False)[1])
-            gm.attach(b, i % 4, i // 4, 1, 1)
+            gm.attach(b, i % 8, i // 8, 1, 1)
         gm.show_all(); vide.set_visible(not lst)
         return False
 
@@ -513,7 +571,7 @@ def panneau():
         c, r, t = cpu(), ram(), temperature(); b, ch = batterie()
         pc["v"] = [("CPU", c, f"{c}%", couleur(c)), ("RAM", r, f"{r}%", couleur(r, (70, 90))),
                    ("Temp.", t or 0, f"{t}°" if t is not None else "—", couleur(t or 0, (65, 80))),
-                   ("Batterie" + (" ⚡" if ch else ""), b or 0, f"{b}%" if b is not None else "—", ROUGE if (b or 0) < 15 else JAUNE if (b or 0) < 30 else VERT)]
+                   ("Disque", disque(), f"{disque()}%", couleur(disque(), (75, 90)))]   # 13/12 : la batterie est dans ⚡ Énergie
         etat_statut["batt"] = f"🔋 {b} %" if b is not None else ""; maj_statut()
         zone.queue_draw(); return True
 
@@ -527,7 +585,8 @@ def panneau():
 
     def appliquer_lent(r):
         poser_curseur("son", r["son"]); poser_curseur("micro", r["micro"]); poser_curseur("lumiere", r["lumiere"])
-        montrer_musique(r["musique"]); lprof.set_text(" · ".join(x for x in (r["profil"], f"💾 disque {r['disque']} %") if x))
+        montrer_musique(r["musique"]); lprof.set_text("")
+        for k, b in bprof.items(): (b.get_style_context().add_class if k == r["profil"] else b.get_style_context().remove_class)("on")
         return False
 
     def maj_lent():
@@ -536,7 +595,33 @@ def panneau():
     heure(); cpu(); maj_pc()
     w.connect("destroy", Gtk.main_quit)
     w.show_all(); vide.hide()
+    # ── clavier (13/12) : 1…9 boutons (& é " … sans Maj), Tab = curseur suivant, ← → = le régler, Espace = pause, B = batteries ──
+    AZ = ("ampersand", "eacute", "quotedbl", "apostrophe", "parenleft", "minus", "egrave", "underscore", "ccedilla")
+    actif = {"i": 0}
+
+    def marquer_curseur():
+        for j, r in enumerate(lignes_curs): (r.get_style_context().add_class if j == actif["i"] else r.get_style_context().remove_class)("curseur-actif")
+
+    def touche(_w, e):
+        k = e.keyval; nom = Gdk.keyval_name(k) or ""
+        if k == Gdk.KEY_Escape: Gtk.main_quit(); return True
+        n = AZ.index(nom) if nom in AZ else (int(nom) - 1 if len(nom) == 1 and nom in "123456789" else None)
+        if n is not None:
+            cles = list(tuiles)
+            if n < len(cles): tuiles[cles[n]][0].clic(); GLib.timeout_add(700, maj_tuiles)
+            return True
+        if k in (Gdk.KEY_Tab, Gdk.KEY_ISO_Left_Tab):
+            actif["i"] = (actif["i"] + (-1 if k == Gdk.KEY_ISO_Left_Tab else 1)) % len(lignes_curs); marquer_curseur(); return True
+        if k in (Gdk.KEY_Left, Gdk.KEY_Right):
+            z, poser, et = echelles[lignes_curs[actif["i"]].cle]; poser(et["pct"] + (5 if k == Gdk.KEY_Right else -5)); return True
+        if k == Gdk.KEY_space: subprocess.Popen(["playerctl", "play-pause"]); GLib.timeout_add(400, maj_lent); return True
+        if k in (Gdk.KEY_b, Gdk.KEY_B): lancer(f"python3 {HERE}/Batteries.py"); Gtk.main_quit(); return True
+        return False
+    w.connect("key-press-event", touche); marquer_curseur()
+
     maj_tuiles(); maj_lent(); threading.Thread(target=lire_masques, daemon=True).start()
+    threading.Thread(target=lire_energie, daemon=True).start()
+    GLib.timeout_add_seconds(5, lambda: (threading.Thread(target=lire_energie, daemon=True).start(), True)[1])
     GLib.timeout_add_seconds(1, heure)
     GLib.timeout_add_seconds(2, maj_pc)
     GLib.timeout_add_seconds(3, lambda: (maj_lent(), True)[1])

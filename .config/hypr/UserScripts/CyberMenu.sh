@@ -139,7 +139,8 @@ recon-ng (OSINT)
 theHarvester (emails/domaine)
 Wireshark
 Notes de pentest"
-C=$(echo "$O" | rofi -dmenu -i -p "Cyber" -theme "$TH")
+# « CyberMenu.sh choix "<ligne>" » : lance directement une ligne (utilisé par la console CyberConsole.py, 10/12)
+if [ "${1:-}" = choix ]; then C="${2:-}"; else C=$(echo "$O" | rofi -dmenu -i -p "Cyber" -theme "$TH"); fi
 case "$C" in
  *"Comment ça marche"*) exec python3 "$HOME/.config/hypr/UserScripts/Guide.py" cyber;;
  *"Coffres chiffr"*) MENU_RETOUR="$0" exec bash "$HOME/.config/hypr/UserScripts/Coffre.sh" menu;;

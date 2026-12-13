@@ -85,8 +85,12 @@ def debut(zone=None):
     if not pid: notif('Flou', "Aucun enregistrement en cours"); return
     t = time.time() - t0; interactif = zone is None
     if zone is None:
-        notif('Flou', "Encadre la zone · clic simple = tout l'écran")
-        zone = zone_souris()
+        notif('Flou', "Encadre la zone · clic simple = tout l'écran (la démo attend)")
+        deja = os.path.exists(RUN + '/pause')             # déjà en pause (Super+Maj+*) : on la laisse, c'est toi qui reprends
+        if not deja: sh([D + '/DemoPause.sh', 'pause', 'muet'])   # sinon la démo attend pendant que tu encadres (passage coupé à la fin)
+        try: zone = zone_souris()
+        finally:
+            if not deja: sh([D + '/DemoPause.sh', 'reprendre'])
         if zone is None: notif('Flou', 'Annulé'); return
         t = min(t, time.time() - t0)
     w, h, s, _, _ = ecran()

@@ -22,6 +22,7 @@ do local ok, e = pcall(function() require("surligneur").setup() end); if not ok 
 
 -- ✏️ Formes (Espace + d) : cadres, bulles, flèches et lignes dessinés en caractères ; -> devient → dans les textes
 do local ok, e = pcall(function() require("formes").setup() end); if not ok then vim.notify("Formes : " .. tostring(e), vim.log.levels.WARN) end end
+do local ok, e = pcall(function() require("visuel").setup() end); if not ok then vim.notify("Visuel : " .. tostring(e), vim.log.levels.WARN) end end   -- menu Espace complet en sélection
 
 -- Espace + A : ouvrir l'accueil (dashboard actif) dans un nouvel onglet
 vim.keymap.set("n", "<leader>A", function()

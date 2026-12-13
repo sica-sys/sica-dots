@@ -69,6 +69,7 @@ class Sante(Hud):
     def __init__(self):
         super().__init__("Santé", "SANTÉ", "健康", aide="sante", taille=(1040, 720))
         self.ouverte = None
+        for w in (self.geant, self.kanji): w.set_no_show_all(True); w.hide()   # style console : plus de grand mot ni de kanji
         self.attente("🩺  Vérification de ta config…"); self.show_all(); self.verifier()
 
     def attente(self, texte):
@@ -115,7 +116,7 @@ class Sante(Hud):
             import json as _j, datetime as _d
             n = _j.load(open(os.path.expanduser("~/.cache/pomodoro/compte.json"))).get(_d.date.today().isoformat(), 0)
         except Exception: n = 0
-        r = self.rangee(*acts)
+        r = self.rangee(*acts); self._cartes = []
         self.centre.pack_start(r, False, False, 0)
         # chiffres
         self.chiffres([(emo, f"{pct} %", f"santé de la config · {bons} ✓ sur {total}"),
@@ -179,7 +180,7 @@ class Sante(Hud):
             l = Gtk.Box(spacing=8); l.pack_start(self.lbl(nm, "cd"), True, True, 0); l.pack_end(self.lbl(f"{p} %", "meta"), False, False, 0)
             l.pack_end(self.jauge(p), False, False, 0); c.pack_start(l, False, False, 0)
         if self.batt_txt: c.pack_start(self.lbl(self.batt_txt, "cd", wrap=True), False, False, 0)
-        c.pack_start(self.rangee(self.bouton("🔍 Usure, cycles, temps restant", lambda: lancer("python3", f"{U}/Batteries.py")),
+        c.pack_start(self.rangee(self.bouton("⚡ Qui consomme ? · temps restant · usure", lambda: lancer("python3", f"{U}/Batteries.py"), "plein"),
                                  self.bouton("📈 Mémoriser la santé du jour", lambda: (subprocess.run(["python3", f"{U}/Batteries.py", "mesurer"], capture_output=True),
                                              subprocess.run(["notify-send", "-a", "Batteries", "📈 Santé des batteries mémorisée"])),
                                              tip="Une mesure par jour (usure et cycles), comparée aux suivantes")), False, False, 0)
@@ -222,8 +223,139 @@ class Sante(Hud):
                                    for t, x, acc in (("🔁 Réparer après la MAJ", "apres", True), ("📋 Ce qui a changé", "rapport", False),
                                                      ("🟡 Comparer", "comparer", False), ("🧹 Nettoyer", "nettoyer", False))]), False, False, 0)
         cs.append(self.fin(c))
+        # 12 · 💾 disque de sauvegarde (Borg, SSD externe chiffré) — ajouté le 12/12
+        SV = f"{U}/Sauvegarde.sh"
+        try: der = int(open(os.path.expanduser("~/.local/state/sauvegarde-derniere")).read().strip())
+        except Exception: der = 0
+        monte = os.path.ismount(f"/media/{os.environ.get('USER', 'hote')}/sauvegardes")
+        branche = os.path.exists("/dev/disk/by-uuid/9ec0d0de-5919-4366-ba6c-3be76d006645")
+        recent = der and time.time() - der < 7 * 86400
+        etat_ssd = "ouvert" if monte else ("branché, verrouillé" if branche else "débranché")
+        c = self.carte(12, "💾 Disque de sauvegarde", il_y_a(der).replace("il y a ", "") if der else "jamais", bool(recent),
+                       meta="SSD EXTERNE CHIFFRÉ · TA CONFIG ET TES FICHIERS (SANS VIDÉOS NI MUSIQUE) · 7 J · 4 SEM · 6 MOIS")
+        info = f"SSD : {etat_ssd}"
+        if monte:
+            info += " · " + subprocess.run([SV, "etat"], capture_output=True, text=True).stdout.strip()
+        if not recent: info += "\n⚠️ Plus de 7 jours sans sauvegarde : branche le SSD." if der else "\n⚠️ Aucune sauvegarde encore."
+        c.pack_start(self.lbl(info, "cd", wrap=True), False, False, 0)
+        c.pack_start(self.rangee(self.bouton("💾 Sauvegarder maintenant", lambda: lancer("bash", SV, "ouvrir"), "plein"),
+                                 self.bouton("🔎 Restaurer un fichier", lambda: lancer("bash", SV, "restaurer")),
+                                 self.bouton("⏏ Éjecter", lambda: lancer("bash", SV, "ejecter"), "chip")), False, False, 0)
+        cs.append(self.fin(c))
         self.centre.pack_start(self.grille(cs, 300, meme_hauteur=False, colonnes=2), False, False, 0)
+        self.console(r, pct, a + f, bats)
         self.centre.show_all(); return False
+
+    # ── style « console + tableau » (maquette validée le 12/12 : https://claude.ai/artifact/1mRG7xi2nvov2tAauLz32h) ──
+    NEUTRES = {3, 7, 8, 10, 11}      # cartes sans « bon / pas bon »
+    INVERSES = {2, 4}                # cartes où « actif » veut dire « il y a quelque chose à faire »
+
+    def carte(self, n, titre, etat=None, actif=True, meta=""):
+        c = super().carte(n, titre, etat, actif, meta); c.n, c.titre, c.actif = n, titre, actif
+        if hasattr(self, "_cartes"): self._cartes.append(c)
+        return c
+
+    def etat_carte(self, c, texte, actif=True):
+        super().etat_carte(c, texte, actif); c.actif = actif
+        if getattr(c, "maj_ligne", None): c.maj_ligne()
+
+    def historique(self, pct):
+        import json, datetime
+        f = os.path.expanduser("~/.local/state/sante-historique.json")
+        try: h = json.load(open(f))
+        except Exception: h = {}
+        h[datetime.date.today().isoformat()] = pct
+        h = dict(sorted(h.items())[-30:])
+        try: json.dump(h, open(f, "w"))
+        except OSError: pass
+        jours = [(datetime.date.today() - datetime.timedelta(days=i)) for i in range(6, -1, -1)]
+        return [(j.strftime("%a")[:3], h.get(j.isoformat())) for j in jours]
+
+    def console(self, acts, pct, nmaj, bats):
+        OK, AV = "#5cff9d", "#ffc857"
+        for w in (self.geant, self.kanji): w.hide(); w.set_no_show_all(True)
+        self.centre.set_margin_end(0)
+        cartes = sorted(self._cartes, key=lambda c: c.n or 0)
+        for w in cartes + [acts]:
+            if w.get_parent(): w.get_parent().remove(w)
+        for w in self.centre.get_children(): w.destroy()
+        # 1) haut : 4 gros chiffres + santé des 7 derniers jours
+        try: der = int(open(os.path.expanduser("~/.local/state/sauvegarde-derniere")).read().strip())
+        except Exception: der = 0
+        vieux = not der or time.time() - der > 7 * 86400
+        haut = Gtk.Box(spacing=14); self.centre.pack_start(haut, False, False, 0)
+        ch = Gtk.Box(spacing=8, homogeneous=True); haut.pack_start(ch, True, True, 0)
+        for val, lib, col in ((f"{pct} %", "santé", OK if pct >= 90 else AV), (str(nmaj), "mises à jour", AV if nmaj else OK),
+                              (" · ".join(str(p) for _n, p in bats) + " %" if bats else "—", "batteries", "#ffffff"),
+                              (il_y_a(der).replace("il y a ", "") if der else "jamais", "sauvegarde", AV if vieux else OK)):
+            b = self.cls(Gtk.Box(orientation=V, spacing=2), "con-chiffre")
+            v = self.lbl("", "con-gros"); v.set_markup(f"<span foreground='{col}'>{GLib.markup_escape_text(val)}</span>"); v.set_ellipsize(Pango.EllipsizeMode.END)
+            b.pack_start(v, False, False, 0); b.pack_start(self.lbl(lib, "con-petit"), False, False, 0); ch.pack_start(b, True, True, 0)
+        hist = self.historique(pct)
+        da = Gtk.DrawingArea(); da.set_size_request(250, 74); haut.pack_start(da, False, False, 0)
+        def dessiner(w, cr):
+            W, Hh = w.get_allocated_width(), w.get_allocated_height(); n = len(hist); g = 6; bw = (W - g * (n - 1)) / n; hb = Hh - 16
+            for i, (j, v) in enumerate(hist):
+                x = i * (bw + g)
+                if v is None: cr.set_source_rgba(1, 1, 1, .08); h = 4
+                else:
+                    cr.set_source_rgba(*((.36, 1, .62, .85) if v >= 90 else (1, .78, .34, .9))); h = max(4, hb * v / 100)
+                cr.rectangle(x, hb - h, bw, h); cr.fill()
+                cr.set_source_rgba(.44, .47, .59, 1); cr.select_font_face("JetBrainsMono Nerd Font"); cr.set_font_size(10)
+                e = cr.text_extents(j); cr.move_to(x + (bw - e.width) / 2, Hh - 2); cr.show_text(j)
+        da.connect("draw", dessiner); da.set_tooltip_text("Santé de la config, 7 derniers jours (gris = page pas ouverte ce jour-là)")
+        self.centre.pack_start(acts, False, False, 0)
+        # 2) bas : arborescence à gauche, détail de la ligne choisie à droite
+        bas = Gtk.Box(spacing=0); self.centre.pack_start(bas, True, True, 0)
+        gauche = self.cls(Gtk.Box(orientation=V, spacing=4), "con-gauche"); bas.pack_start(gauche, True, True, 0)
+        inv = self.lbl("", "con-ligne"); inv.set_markup(f"<span foreground='{self.ACC}'>sica ❯</span> sante --tout"); gauche.pack_start(inv, False, False, 0)
+        lb = Gtk.ListBox(); self.cls(lb, "con-arbre"); gauche.pack_start(lb, False, False, 0)
+        pile = Gtk.Stack(); pile.set_transition_type(Gtk.StackTransitionType.CROSSFADE); pile.set_transition_duration(120)
+        droite = self.cls(Gtk.Box(orientation=V), "con-droite"); droite.set_size_request(430, -1); droite.pack_start(pile, False, False, 0)
+        bas.pack_start(droite, False, False, 0)
+        for i, c in enumerate(cartes):
+            row = Gtk.ListBoxRow(); l = Gtk.Box(spacing=8); row.add(l)
+            l.pack_start(self.lbl("└──" if i == len(cartes) - 1 else "├──", "con-trait"), False, False, 0)
+            sig = self.lbl("", "con-ligne"); l.pack_start(sig, False, False, 0)
+            nom = self.lbl(c.titre, "con-ligne"); nom.set_ellipsize(Pango.EllipsizeMode.END); l.pack_start(nom, True, True, 0)
+            val = self.lbl("", "con-val"); l.pack_end(val, False, False, 0)
+            def maj(c=c, sig=sig, val=val):
+                t = c.etat.get_text().lstrip("●○ ").strip()
+                alerte = False if c.n in self.NEUTRES else (c.actif if c.n in self.INVERSES else not c.actif)
+                sig.set_markup(f"<span foreground='{AV if alerte else OK}'>{'!' if alerte else '✓'}</span>"); val.set_text(t)
+            c.maj_ligne = maj; maj()
+            pile.add_named(c, str(i)); row.carte = c; lb.add(row)
+        lb.connect("row-selected", lambda _l, r: r and pile.set_visible_child_name(str(r.get_index())))
+        def action(_l, r):        # Entrée = le bouton principal de la carte
+            bs = []
+            def cherche(w):
+                if isinstance(w, Gtk.Button): bs.append(w)
+                elif isinstance(w, Gtk.Container): w.foreach(cherche)
+            cherche(r.carte)
+            pl = [b for b in bs if b.get_style_context().has_class("plein")]
+            if pl or bs: (pl or bs)[0].clicked()
+        lb.connect("row-activated", action)
+        premier = next((i for i, c in enumerate(cartes) if c.n == 2 and c.actif), 0)   # s'il y a un problème, on l'ouvre direct
+        self.centre.pack_start(self.lbl("↑ ↓ choisir une ligne · Entrée = l'action principale · Échap = fermer", "con-pied"), False, False, 0)
+        def choisir():   # après show_all, sinon la pile garde la 1re carte
+            r = lb.get_row_at_index(premier); lb.select_row(r); pile.set_visible_child_name(str(premier)); r.grab_focus(); return False
+        GLib.idle_add(choisir)
+        if not getattr(self, "_css_con", False):
+            self._css_con = True; p = Gtk.CssProvider(); A = self.ACC
+            p.load_from_data(f"""
+.con-chiffre {{ background-color: #0c1019; border: 1px solid alpha(#ffffff,0.06); border-radius: 10px; padding: 10px 12px; }}
+.con-gros {{ font-family: "JetBrainsMono Nerd Font"; font-weight: 800; font-size: 24px; }}
+.con-petit, .con-pied {{ color: #6f7896; font-size: 11px; font-family: "JetBrainsMono Nerd Font"; }}
+.con-gauche {{ border-right: 1px solid alpha(#ffffff,0.06); padding-right: 12px; }}
+.con-droite {{ padding-left: 14px; }}
+list.con-arbre, list.con-arbre row {{ background-color: transparent; }}
+list.con-arbre row {{ border-radius: 6px; padding: 2px 6px; }}
+list.con-arbre row:selected {{ background-color: alpha({A},0.16); }}
+list.con-arbre row:selected label {{ color: #ffffff; }}
+.con-ligne, .con-trait, .con-val {{ font-family: "JetBrainsMono Nerd Font"; font-size: 13px; color: #d6dcf0; }}
+.con-trait, .con-val {{ color: #6f7896; }}
+""".encode())
+            Gtk.StyleContext.add_provider_for_screen(self.get_screen(), p, Gtk.STYLE_PROVIDER_PRIORITY_USER + 2)
 
     def ventilo_etat(self):
         try: mode = open("/etc/thinkfan-modes/actuel").read().strip()

@@ -4,7 +4,7 @@
 source "$HOME/.config/hypr/UserScripts/demos/lib.sh"
 NOM="$1"; shift; CLIPS=("$@"); [ ${#CLIPS[@]} -gt 0 ] || exit 0
 pkill -f 'UserScripts/VisiteGuidee.sh' 2>/dev/null
-echo $$ > "$RUN/demo.pid"
+echo $$ > "$RUN/demo.pid"; rm -f "$RUN/pause"
 VID="$HOME/Videos/Demos"; mkdir -p "$VID"
 slug=$(echo "$NOM" | iconv -f utf8 -t ascii//TRANSLIT 2>/dev/null | tr 'A-Z' 'a-z' | tr -cs 'a-z0-9' '-' | sed 's/^-//; s/-$//')
 m=$(find "$VID" -name '[0-9]*-*.mp4' -printf '%f\n' 2>/dev/null | grep -oE '^[0-9]+' | sort -n | tail -1); N=$(( 10#${m:-0} + 1 ))   # sous-dossiers compris
@@ -33,7 +33,8 @@ sauve() {
   LAYOUTS=$(hyprctl -j workspaces | jq -r '.[] | "\(.id) \(.tiledLayout // .tiled_layout // "")"')
 }
 restaure() {
-  ferme_kits; ferme; pkill -x wlogout 2>/dev/null; pkill -f DemoTitre.py 2>/dev/null; pkill -f 'class profil-card' 2>/dev/null
+  unset WS_DEMO                                          # retour à tes vrais bureaux (1, 8, 9 ne sont plus détournés)
+  ferme_kits; ferme; pkill -x wlogout 2>/dev/null; pkill -f DemoTitre.py 2>/dev/null; pkill -f 'class profil-card' 2>/dev/null; pkill -f 'UserScripts/(FicheMenu|Panneau|Bureau|TempsEcran|UsageClaude|Tiroir|Journee|Revisions|Atelier)\.py' 2>/dev/null
   if [ -n "$WAYBAR0" ] && [ "$(readlink "$H/waybar/config")" != "$WAYBAR0" ]; then
     ln -sf "$WAYBAR0" "$H/waybar/config"; "$S/Refresh.sh" >/dev/null 2>&1 &
   fi
@@ -75,11 +76,12 @@ restaure() {
 fini=0
 fin() {
   [ "$fini" = 1 ] && return; fini=1
+  [ -e "$RUN/pause" ] && "$D/DemoPause.sh" reprendre     # arrêtée pendant une pause : on reprend (sinon les « sleep » attendraient pour toujours), le passage est quand même coupé
   python3 "$D/DemoFlou.py" --fin >/dev/null 2>&1
   if [ -n "$REC" ]; then
     kill -INT "$REC" 2>/dev/null; for _ in $(seq 40); do kill -0 "$REC" 2>/dev/null || break; sleep 0.25; done
   fi
-  rm -f "$RUN/rec" "$RUN/demo.pid"
+  rm -f "$RUN/rec" "$RUN/demo.pid" "$RUN/pause"
   restaure
   if [ -n "$REC" ] && [ -s "$OUT" ]; then
     if python3 "$D/DemoFlou.py" --attacher "$OUT" "$REC"; then
@@ -90,6 +92,8 @@ fin() {
     fi
     # format pour les réseaux (Super+Alt+Z → 🎬 Format) : sur la version floutée s'il y en a une
     FIN="${OUT%.mp4}-floutee.mp4"; [ -s "$FIN" ] || FIN="$OUT"
+    # pauses (Super+Maj+*) : coupées de la vidéo, APRÈS le flou (les marques du flou suivent la vidéo d'origine)
+    [ -s "$RUN/pauses-$REC.txt" ] && python3 "$D/DemoCoupe.py" "$FIN" "$RUN/pauses-$REC.txt"
     [ -s "$FIN" ] && "$U/FormatVideo.sh" convertir "$FIN"
   fi
 }
@@ -97,15 +101,20 @@ trap fin EXIT; trap 'exit 0' INT TERM
 
 # ---------------------------------------------------------------- c'est parti
 sauve
-titre "3" "" 0.9; sleep 1; titre "2" "" 0.9; sleep 1; titre "1" "" 0.9; sleep 1.1
+WS_DEMO=$(ws_libre); export WS_DEMO; ws "$WS_DEMO"        # bureau vide AVANT le compte à rebours : rien de perso à l'écran
+AVANT=$(python3 "$D/DemoTitre.py" --avant 2>/dev/null)          # Studio SICA → Titres des démos → « Avant la démo »
+[ "${AVANT:-compte}" = compte ] && { titre "3" "" 0.9; sleep 1; titre "2" "" 0.9; sleep 1; titre "1" "" 0.9; sleep 1.1; }
 if [ "$(opt rec oui)" = oui ] && command -v wf-recorder >/dev/null; then
   AUD=(); [ "$(opt son oui)" = oui ] && AUD=(--audio="$(pactl get-default-sink).monitor")
   wf-recorder "${AUD[@]}" -f "$OUT" >/dev/null 2>&1 & REC=$!
   sleep 0.8; echo "$REC $(date +%s.%N)" > "$RUN/rec"
 fi
+if [ -f "${AVANT:-}" ]; then                                    # ton intro SICA, filmée au début de la vidéo
+  mpv --fs --really-quiet --no-osc --no-input-default-bindings --title=intro-demo "$AVANT" >/dev/null 2>&1
+fi
 for c in "${CLIPS[@]}"; do
   [ -f "$c" ] || continue
-  ( source "$D/lib.sh"; source "$c"; clip; flou_fin >/dev/null 2>&1; ferme; true )
+  ( source "$D/lib.sh"; source "$c"; CLIP_ID=$(basename "$c"); titres_ajoutes; clip; flou_fin >/dev/null 2>&1; ferme; true )
 done
 if [ "$NOM" = "Visite complète" ]; then
   titre "Merci d'avoir regardé" "KooL Hyprland Dots · JaKooLit et LinuxBeginnings · déco : Sica" 4; sleep 4.3

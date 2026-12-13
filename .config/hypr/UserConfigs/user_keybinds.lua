@@ -144,7 +144,7 @@ bind(
     "SUPER ALT",
     "K",
     exec_cmd("$HOME/.config/hypr/scripts/Kitty_shaders.sh"),
-    { description = "sélecteur de shaders Kitty" }
+    { description = "effets Kitty (verre dépoli)" }
 )
 -- Super+Alt+N : sélecteur de dashboard Neovim
 unbind("SUPER ALT", "N")
@@ -245,7 +245,9 @@ unbind("SUPER CTRL", "T")
 bind("SUPER CTRL", "T", exec_cmd("$HOME/.config/hypr/UserScripts/Texte.sh traduire"), { description = "🌐 Traduire la sélection" })
 -- 🏠 Menu principal du bureau (catégories : santé, apparence, musique, outils, vidéo, barres, aide)
 unbind("SUPER", "Z")
-bind("SUPER", "Z", exec_cmd("python3 $HOME/.config/hypr/UserScripts/Bureau.py"), { description = "🏠 Bureau (fenêtre : rubriques, recherche, souvent utilisés)" })
+bind("SUPER", "Z", exec_cmd("python3 $HOME/.config/hypr/UserScripts/Anneau.py"), { description = "💫 Menu anneau (rubriques en anneau, recherche partout)" })
+bind("SUPER ALT", "W", exec_cmd("python3 $HOME/.config/hypr/UserScripts/VilleNeon.py"), { description = "🏙️ Ville néon : toutes les fenêtres vues du ciel" })
+bind("SUPER CTRL", "M", exec_cmd("python3 $HOME/.config/hypr/UserScripts/Mission.py"), { description = "🎯 Mode mission : briefing / en mission / fin" })
 -- 🔎 Recherche web : DuckDuckGo par défaut (w / yt / gh / map / tr / g devant = autre site)
 unbind("SUPER", "S")
 bind("SUPER", "S", exec_cmd("$HOME/.config/hypr/UserScripts/Recherche.sh"), { description = "🔎 Recherche web (DuckDuckGo)" })
@@ -279,9 +281,11 @@ bind("SUPER SHIFT", "Z", exec_cmd("$HOME/.config/hypr/UserScripts/Especes.sh"), 
 
 -- Démos vidéo de la config (menu, arrêt, passages floutés)
 unbind("SUPER ALT", "Z")
-bind("SUPER ALT", "Z", exec_cmd("python3 $HOME/.config/hypr/UserScripts/Bureau.py video"), { description = "🎬 Bureau → Vidéo (démos, enregistrer, intros, télécharger)" })
+bind("SUPER ALT", "Z", exec_cmd("python3 $HOME/.config/hypr/UserScripts/Anneau.py video"), { description = "🎬 Bureau → Vidéo (démos, enregistrer, intros, télécharger)" })
 unbind("SUPER ALT", "Escape")
 bind("SUPER ALT", "Escape", exec_cmd("pkill -f demos/Demo.sh; pkill -f VisiteGuidee.sh"), { description = "Arrêter la démo vidéo" })
+-- ⏸ touche * (à droite de ù) : code:51, pour marcher sur le clavier AZERTY avec Maj
+bind("SUPER SHIFT", "code:51", exec_cmd("$HOME/.config/hypr/UserScripts/demos/DemoPause.sh"), { description = "⏸ Pause / reprise de la démo vidéo" })
 unbind("SUPER ALT", "F")
 bind("SUPER ALT", "F", exec_cmd("$HOME/.config/hypr/UserScripts/Flou.sh raccourci"), { description = "🌫️ Flou : pendant un enregistrement = début / fin d'un passage flouté, sinon menu du flou" })
 
@@ -316,7 +320,7 @@ bind("SUPER ALT", "I", exec_cmd("python3 $HOME/.config/hypr/UserScripts/IAPoste.
 -- Super+Ctrl+I retiré le 18/11 : tout est dans la fenêtre IA (Super+Alt+I → carte 02 « Sur le texte sélectionné »)
 
 -- 🎓 Menu Apprendre (Atelier de code, Clishe, Arc Academy, GameShell, TryHackMe…) : Apprendre.sh + BureauMenu.sh apprendre
-bind("SUPER ALT", "G", exec_cmd("python3 $HOME/.config/hypr/UserScripts/Bureau.py apprendre"), { description = "🎓 Apprendre (page du Bureau)" })
+bind("SUPER ALT", "G", exec_cmd("python3 $HOME/.config/hypr/UserScripts/ApprendrePoste.py"), { description = "🎓 Apprendre (ligne de métro)" })
 
 -- (centre de contrôle abandonné : Super+Shift+C remis au comportement par défaut ;
 --  l'accès à la température/ventilo se fait maintenant via Super+Z → Outils → 🌡️ Ventilo)

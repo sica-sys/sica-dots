@@ -178,6 +178,7 @@ apply_window_rule({ name = "espaces-sica", match = { class = "^(espaces-sica)$" 
 apply_window_rule({ name = "notes-sica", match = { class = "^(notes-sica)$" }, float = true, center = true, size = "1000 680" })   -- 📝 Notes (Super+O)
 apply_window_rule({ name = "aide-sica", match = { class = "^(aide-sica)$" }, float = true, center = true, size = "1040 720" })   -- ❓ Aide-mémoire (Super+H)
 apply_window_rule({ name = "epingle-sica", match = { class = "^(epingle-sica)$" }, float = true, center = true, size = "980 660" })   -- 📌 Tâche épinglée (Super+Alt+P)
+apply_window_rule({ name = "apprendre-sica", match = { class = "^(apprendre-sica)$" }, float = true, center = true, size = "1100 720" })   -- 🎓 Apprendre (Super+Alt+G, 13/12)
 apply_window_rule({ name = "detourer-sica", match = { class = "^(detourer-sica)$" }, float = true, center = true, size = "1080 720" })   -- ✂️ Détourer au clic
 apply_window_rule({ name = "bureau-sica", match = { class = "^(bureau-sica)$" }, float = true, center = true, size = "1040 640" })   -- 🏠 Bureau (Super+Z)
 apply_window_rule({ name = "atelier-revisions", match = { class = "^(atelier-revisions)$" }, float = true, center = true, size = "1100 760" })
@@ -233,3 +234,7 @@ pcall(apply_window_rule, { name = "filee-donut", match = { title = "^(Filee Donu
 
 
 
+
+-- 12/12 : TOUTES mes fenêtres perso (UserScripts : pages HUD, ateliers, Santé, Notes, terminaux --class…) restent
+-- transparentes comme quand elles n'ont pas le focus (même opacité active et inactive), demande de Sica
+apply_window_rule({ name = "perso-verre", match = { class = "^(demo-.*|aide-bulle|apprendre-sica|aide-sica|atelier-code|atelier-crypto|atelier-ctf|atelier-defi|atelier-entretien|atelier-logs|atelier-progres|atelier-reseau|atelier-revisions|atelier-web|badapple|batteries|bilan-sante|bureau-sica|candidatures|carnet-calcul|cava-mini|certificats|claude-usage|clishe|cmatrix-win|couleur-applis|detourer-sica|diagnostic|dns-ecole|ecran-temps|epingle|epingle-liste|epingle-sica|equipe|espaces-sica|ffinfos|ffprogress|flou-zone|genpass|guide|horloge|ia-locale|ia-sica|intros-progression|intros-sica|journal-sante|lab-ssh|lettre|maj-kool|meteo-sica|mises-a-jour|modeles-ia|notes-sica|panneau|pitch|raccourci-edit|raccourcis|radio|recherche-sica|remonter-temps|resume-jour|sante|sauvegardes|series|signal|telecharger-sica|texte-style|tiroir|traduire-sica|visite-kitty|yazi-choisir)$" }, opacity = "0.88 0.88" })

@@ -128,6 +128,32 @@ def remettre(p):
 def ignorer(p):
     s = ignores(); s.add(p["id"]); json.dump(sorted(s), open(IGN, "w")); return True
 
+# ⌨️ touches libres : ce que Hyprland a VRAIMENT chargé (KooL + tes raccourcis), lettres A-Z et chiffres 0-9
+MODS_LIBRES = [(64, "SUPER", "Super"), (65, "SUPER SHIFT", "Super+Maj"), (72, "SUPER ALT", "Super+Alt"), (68, "SUPER CTRL", "Super+Ctrl")]
+CHIFFRES = {"1": (10, "ampersand"), "2": (11, "eacute"), "3": (12, "quotedbl"), "4": (13, "apostrophe"), "5": (14, "parenleft"),
+            "6": (15, "minus"), "7": (16, "egrave"), "8": (17, "underscore"), "9": (18, "ccedilla"), "0": (19, "agrave")}   # clavier AZERTY
+
+def libres():
+    """→ [(mods_lua, joli, [touches libres])]"""
+    try: B = json.loads(subprocess.run(["hyprctl", "binds", "-j"], capture_output=True, text=True, timeout=5).stdout)
+    except Exception: return []
+    pris = set()
+    for b in B:
+        k = (b.get("key") or "").upper(); kc = b.get("keycode") or 0; m = b.get("modmask", 0)
+        if k: pris.add((m, k[5:] if k.startswith("CODE:") else k))
+        if kc: pris.add((m, str(kc)))
+    out = []
+    for m, lua, nom in MODS_LIBRES:
+        L = [c for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" if (m, c) not in pris]
+        L += [d for d, (kc, sym) in CHIFFRES.items() if not {(m, d), (m, str(kc)), (m, sym.upper())} & pris]
+        out.append((lua, nom, L))
+    return out
+
+def ligne_bind(lua, touche, quoi):
+    k = f"code:{CHIFFRES[touche][0]}" if touche in CHIFFRES else touche
+    cmd = quoi.strip() or "$HOME/.config/hypr/UserScripts/MonScript.sh"
+    return f'bind("{lua}", "{k}", exec_cmd("{cmd}"), {{ description = "…" }})'
+
 def notif(t, m): subprocess.Popen(["notify-send", "-a", "Raccourcis", t, m])
 
 def stamp():
@@ -144,6 +170,10 @@ label { color: #e8e6f0; }
 .ligne { background-color: alpha(white, 0.07); border: 1px solid alpha(white, 0.22); border-radius: 14px; }
 .ligne.pb { border-color: #c678dd; background-color: alpha(#c678dd, 0.14); }
 .touche { background-color: alpha(white, 0.14); border-radius: 8px; padding: 3px 9px; font-weight: bold; }
+button.libre { border-radius: 10px; padding: 2px 10px; min-width: 22px; font-family: monospace; font-weight: bold; }
+button.libre.on, button.filtre.on { background-color: alpha(#c678dd, 0.3); border-color: #c678dd; }
+button.filtre { border-radius: 10px; padding: 3px 12px; }
+.code { font-family: monospace; font-size: 12px; background-color: alpha(black, 0.35); border-radius: 10px; padding: 8px 12px; }
 .cmd { font-family: monospace; font-size: 11px; background-color: alpha(black, 0.35); border-radius: 5px; padding: 1px 5px; }
 button { background-image: none; background-color: alpha(white, 0.09); color: #e8e6f0; border: 1px solid alpha(white, 0.3); border-radius: 10px; box-shadow: none; text-shadow: none; padding: 4px 11px; font-size: 11px; }
 button:hover { background-color: alpha(#c678dd, 0.3); }
@@ -216,7 +246,47 @@ def fenetre():
             ln.pack_start(btn("C'est voulu" if p["type"] == "perdue" else "Ignorer", apres(ignorer, p)), False, False, 0)
             box.pack_start(ln, False, False, 0)
         if pbs: box.pack_start(lab("Chaque « Réparer / Remettre » fait d'abord une photo (Remonter le temps) ; « Ignorer » masque la ligne, rien d'autre.", "muted"), False, False, 6)
+        section_libres()
         box.show_all(); return False
+    EL = {"filtre": "toutes", "sel": None}
+    def section_libres():
+        LB = libres(); n = sum(len(x[2]) for x in LB)
+        t = Gtk.Box(spacing=10); t.pack_start(cls(Gtk.Label(label=f"⌨️  Touches libres ({n})"), "pastille"), False, False, 0)
+        t.pack_start(lab("lues dans Hyprland (KooL + les tiennes) · clic sur une touche = la ligne à coller dans user_keybinds.lua", "muted"), False, False, 0)
+        box.pack_start(t, False, False, 14)
+        f = Gtk.Box(spacing=6); box.pack_start(f, False, False, 0)
+        for k, nom in (("toutes", "Toutes"), ("lettres", "Lettres"), ("chiffres", "Chiffres")):
+            b = cls(Gtk.Button(label=nom), "filtre", *(["on"] if EL["filtre"] == k else []))
+            b.connect("clicked", lambda _b, k=k: (EL.update(filtre=k), GLib.idle_add(construire))); f.pack_start(b, False, False, 0)
+        f.pack_start(Gtk.Label(), True, True, 0)
+        quoi = Gtk.Entry(); quoi.set_placeholder_text("Que veux-tu lancer ? (commande ou script)"); quoi.set_width_chars(42); f.pack_start(quoi, False, False, 0)
+        code = cls(Gtk.Label(xalign=0.0, selectable=True), "code"); code.set_line_wrap(True)
+        bc = Gtk.Button(label="Copier"); bc.set_sensitive(False)
+        def maj(*_):
+            if EL["sel"]:
+                code.set_text(ligne_bind(EL["sel"][0], EL["sel"][1], quoi.get_text())); bc.set_sensitive(True)
+            else:
+                code.set_text("Choisis une touche ci-dessous : la ligne bind(…) s'affiche ici.")
+        quoi.connect("changed", maj)
+        def copier(*_):
+            subprocess.run(["wl-copy"], input=code.get_text(), text=True)
+            notif("📋 Ligne copiée", "Colle-la dans UserConfigs/user_keybinds.lua, puis ajoute-la à Super+H (AideMemoire.sh).")
+        bc.connect("clicked", copier)
+        for lua, nom, L in LB:
+            L = [c for c in L if EL["filtre"] == "toutes" or (EL["filtre"] == "chiffres") == c.isdigit()]
+            r = Gtk.Box(spacing=10); r.set_border_width(8); cls(r, "ligne")
+            r.pack_start(cls(Gtk.Label(label=nom), "touche"), False, False, 0)
+            fb = Gtk.FlowBox(); fb.set_selection_mode(Gtk.SelectionMode.NONE); fb.set_max_children_per_line(26); fb.set_homogeneous(False); r.pack_start(fb, True, True, 0)
+            if not L: fb.add(lab("aucune", "muted"))
+            for c in L:
+                b = cls(Gtk.Button(label=c), "libre", *(["on"] if EL["sel"] == (lua, c) else []))
+                b.set_tooltip_text(f"{nom}+{c} est libre")
+                b.connect("clicked", lambda _b, x=(lua, c): (EL.update(sel=x), GLib.idle_add(construire)))
+                fb.add(b)
+            box.pack_start(r, False, False, 0)
+        lc = Gtk.Box(spacing=8); lc.pack_start(code, True, True, 0); lc.pack_start(bc, False, False, 0); box.pack_start(lc, False, False, 6)
+        box.pack_start(lab("Chiffres : sur ton clavier AZERTY, la ligne vise la touche par son code (code:10 = 1 … code:19 = 0), pour marcher sans Maj.", "muted"), False, False, 0)
+        maj()
     construire(); w.show_all(); Gtk.main()
 
 def main():

@@ -1,0 +1,13 @@
+/* 🧊 Verre dépoli (Sica, 07/12) : liste verticale, fond transparent flouté par Hyprland (layerrule rofi blur).
+   Couleurs et police = Cava-Verre-opaque (suit la couleur Cava). Utilisé par Super+Alt+K et les anciens menus KooL en grille. */
+@import "~/.config/hypr/rofi/themes/Cava-Verre-opaque.rasi"
+window { width: 760px; height: inherit; location: center; anchor: center; fullscreen: false; background-color: rgba(18, 22, 36, 0.42); border-radius: 16px; }
+mainbox { orientation: vertical; spacing: 10px; children: [ inputbar, message, listview ]; background-image: none; }
+inputbar { background-color: rgba(255, 255, 255, 0.08); background-image: none; children: [ prompt, entry ]; }
+message { padding: 8px 12px; border-radius: 10px; background-color: rgba(255, 255, 255, 0.05); }
+textbox { background-color: transparent; text-color: inherit; }
+listview { columns: 1; lines: 12; layout: vertical; flow: horizontal; dynamic: true; fixed-columns: false; cycle: true; scrollbar: false; background-color: transparent; }
+element { orientation: horizontal; children: [ element-icon, element-text ]; background-color: transparent; }
+element-icon { size: 24px; }
+element-text { horizontal-align: 0.0; vertical-align: 0.5; }
+element normal.normal, element alternate.normal { background-color: transparent; }

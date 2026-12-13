@@ -1,27 +1,17 @@
 [
  {
-  "ws": 2,
-  "class": "thunar",
-  "cmd": "thunar"
- },
- {
-  "ws": 2,
-  "class": "app.zen_browser.zen",
-  "cmd": "flatpak run app.zen_browser.zen"
- },
- {
   "ws": 1,
-  "class": "app.zen_browser.zen",
-  "cmd": "flatpak run app.zen_browser.zen"
- },
- {
-  "ws": 2,
-  "class": "com.microsoft.VSCode",
-  "cmd": "/usr/share/code/code"
+  "class": "com.sica.TauonSica",
+  "cmd": "flatpak run com.sica.TauonSica"
  },
  {
   "ws": 2,
   "class": "kitty",
   "cmd": "kitty"
+ },
+ {
+  "ws": 2,
+  "class": "app.zen_browser.zen",
+  "cmd": "flatpak run app.zen_browser.zen"
  }
 ]

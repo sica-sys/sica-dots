@@ -1,0 +1,7 @@
+startgroup
+    animation_start bell-in-window
+    animation_stop 320
+    animation_curve linear
+    animation_step 16
+    shaders /home/USER/.config/kitty/shaders/tremblement-2-0.slang
+endgroup

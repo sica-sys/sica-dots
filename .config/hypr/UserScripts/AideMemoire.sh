@@ -4,7 +4,9 @@
 S="Super"   # touche Windows
 L=( \
   "━━━━━━━━" "BASES" "" \
-  "$S Z" "🏠 Menu principal du bureau" "tout ce qu'on a créé, rangé par catégories · aussi clic molette sur la Cava" \
+  "$S Ctrl M" "🎯 Mode mission" "briefing (cible, IP, durée) → barre Cyber, VPN, 4 terminaux, note · pastille 🎯 + chrono · fin = rangement + débriefing" \
+  "$S Alt W" "🏙️ Ville néon" "tes fenêtres vues du ciel : bureau = quartier, fenêtre = immeuble · clic = plonger dedans · Échap ferme" \
+  "$S Z" "💫 Menu anneau du bureau" "10 rubriques en anneau (← →), lignes à droite (↑ ↓, Entrée), tape pour chercher partout · Échap ou Super+Z ferme" \
   "$S Z → 🎨 Personnalisation…" "Tout ce qui change le look" "fonds, effets, fond animé, flou, opacité, animations, shaders Kitty, Cava, Platine, Waybar, Rofi, fiche perso, Neovim" \
   "$S H" "Cet aide-mémoire" "clic droit sur HINT! = tous les raccourcis" \
   "━━━━━━━━" "DISPOSITION DES FENÊTRES" "" \
@@ -25,7 +27,7 @@ L=( \
   "$S Ctrl B" "Style de la Waybar" "" \
   "$S Alt B" "Disposition de la Waybar" "" \
   "$S Ctrl Alt B" "Cacher / montrer la Waybar" "" \
-  "$S X" "◧ Panneau Sica (bord droit)" "boutons rapides, musique, Mon PC, éléments masqués du tiroir · Échap ou ✕ pour fermer" \
+  "$S X" "◧ Panneau Sica (bord droit)" "boutons rapides (1…9), son / micro / lumière (Tab puis ← →), musique (Espace), ⚡ Énergie (B = batteries), Mon PC, masqués · Échap" \
   "$S Alt R" "Recharger Waybar, notifications, Rofi" "" \
   "$S Alt Y" "Bascule barre Cyber (boite a outils cybersecurite)" "" \
   "Barre Cyber → 🫧" "Bulle deb (Bubbles) + conteneurs Podman" "vif = VM allumée · pâle = éteinte · 🐳2 = conteneurs · clic = terminal deb · clic droit = menu (Pods, aide-mémoire bulle)" \
@@ -42,7 +44,7 @@ L=( \
   "Notes : Ctrl+Z" "↩️ Annuler" "efface la dernière frappe ou suppression (autant de fois que tu veux)" \
   "Notes : Ctrl+Maj+Z · Ctrl+Y" "↪️ Refaire" "remet ce que tu viens d'annuler" \
   "$S Shift Z" "🗂️ Espaces spéciaux (tiroirs)" "ouvrir / fermer un tiroir · envoyer la fenêtre active dedans · ➕ ajouter · ➖ retirer" \
-  "$S O" "📝 Menu des notes" "tes notes · nouvelle note · ⚡ note rapide (Entrée = 📥 boîte, Ctrl+Entrée = + Super Productivity) · 📥 boîte de réception" \
+  "$S O" "📝 Notes (étagère de verre)" "dock de carnets Alt+1…9 (📥 Boîte, Toutes, tes #étiquettes) · ⚡ pilule = note rapide (Entrée → 📥, / = menu) · la feuille au centre s'enregistre seule · Alt+↑↓ note · Tab écrire · Ctrl+Entrée grand éditeur · Ctrl+F chercher · Ctrl+N nouvelle" \
   "Notes : / en début de ligne" "Menu mise en forme + priorité au clavier" "flèches + Entrée · Échap = écrire un vrai /" \
   "Notes : 1! … 5! en fin de ligne" "Priorité en couleur" "🟥 1! urgent · 🟧 2! · 🟨 3! · 🟩 4! · 🟦 5! quand j'ai le temps · pastille dans la liste" \
   "Notes : ✅ → Super Productivity ▾" "Chaque case ☐ = 1 tâche" "les lignes sous une case vont dans ses notes · aussi : ligne, sélection, toute la note" \
@@ -51,10 +53,12 @@ L=( \
   "$S Shift M" "RofiBeats (radios)" "" \
   "Clic sur la Cava → 🤍" "❤️ J'aime sur le titre en cours" "retrouvés dans la grille ♪ Albums → ❤️ J'aime (tout jouer, retirer) · liste ~/Musique/.jaime" \
   "$S Alt A" "Mes séries" "" \
-  "$S Alt G" "🎓 Menu Apprendre" "Atelier de code (🧭 Parcours), ateliers cyber, Révisions, CTF, entretien" \
+  "$S Alt G" "🎓 Apprendre (ligne de métro)" "parcours DevOps en métro (Ctrl+P) · salles Alt+1…6 · flèches + Entrée ou la lettre de la tuile (R révisions, N réseau, W web, K crypto, L logs, F CTF, E entretien…) · révisions du jour à droite" \
   "$S Alt V" "Presse-papier" "" \
   "$S Alt E" "Emojis (en français)" "tape « coeur », « mdr »…" \
-  "$S Alt I" "🤖 Fenêtre IA locale" "💬 question rapide · texte sélectionné (expliquer, traduire, corriger, reformuler, résumer) · 🔤 capture → IA · 📝 note · 🛡️ scan · ☀️ par quoi commencer · 🎵 titre · 🎧 humeur · ⚡ instantané · 🧠 modèle" \
+  "$S Alt I" "🤖 IA locale (orbe)" "7 actions sur la sélection autour de l'orbe : Alt+1…7 ou F1…F7 · Entrée = question · Ctrl+R relire la sélection · Ctrl+Maj+C copier · Ctrl+D détails · Ctrl+L nouvelle · Ctrl+M modèle · Ctrl+E écran · Ctrl+S scan · Ctrl+J journée" \
+  "$S Alt P" "📌 Épingles (frise du jour)" "épingles posées à leur heure + pile · Entrée = épingler · ↑↓ choisir · Espace = fait · Suppr = retirer · Ctrl+Suppr ×2 = tout · Alt+1…5 = tâche Super Productivity · Alt+flèches = coin de la carte · Ctrl+V afficher" \
+  "Super Z → 🧰 Outils → Détourer" "✂️ Détourer (atelier)" "original | résultat côte à côte, ←→ comparer · G garder · E enlever · C cadre · clic = point (clic droit = enlever) · Ctrl+Z annuler · M méthode (au clic / auto ≈ 1 min) · Tab image suivante · Ctrl+S PNG · Ctrl+C copier" \
   "Notes → 🤖 IA ▾" "IA sur la note" "résumer (➕ ajouter) · en cases ☐ (✅ → SP) · corriger (✍️ remplacer, ancienne gardée)" \
   "♪ Albums → 🎧 / 🎵" "Playlist d'humeur · parle-moi de ce titre" "l'IA choisit des artistes de ~/Musique, mpv joue · sans les paroles" \
   "Terminal : ia …" "ia \"trouver les gros fichiers\" → commande + Exécuter ? o/N" "commande 2>&1 | ia = explique la sortie · ia -e \"texte\"" \
@@ -70,11 +74,12 @@ L=( \
   "$S Alt Z → 🖼️ Diaporama" "Plusieurs photos → une vidéo" "durée, fondu / zoom / glissé, musique, format 🎬 · ~/Videos/Diaporamas" \
   "$S Z → 🎥 Mode présentation" "Cacher les infos perso pour filmer" "titre de fenêtre, musique, 👤, IP/VPN, notifications · 🔴 REC dans la barre · clic sur 🎥 = sortir · aussi dans Super+Alt+Z" \
   "$S Alt Échap" "Arrêter la démo" "la config revient comme avant" \
+  "$S Maj *" "⏸ Pause de la démo" "la démo s'arrête, tu places ton flou (Super+Alt+F), réappuie pour reprendre · ce passage est coupé de la vidéo" \
   "$S Alt F" "🌫️ Flou" "pendant un enregistrement = début / fin d'un passage flouté · sinon menu : zone ou fenêtre floue EN DIRECT, ou flouter une vidéo déjà faite" \
   "━━━━━━━━" "TEXTE ET CALCULS" "" \
   "$S Alt T" "Menu Texte" "aussi dans le menu Bureau (clic molette sur la Cava)" \
   "$S Shift T" "Lire le texte d'une zone (OCR)" "encadrer → texte copié, Ctrl+V pour coller" \
-  "$S Ctrl T" "Traduire la sélection" "surligner à la souris · français → anglais, le reste → français" \
+  "$S Ctrl T" "🌐 Traduire la sélection" "surligner à la souris puis Super+Ctrl+T · Super+Alt+T = la même fenêtre vide · Alt+↑ ↓ langue · Ctrl+S 🎨 texte stylé" \
   "Super Z → 🍅 Pomodoro" "25/5, 50/10, 15/3 ou tes durées (ex. 40/8)" "🍅 18:42 dans la barre · clic = pause · clic droit = menu · aussi dans le menu du module SP" \
   "$S Alt C" "Calculatrice et conversions" "« 20 € en $ », « 5 km en miles », « 25 % de 1840 » · résultat copié" \
   "$S Alt C → 🧮 Carnet" "Carnet de calcul à variables" "loyer = 650 puis loyer * 12 · somme · moyenne · ans · ❓ Aide dans le carnet · carnets dans ~/Notes/Calculs" \
@@ -83,7 +88,7 @@ L=( \
   "Santé → 🛡️ Avant la MAJ Hyprland" "Photo complète avant une mise à jour" "config entière + paquets + version Hyprland · retour : Remonter le temps (page Santé) · on garde les 5 dernières" \
   "$S Shift D" "🩺 Page Santé" "score + emoji, mises à jour, sauvegardes · répare ce qui est sans risque" \
   "━━━━━━━━" "TERMINAL ET NEOVIM" "" \
-  "$S Alt K" "Shaders Kitty" "" \
+  "$S Alt K" "Effets Kitty (verre dépoli)" "curseur, fond animé, effet, rétro, tremblement 5 forces, favoris" \
   "$S Alt N" "Dashboards Neovim" "" \
   "$S Alt M" "Modules Neovim" "activer / désactiver" \
   "$S Z → Neovim" "Thème de la barre Neovim (Lualine)" "carte 5 · plus de raccourci" \

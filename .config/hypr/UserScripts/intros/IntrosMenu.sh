@@ -11,7 +11,7 @@ while true; do
   for m in "${MOD[@]}"; do IFS=$'\t' read -r _ nom desc <<<"$m"; L+=("$nom  ·  $desc"); done
   for f in "${SC[@]}"; do L+=("💾  $(basename "$f" .json)  ·  ma scène enregistrée (Studio)"); done
   N=$((${#MOD[@]}+${#SC[@]}))
-  L+=("📐  Où tu le postes : $(etat formats)" "🎨  Suivre la couleur Cava : $(etat cava)" "🔊  Son : $(etat son)" "✏️  Mon texte : $(etat titre)" "📂  Ouvrir le dossier des intros")
+  L+=("📐  Où tu le postes : $(etat formats)" "🎨  Suivre la couleur Cava : $(etat cava)" "🔊  Son : $(etat son)" "✏️  Mon texte : $(etat titre)" "📂  Ouvrir le dossier des intros" "🎬  Titres des démos vidéo (textes, effets, intro avant la démo)")
   r=$(printf '%s\n' "${L[@]}" | rofi -dmenu -i -format i -no-custom -p "🎞️ Intros" "${TO[@]}" \
       -mesg "Choisis un modèle : il se génère avec tes réglages (PC + mobile selon 📐). Pour tout changer : le Studio." \
       -theme-str 'window { width: 860px; } listview { lines: 18; columns: 1; } element-icon { enabled: false; }')
@@ -26,6 +26,7 @@ while true; do
     $((N+6))) t=$(rofi -dmenu -p "✏️ Titre" "${TO[@]}" -mesg "Le texte principal des intros (actuel : $(etat titre))" -theme-str 'listview { lines: 0; }' </dev/null)
         [ -n "$t" ] && python3 "$M" textes "$t" >/dev/null ;;
     $((N+7))) xdg-open "$(python3 -c "import sys;sys.path.insert(0,'$D');import moteur;print(moteur.dossier_sortie())")" >/dev/null 2>&1; exit 0 ;;
+    $((N+8))) setsid -f python3 "$D/Studio.py" titres >/dev/null 2>&1; exit 0 ;;
     *) n=$((r-3))
        if [ "$n" -ge "${#MOD[@]}" ]; then setsid -f python3 "$D/Studio.py" generer --scene "${SC[$((n-${#MOD[@]}))]}" >/dev/null 2>&1; exit 0; fi
        IFS=$'\t' read -r id _ <<<"${MOD[$n]}"

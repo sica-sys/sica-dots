@@ -231,9 +231,30 @@ pro_liste() {   # 💼 outils pour les candidatures (Super+Z → 💼 Pro…)
   it "✏️  Modifier mes infos (pro.conf)" cvedit "même fichier que la fiche pro (clic droit sur le profil)"
   it "📂  Ouvrir le dossier des CV" cvdossier "~/Documents/CV"
 }
-pro_items() {
+pro_items() {   # 💼 Pro regroupé (demande de Sica, 10/12) : un « … » par famille, le détail s'ouvre dans une liste
   it "↩️  Retour" @tout "Super+Z"
+  it "🎯  Candidatures…$(r=$(python3 "$U/Candidatures.py" resume 2>/dev/null); [ -n "$r" ] && echo " · $r")" g_candid "mon tableau · ajouter"
+  it "🧾  CV…" g_cv "classique · sobre · cyber · mes infos · dossier"
+  it "✉️  Lettre de motivation" lettre "brouillon depuis ta fiche, PDF"
+  it "🎤  Pitch…" g_pitch "cyber · logistique · 1 minute"
+  it "🎙️  Entretien…" g_entretien "simulateur · chronométré"
+  it "🏆  Certificats…" g_certif "par thème · ouvrir un PDF"
+  it "🪪  Carte de visite…" g_carte "sobre · sombre · cyber · lien du QR"
+}
+# groupes Pro : clé du groupe → titre et lignes de pro_liste (une seule définition, lue aussi par l'anneau via « liste »)
+declare -A GRP_TITRE=([g_candid]="🎯 Candidatures" [g_cv]="🧾 CV" [g_pitch]="🎤 Pitch" [g_entretien]="🎙️ Entretien" [g_certif]="🏆 Certificats" [g_carte]="🪪 Carte de visite")
+declare -A GRP_CLES=([g_candid]="candid candidajout" [g_cv]="cvclassique cvsobre cvcyber cvedit cvdossier" [g_pitch]="pitchcyber pitchlogi pitchlong"
+                     [g_entretien]="entretien entretiencomplet" [g_certif]="certifs certifopen" [g_carte]="cartesobre cartesombre cartecyber cartelien")
+# sous-liste d'un groupe Pro : les lignes de pro_liste dont la clé est donnée, en liste Verre dépoli (pas d'accordéon)
+pro_groupe() {   # $1 = titre · $2… = clés
+  local titre=$1; shift; local LIG=() CLE=() k i
+  it() { LIG+=("$1"); CLE+=("$2"); }
   pro_liste
+  local L2=() C2=(); for k in "$@"; do for i in "${!CLE[@]}"; do [ "${CLE[$i]}" = "$k" ] && { L2+=("${LIG[$i]}"); C2+=("$k"); }; done; done
+  local VRAI=/usr/local/bin/rofi; [ -x "$VRAI" ] || VRAI=/usr/bin/rofi
+  i=$(printf '%s\n' "${L2[@]}" | "$VRAI" -dmenu -i -no-custom -format i -p "$titre" -theme "$HOME/.config/hypr/rofi/themes/Verre-Depoli.rasi" \
+      -theme-str "window { width: 720px; } listview { lines: ${#L2[@]}; } element-icon { enabled: false; }")
+  [ -n "$i" ] && exec "$0" "@@${C2[$i]}"; exit 0
 }
 principal() {   # 🏠 le menu Super+Z : court, chaque « … » ouvre un sous-menu
   it "📖  Guide" guide "📖 le guide, 1re page"
@@ -241,6 +262,7 @@ principal() {   # 🏠 le menu Super+Z : court, chaque « … » ouvre un sous-m
   it "❓  Aide-mémoire (tous mes raccourcis)" aide "Super+H"
   it "🔧  Réparer les droits des scripts (si un menu ne s'ouvre plus)" droits "chmod +x"
   sante_une_ligne
+  it "🧭  Barres et bureau…" @barres "barre Cyber · recharger"
   it "🎨  Personnalisation… (fonds, flou, Cava, Rofi, Neovim…)" @perso "tout ce qui change le look"
   it "🎵  Musique et séries…" @musique "albums · lecture · radios · séries"
   it "🧰  Outils…" @outils "centre de contrôle · IA · recherche · mots de passe…"
@@ -248,7 +270,6 @@ principal() {   # 🏠 le menu Super+Z : court, chaque « … » ouvre un sous-m
   it "📅  Agenda, notes et météo…" @agenda "agenda · notes · météo · résumé du jour"
   it "💼  Pro… (CV, candidatures, carte de visite)" @pro "CV en PDF · suivi des candidatures · carte"
   it "🎬  Vidéo…" @video "démos · enregistrer · flou · intros · téléchargement"
-  it "🧭  Barres et bureau…" @barres "barre Cyber · recharger"
   it "🔎  Tout chercher (liste complète)" @complet "recherche au clavier dans tous les menus"
 }
 ouvrir() {  # $1 = titre · $2 = message
@@ -276,13 +297,15 @@ case "${1:-}" in
   apprendre) apprendre_items; k=$(ouvrir "🎓 Apprendre" "Tout pour apprendre, au même endroit · ← Retour dans chaque outil revient ici") ;;
   pro)     pro_items;     k=$(ouvrir "💼 Pro" "Tout vient de ta fiche pro · ← Retour dans chaque outil revient ici") ;;
   agenda)  agenda_items;  k=$(ouvrir "📅 Agenda" "Agenda, notes, météo · ← Retour dans chaque outil revient ici") ;;
-  video)   exec python3 "$U/Bureau.py" video ;;     # 🎬 Vidéo = la rubrique Vidéo de la fenêtre Bureau (= Super+Alt+Z)
+  video)   exec python3 "$U/Anneau.py" video ;;     # 🎬 Vidéo = la rubrique Vidéo de l'anneau (13/12 ; avant : fenêtre Bureau (= Super+Alt+Z)
   barres)  barres_items;  k=$(ouvrir "🧭 Barres et bureau" "Barre Cyber et rechargement · ← Retour dans chaque outil revient ici") ;;
   liste)   # 🏠 pour la fenêtre Bureau (Bureau.py) : rubrique ⇥ type ⇥ texte ⇥ clé ⇥ aide (mêmes lignes que ce menu : une seule source)
     it()   { printf '%s\t%s\t%s\t%s\t%s\n' "$RUB" it "$1" "$2" "$3"; }
     cat_() { printf '%s\t%s\t%s\t\t\n' "$RUB" cat "$1"; }
     RUB=accueil; principal
     for RUB in perso musique outils apprendre agenda pro barres sante; do "${RUB}_items"; done
+    RUB=prodetail; pro_liste                                          # le détail des groupes Pro (pour les ouvrir sur place)
+    for g in "${!GRP_CLES[@]}"; do printf 'grp\tgrp\t%s\t%s\t\n' "$g" "${GRP_CLES[$g]}"; done
     exit 0 ;;
   @@*)     k="${1#@@}" ;;     # lancer directement une ligne du menu par sa clé (ex. « BureauMenu.sh @@cvcyber », utilisé par Ma journée → priorités)
   tout)    principal_complet; k=$(ouvrir "🔎 Tout" "Tape pour chercher dans TOUT le bureau · chaque ligne montre son raccourci") ;;
@@ -293,6 +316,7 @@ esac
 export MENU_RETOUR="${BUREAU_RETOUR:-$0${1:+ $1}}"   # ouvert depuis la fenêtre Bureau → « Retour » y revient     # les menus ouverts d'ici ont « ← Retour au menu »
 if [ -n "${k:-}" ]; then
   case "$k" in
+    g_*)         pro_groupe "${GRP_TITRE[$k]}" ${GRP_CLES[$k]} ;;
     --) exec "$0" "${1:-}" ;;                       # un titre de catégorie : on rouvre
     pcavapp) [ "$(get cava_applis off)" = on ] && set_ cava_applis off || set_ cava_applis on
              python3 "$U/CouleurApplis.py"
@@ -353,7 +377,7 @@ Si aucun outil PDF n'est installé, le CV s'ouvre dans le navigateur : Ctrl+P pu
     resauto) case "$(get resume_auto notif)" in notif) set_ resume_auto fenetre ;; fenetre) set_ resume_auto off ;; *) set_ resume_auto notif ;; esac
              notify-send "🔔 Résumé au démarrage" "$(case "$(get resume_auto notif)" in notif) echo "notification discrète";; fenetre) echo "fenêtre qui s'ouvre";; *) echo "rien (ouvre-le à la main)";; esac)"; exec "$0" ;;
     mini) exec "$U/AgendaMeteo.sh" mini ;;      semaine) exec "$U/AgendaMeteo.sh" semaine ;;  notes) exec python3 "$U/Notes.py" ;;  noterapide) exec python3 "$U/Notes.py" rapide ;;
-    demos) exec python3 "$U/Bureau.py" video ;;  badapple) exec python3 "$U/BadApple.py" ;;  clishe) exec "$U/Clishe.sh" ;;  presentation) exec "$U/Presentation.sh" menu ;;  flou) exec "$U/Flou.sh" ;;  rec) exec "$U/FormatVideo.sh" menu ;;
+    demos) exec python3 "$U/Anneau.py" video ;;  badapple) exec python3 "$U/BadApple.py" ;;  clishe) exec "$U/Clishe.sh" ;;  presentation) exec "$U/Presentation.sh" menu ;;  flou) exec "$U/Flou.sh" ;;  rec) exec "$U/FormatVideo.sh" menu ;;
     intros) exec bash "$U/intros/IntrosMenu.sh" ;;
     diapo) exec "$U/Diaporama.sh" ;;  telecharger) exec python3 "$U/Telecharger.py" ;;       outilsvideo) exec "$U/Outils.sh" ;;
     tiroir) exec python3 "$U/Tiroir.py" tiroir ;;

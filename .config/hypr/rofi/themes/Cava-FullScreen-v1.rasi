@@ -14,12 +14,12 @@ configuration {
 }
 * { font: "JetBrainsMono Nerd Font 13"; text-color: #ece6ff; background-color: transparent; }
 window { fullscreen: true; transparency: "real"; location: center; anchor: center; spacing: 0px;
-         border: 3px 0px 3px 0px; border-color: #7d8ec6; border-radius: 30px; background-color: rgba(14, 12, 24, 0.95); }
+         border: 3px 0px 3px 0px; border-color: #39bac6; border-radius: 30px; background-color: rgba(14, 12, 24, 0.95); }
 mainbox { padding: 12px; orientation: vertical; children: [ inputbar, listbox ]; background-color: transparent; }
 inputbar { padding: 10px 10px 50px 10px; margin: 10px; border-radius: 20px; orientation: horizontal;
            children: [ entry, dummy, mode-switcher ]; background-color: transparent;
            background-image: url("~/.config/hypr/rofi/.current_wallpaper_focused", width); }
-entry { expand: false; width: 20%; padding: 10px; border-radius: 12px; background-color: #7d8ec6; text-color: #0b0f18;
+entry { expand: false; width: 20%; padding: 10px; border-radius: 12px; background-color: #39bac6; text-color: #0b0f18;
         cursor: text; placeholder: " 🖥️ Search "; placeholder-color: inherit; }
 listbox { spacing: 10px; padding: 10px; orientation: vertical; children: [ message, listview ]; background-color: transparent; }
 listview { columns: 5; lines: 5; cycle: true; dynamic: true; scrollbar: true; layout: vertical; fixed-height: true; fixed-columns: true;
@@ -27,15 +27,15 @@ listview { columns: 5; lines: 5; cycle: true; dynamic: true; scrollbar: true; la
 dummy { expand: true; background-color: transparent; }
 mode-switcher { spacing: 10px; background-color: transparent; }
 button { width: 5%; padding: 12px; border-radius: 12px; background-color: rgba(255, 255, 255, 0.08); text-color: #ece6ff; cursor: pointer; }
-button selected { background-color: #7d8ec6; text-color: #0b0f18; }
-scrollbar { border: 0px; handle-color: #7d8ec6; handle-width: 3px; padding: 0px; }
+button selected { background-color: #39bac6; text-color: #0b0f18; }
+scrollbar { border: 0px; handle-color: #39bac6; handle-width: 3px; padding: 0px; }
 element { orientation: vertical; padding: 10px; spacing: 10px; border-radius: 12px; background-color: transparent; cursor: pointer; }
-element normal.active, element alternate.active { text-color: #7d8ec6; }
+element normal.active, element alternate.active { text-color: #39bac6; }
 element normal.urgent, element alternate.urgent { text-color: #f0997b; }
-element selected.normal, element selected.active, element selected.urgent { border-radius: 16px; border: 0px 3px 0px 3px; border-color: #7d8ec6; background-color: #7d8ec6; background-image: linear-gradient(to right, #7d8ec6, #7d8ec6); }
+element selected.normal, element selected.active, element selected.urgent { border-radius: 16px; border: 0px 3px 0px 3px; border-color: #39bac6; background-color: #39bac6; background-image: linear-gradient(to right, #39bac6, #39bac6); }
 element-icon { size: 5%; background-color: transparent; text-color: inherit; cursor: inherit; }
 element-text { vertical-align: 0.5; horizontal-align: 0.5; background-color: transparent; text-color: inherit; cursor: inherit; }
 element-text selected { text-color: #0b0f18; }
 message { background-color: transparent; border: 0px; }
-textbox { margin: 10px; padding: 12px; border-radius: 10px; background-color: #7d8ec6; text-color: #0b0f18; vertical-align: 0.5; horizontal-align: 0.5; }
+textbox { margin: 10px; padding: 12px; border-radius: 10px; background-color: #39bac6; text-color: #0b0f18; vertical-align: 0.5; horizontal-align: 0.5; }
 error-message { padding: 12px; border-radius: 20px; background-color: rgba(255, 255, 255, 0.08); }

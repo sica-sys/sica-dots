@@ -199,21 +199,21 @@ def deja_ouvert():
     return False
 
 CSS = b"""
-window.fond { background-color: rgba(@FOND@,0.88); border-radius: 22px; border: 2px solid @CONTOUR@; }
+window.fond { background-color: rgba(4,4,6,0.96); border-radius: 20px; border: 2px solid @CONTOUR@; }
 .titre { color: #ffffff; font-weight: bold; font-size: 15px; }
 .info { color: #c9c2e6; font-size: 13px; }
 .petit { color: #a79fc8; font-size: 12px; }
-button { background: rgba(255,255,255,0.07); color: #ece6ff; border-radius: 4px; border: 1px solid rgba(255,255,255,0.14); padding: 7px 13px; box-shadow: none; background-image: none; text-shadow: none; }
-button:hover { background: rgba(255,255,255,0.20); }
-button.fort { background: @ACC@; color: #0b0f18; font-weight: bold; border: 1px solid @ACC@; }
-button.fort:hover { background: @ACC@; }
-.pilule button { border-radius: 4px; }
-.pilule button.actif { background: rgba(@ACCRGB@,0.24); border: 1px solid @CONTOUR@; color: #ffffff; }
-button.chip { padding: 5px 11px; border-radius: 4px; font-size: 12px; }
-button.chip.vu { color: #a6e3a1; background: rgba(166,227,161,0.10); border-color: rgba(166,227,161,0.30); }
-button.petitbt { padding: 4px 10px; font-size: 12px; }
+button { background: rgba(255,255,255,0.10); color: #f2f2f6; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14); padding: 5px 14px; font-size: 12.5px; font-weight: 600; box-shadow: none; background-image: none; text-shadow: none; min-height: 0; }
+button:hover { background: rgba(255,255,255,0.22); }
+button.fort { background: #ffffff; color: #0b0b0f; font-weight: bold; border: 1px solid #ffffff; padding: 6px 18px; }
+button.fort:hover { background: #e9e9ee; }
+.pilule button { border-radius: 999px; }
+button.actif { background: rgba(255,255,255,0.92); color: #0b0b0f; border-color: #ffffff; }
+button.chip { padding: 4px 0; min-width: 34px; border-radius: 7px; font-size: 11.5px; font-weight: 700; color: #b8b8c0; background: rgba(255,255,255,0.10); border: none; }
+button.chip.vu { color: #ffffff; background: rgba(@ACCRGB@,0.35); }
+button.petitbt { padding: 4px 11px; font-size: 12px; font-weight: 600; color: #e6e6ec; background: rgba(0,0,0,0.45); }
 menu menuitem { padding: 6px 12px; }
-button.chip.on { background: @ACC@; color: #0b0f18; font-weight: bold; border: 1px solid @ACC@; }
+button.chip.on { background: @ACC@; color: #0b0f18; }
 progressbar trough { background: rgba(255,255,255,0.15); min-height: 6px; border-radius: 3px; border: none; }
 progressbar progress { background: @ACC@; min-height: 6px; border-radius: 3px; border: none; }
 scrolledwindow { background: transparent; }
@@ -264,53 +264,64 @@ class Fenetre(Gtk.Window):
 
     # ----- construction
     def construire(self):
-        racine = Gtk.Box(spacing=18)
-        for m in ("top", "bottom", "start", "end"): getattr(racine, "set_margin_" + m)(18)
-        self.add(racine)
-        g = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10); g.set_size_request(350, -1); g.set_hexpand(False); g.set_halign(Gtk.Align.START)
-        self.hero = Gtk.DrawingArea(); self.hero.set_size_request(350, 330); self.hero.connect("draw", self.dessiner_hero)
-        g.pack_start(self.hero, False, False, 0)
-        self.l_info = lbl("", "info", wrap=True); g.pack_start(self.l_info, False, False, 0)
-        for l_ in (self.l_info,): l_.set_max_width_chars(36); l_.set_ellipsize(Pango.EllipsizeMode.END); l_.set_lines(2)
-        self.barre = Gtk.ProgressBar(); g.pack_start(self.barre, False, False, 2)
-        self.l_reprise = lbl("", "petit", wrap=True); self.l_reprise.set_max_width_chars(36); self.l_reprise.set_ellipsize(Pango.EllipsizeMode.END); g.pack_start(self.l_reprise, False, False, 0)
-        bb = Gtk.Box(spacing=8)
-        self.b_rep = bouton("▶ Reprendre", lambda *_: self.reprendre(), "fort"); self.b_suiv = bouton("⏭ Suivant", lambda *_: self.suivant())
-        self.b_epi = bouton("☰ Épisodes", lambda *_: self.liste_episodes())
-        for b in (self.b_rep, self.b_suiv, self.b_epi): bb.pack_start(b, False, False, 0)
-        g.pack_start(bb, False, False, 4)
-        bb2 = Gtk.Box(spacing=8)
-        self.b_avant = bouton("⏪ 2 min avant", lambda *_: self.reprendre(recul=120), "petitbt")
-        self.b_debut = bouton("⏮ Début de l'ép.", lambda *_: self.reprendre(depart=0), "petitbt")
+        """style C « affiche géante » (maquette https://claude.ai/artifact/HjTeombyTHT7oHd9S2bJCu, choisi le 11/12) :
+        l'affiche remplit la droite de la fenêtre, titre et boutons fins posés dessus à gauche, frise des épisodes, vignettes des séries en bas"""
+        ov = Gtk.Overlay(); self.add(ov)
+        self.fondz = Gtk.DrawingArea(); self.fondz.connect("draw", self.dessiner_fond); ov.add(self.fondz)
+        self.hero = Gtk.DrawingArea()                                    # (gardé pour le code existant, plus affiché)
+        racine = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+        for m in ("top", "bottom", "start", "end"): getattr(racine, "set_margin_" + m)(26)
+        ov.add_overlay(racine)
+        t = Gtk.Box(spacing=6); t.get_style_context().add_class("pilule"); self.b_onglet = {}
+        for cle, nom in (("cours", "En cours"), ("toutes", "Toutes"), ("finies", "Terminées")):
+            b = bouton(nom, lambda _b, c=cle: self.choisir_onglet(c)); self.b_onglet[cle] = b; t.pack_start(b, False, False, 0)
+        for txt, cb, tip in (("✕", lambda *_: self.fermer(), "Fermer"), ("?", lambda *_: self.aide(), "Aide"), ("−", lambda *_: self.action("Retirer"), "Retirer une série"),
+                             ("+", lambda *_: self.action("Ajouter"), "Ajouter une série"), ("🖼", lambda *_: self.action("Affiche"), "Changer l'affiche")):
+            b = bouton(txt, cb, "petitbt"); b.set_tooltip_text(tip); t.pack_end(b, False, False, 0)
+        if os.environ.get("MENU_RETOUR"): t.pack_end(bouton("↩ Menu", lambda *_: self.menu(), "petitbt"), False, False, 0)
+        racine.pack_start(t, False, False, 0)
+        g = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8); g.set_size_request(520, -1); g.set_halign(Gtk.Align.START); g.set_margin_top(40)
+        self.l_genre = lbl("", "petit"); g.pack_start(self.l_genre, False, False, 0)
+        self.l_titre = lbl("", "info", wrap=True); self.l_titre.set_max_width_chars(22); g.pack_start(self.l_titre, False, False, 0)
+        self.l_info = lbl("", "info", wrap=True); self.l_info.set_max_width_chars(60); g.pack_start(self.l_info, False, False, 0)
+        lb = Gtk.Box(spacing=12)
+        self.barre = Gtk.ProgressBar(); self.barre.set_size_request(260, -1); self.barre.set_valign(Gtk.Align.CENTER); lb.pack_start(self.barre, False, False, 0)
+        self.l_reprise = lbl("", "petit"); lb.pack_start(self.l_reprise, False, False, 0); g.pack_start(lb, False, False, 2)
+        bb = Gtk.Box(spacing=6)
+        self.b_rep = bouton("▶  Reprendre", lambda *_: self.reprendre(), "fort"); self.b_suiv = bouton("⏭  Suivant", lambda *_: self.suivant())
+        self.b_epi = bouton("☰  Épisodes", lambda *_: self.liste_episodes())
+        self.b_avant = bouton("⏪ 2 min", lambda *_: self.reprendre(recul=120), "petitbt")
+        self.b_debut = bouton("⏮ Début", lambda *_: self.reprendre(depart=0), "petitbt")
         self.b_prec = bouton("↩ Précédent", lambda *_: self.precedent(), "petitbt")
+        for b in (self.b_rep, self.b_suiv, self.b_epi): bb.pack_start(b, False, False, 0)
+        g.pack_start(bb, False, False, 8)
+        bb2 = Gtk.Box(spacing=6)
         for b in (self.b_avant, self.b_debut, self.b_prec): bb2.pack_start(b, False, False, 0)
         g.pack_start(bb2, False, False, 0)
-        g.pack_start(lbl("clic droit sur un épisode : vu, pas vu, « je reprends ici »", "petit"), False, False, 2)
         racine.pack_start(g, False, False, 0)
-        d = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
-        t = Gtk.Box(spacing=8); t.get_style_context().add_class("pilule"); self.b_onglet = {}
-        for cle, nom in (("cours", "▶ En cours"), ("toutes", "📚 Toutes"), ("finies", "✅ Terminées")):
-            b = bouton(nom, lambda _b, c=cle: self.choisir_onglet(c)); self.b_onglet[cle] = b; t.pack_start(b, False, False, 0)
-        t.pack_start(bouton("🖼 Affiche", lambda *_: self.action("Affiche")), False, False, 0)
-        d.pack_start(t, False, False, 0)
-        self.car = Gtk.DrawingArea(); self.car.set_vexpand(True); self.car.set_hexpand(True)
+        racine.pack_start(Gtk.Box(), True, True, 0)                       # espace : l'affiche respire
+        racine.pack_start(lbl("Épisodes · clic = lire · clic droit : vu, pas vu, « je reprends ici »", "petit"), False, False, 0)
+        sw = Gtk.ScrolledWindow(); sw.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.NEVER); sw.set_size_request(-1, 34)
+        self.chips = Gtk.Box(spacing=4); sw.add(self.chips); racine.pack_start(sw, False, False, 0)
+        self.car = Gtk.DrawingArea(); self.car.set_size_request(-1, 104)
         self.car.add_events(Gdk.EventMask.BUTTON_PRESS_MASK | Gdk.EventMask.SCROLL_MASK | Gdk.EventMask.SMOOTH_SCROLL_MASK)
         self.car.connect("draw", self.dessiner_car); self.car.connect("button-press-event", self.clic_car); self.car.connect("scroll-event", self.molette)
-        d.pack_start(self.car, True, True, 0)
-        sw = Gtk.ScrolledWindow(); sw.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC); sw.set_size_request(-1, 76)
-        self.chips = Gtk.FlowBox(); self.chips.set_selection_mode(Gtk.SelectionMode.NONE); self.chips.set_max_children_per_line(30)
-        self.chips.set_min_children_per_line(5); self.chips.set_homogeneous(False); self.chips.set_halign(Gtk.Align.CENTER)
-        sw.add(self.chips); d.pack_start(sw, False, False, 0)
-        bas = Gtk.Box(spacing=10); bas.set_halign(Gtk.Align.CENTER)
-        bas.pack_start(bouton("➕ Ajouter", lambda *_: self.action("Ajouter")), False, False, 0)
-        bas.pack_start(bouton("➖ Retirer", lambda *_: self.action("Retirer")), False, False, 0)
-        bas.pack_start(bouton("❓ Aide", lambda *_: self.aide()), False, False, 0)
-        if os.environ.get("MENU_RETOUR"): bas.pack_start(bouton("↩ Menu", lambda *_: self.menu()), False, False, 0)
-        d.pack_start(bas, False, False, 0); racine.pack_start(d, True, True, 0)
-        x = Gtk.Button(label="✕"); x.set_can_focus(False); x.connect("clicked", lambda *_: self.fermer())
-        x.set_halign(Gtk.Align.END); x.set_valign(Gtk.Align.START); x.set_margin_top(0)
-        self.x = x
-        ov = Gtk.Overlay(); self.remove(racine); ov.add(racine); x.set_margin_top(14); x.set_margin_end(14); ov.add_overlay(x); self.add(ov)
+        racine.pack_start(self.car, False, False, 4)
+
+    def dessiner_fond(self, w, cr):
+        """l'affiche de la série en grand sur 62 % de la largeur, fondue vers la gauche et vers le bas"""
+        import cairo
+        W, H = w.get_allocated_width(), w.get_allocated_height(); s = self.courante()
+        rrect(cr, 0, 0, W, H, 20); cr.clip(); cr.set_source_rgba(0.016, 0.016, 0.024, 1); cr.paint()
+        aw = int(W * 0.62); pb = self.couverture(s, aw, H) if s else None
+        if pb is not None:
+            Gdk.cairo_set_source_pixbuf(cr, pb, W - aw, 0); cr.paint()
+            g = cairo.LinearGradient(W - aw, 0, W, 0); g.add_color_stop_rgba(0, 0.016, 0.016, 0.024, 1); g.add_color_stop_rgba(0.45, 0.016, 0.016, 0.024, 0.55); g.add_color_stop_rgba(0.75, 0.016, 0.016, 0.024, 0)
+            cr.set_source(g); cr.rectangle(W - aw, 0, aw, H); cr.fill()
+            g = cairo.LinearGradient(0, H * 0.45, 0, H); g.add_color_stop_rgba(0, 0.016, 0.016, 0.024, 0); g.add_color_stop_rgba(1, 0.016, 0.016, 0.024, 1)
+            cr.set_source(g); cr.paint()
+        cr.set_source_rgba(self.contour[0], self.contour[1], self.contour[2], 0.9 if self.contour_on else 0.3); cr.set_line_width(3); rrect(cr, 1.5, 1.5, W - 3, H - 3, 20); cr.stroke()
+        return False
 
     def fermer(self, *a): Gtk.main_quit()
     def touche(self, w, ev):
@@ -363,6 +374,9 @@ class Fenetre(Gtk.Window):
     # ----- fiche
     def maj_fiche(self):
         s = self.courante(); vider(self.chips)
+        self.l_titre.set_markup(f"<span size='42000' weight='heavy' color='#ffffff'>{GLib.markup_escape_text(joli(s.titre).upper())}</span>" if s else "")
+        self.l_genre.set_markup(f"<span color='#f5c26b' weight='bold' letter_spacing='3000'>{GLib.markup_escape_text({'dossier': 'SÉRIE', 'fichier': 'FILM', 'lien': 'LIEN WEB'}.get(s.genre, '').strip())}</span>" if s else "")
+        self.fondz.queue_draw()
         if not s:
             self.l_info.set_text("Aucune série ici." if self.tout else "Ta liste est vide : clique sur ➕ Ajouter.")
             self.l_reprise.set_text(""); self.barre.set_fraction(0)
@@ -386,11 +400,11 @@ class Fenetre(Gtk.Window):
         if s.genre == "dossier" and n > 1:
             for i in range(n):
                 vu = i < ep or (i == ep and e.get("fini")); cur = i == ep
-                b = Gtk.Button(label=("▶ " if cur else "") + f"{i + 1}" + (" ✓" if vu else "")); b.set_can_focus(False)
+                b = Gtk.Button(label=f"{i + 1}"); b.set_can_focus(False)
                 classe(b, "chip", True); classe(b, "vu", vu); classe(b, "on", cur)
                 b.connect("clicked", lambda _b, i=i: self.jouer(i))
                 b.connect("button-press-event", lambda _b, ev, i=i: self.menu_episode(ev, i) if ev.button == 3 else False)
-                b.set_tooltip_text(f"Épisode {i + 1} · clic = lire · clic droit = vu / pas vu / je reprends ici"); self.chips.add(b)
+                b.set_tooltip_text(f"Épisode {i + 1} · clic = lire · clic droit = vu / pas vu / je reprends ici"); self.chips.pack_start(b, False, False, 0)
             self.chips.show_all()
         self.hero.queue_draw()
 
@@ -488,12 +502,11 @@ class Fenetre(Gtk.Window):
         if not s: return False
         cr.save(); self.poster(cr, s, W, H)
         rrect(cr, 0, 0, W, H, 26); cr.clip()
-        y0 = H * 0.55; n = 28
+        y0 = H; n = 0
         for i in range(n):                                   # dégradé sombre en bas (par bandes, sans dépendance cairo)
             cr.set_source_rgba(0.03, 0.02, 0.06, 0.92 * ((i + 1) / n) ** 1.6)
             cr.rectangle(0, y0 + (H - y0) * i / n, W, (H - y0) / n + 1); cr.fill()
         cr.restore()
-        self.texte(cr, joli(s.titre), 16, H - 40, 15, True, (1, 1, 1, 1), W - 32)
         for i in range(5, 0, -1):
             cr.set_source_rgba(self.contour[0], self.contour[1], self.contour[2], 0.05 * (6 - i) if self.contour_on else 0)
             cr.set_line_width(2); rrect(cr, 1 - i, 1 - i, W - 2 + 2 * i, H - 2 + 2 * i, 26 + i); cr.stroke()
@@ -505,14 +518,14 @@ class Fenetre(Gtk.Window):
         W, H = w.get_allocated_width(), w.get_allocated_height(); self.rects = []
         if not self.vue:
             self.texte(cr, "Rien à afficher dans cet onglet.", W / 2 - 150, H / 2 - 10, 12, False, (0.7, 0.68, 0.85, 1)); return False
-        cx, cy = W / 2, H / 2; bw, bh = 165, 250
+        cx, cy = W / 2, H / 2; bh = H * 0.86; bw = bh * 0.66; e = bh / 250
         for k in sorted(range(len(self.vue)), key=lambda i: -abs(i - self.pos)):
             d = k - self.pos; a = abs(d)
-            if a > 2.6: continue
+            if a > 4.6: continue
             sc = 1.14 - 0.34 * min(a, 1) - 0.06 * max(0, min(a - 1, 1))
             al = 1 - 0.5 * min(a, 1) - 0.25 * max(0, min(a - 1, 1))
             ww, hh = bw * sc, bh * sc
-            dx = (min(a, 1) * (ww / 2 + 78) + max(0, a - 1) * 120) * (1 if d >= 0 else -1) if a > 0.001 else 0
+            dx = (min(a, 1) * (ww / 2 + 78 * e) + max(0, a - 1) * 120 * e) * (1 if d >= 0 else -1) if a > 0.001 else 0
             x, y = cx + dx - ww / 2, cy - hh / 2
             self.rects.append((k, x, y, ww, hh))
             cr.save(); cr.translate(x, y); cr.scale(ww / 330, hh / 500)

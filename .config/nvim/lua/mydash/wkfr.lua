@@ -1,10 +1,10 @@
 -- Traduction française de which-key (chargée par lua/plugins/modules.lua : opts = { spec = require("mydash.wkfr") }).
 -- which-key charge ses textes anglais (presets) AVANT ce fichier, donc ce fichier gagne toujours, même après une mise à jour.
 local spec = {
-  { "<leader>w", group = "fenêtres" }, { "<leader>b", group = "pages ouvertes" },
-  { "<leader>u", group = "interface" },
+  { "<leader>w", group = "fenêtres", mode = { "n", "x" } }, { "<leader>b", group = "pages ouvertes", mode = { "n", "x" } },
+  { "<leader>u", group = "interface", mode = { "n", "x" } },
   { "<c-w>", group = "fenêtres" },
-  { "<leader>T", group = "tableaux" },
+  { "<leader>T", group = "tableaux", mode = { "n", "x" } },
   { "<leader>Tm", desc = "Activer/désactiver le mode tableau" }, { "<leader>Tr", desc = "Réaligner le tableau" },
   { "<leader>Tt", desc = "Transformer le texte en tableau" }, { "<leader>Ts", desc = "Trier le tableau" },
   { "<leader>Tic", desc = "Insérer une colonne" }, { "<leader>Tdc", desc = "Supprimer la colonne" },

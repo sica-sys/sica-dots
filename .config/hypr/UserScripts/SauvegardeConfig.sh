@@ -11,7 +11,9 @@
 # Léger : un fichier qui n'a pas changé n'est pas recopié (lien vers la photo précédente).
 ROOT="$HOME/Sauvegardes-config"; ARCH="$ROOT/__archives__"; JOURS=30
 SOURCES=(.config/hypr .config/nvim .config/kitty .config/cava .config/swaync .config/fastfetch .config/profil-card
-         .config/superprod .zshrc FichePerso Recap_perso)
+         .config/superprod .zshrc)
+# Recap_perso et FichePerso changent souvent (recap) ou presque jamais (fiche) : une photo PAR SEMAINE suffit (12/12, demande de Sica)
+HEBDO=(Recap_perso FichePerso); HEBDO_DIR="$ROOT/hebdo"; GARDER_HEBDO=8
 EXCLUS=(--exclude='wallpaper_effects/' --exclude='__pycache__/' --exclude='.git/' --exclude='*.mp4' --exclude='*.mkv'
         --exclude='*.png' --exclude='*.jpg' --exclude='*.jpeg' --exclude='*.webp' --exclude='*.gif' --exclude='dots-tui*')
 AVM="$ROOT/avant-maj"; GARDER_AVM=5
@@ -46,6 +48,13 @@ photo() {
   [ -z "$last" ] && echo "(première photo)" > "$dest/.changements.txt"
   rm -f "$tmp"
   archiver
+}
+
+hebdo() {   # 📅 une photo de Recap_perso + FichePerso par semaine (au premier passage de la semaine), on garde les 8 dernières
+  local d="$HEBDO_DIR/$(date +%G-semaine-%V)"; [ -d "$d" ] && return 0
+  mkdir -p "$d"; cd "$HOME" || return 1
+  for x in "${HEBDO[@]}"; do [ -e "$x" ] && rsync -aR "${EXCLUS[@]}" "$x" "$d/"; done
+  ls -1d "$HEBDO_DIR"/*-semaine-* 2>/dev/null | sort | head -n -"$GARDER_HEBDO" | xargs -r rm -rf
 }
 
 archiver() {
@@ -183,7 +192,7 @@ action() {
 }
 
 case "${1:-menu}" in
-  photo) photo "${2:-}" ;;
+  photo) photo "${2:-}"; hebdo ;;
   menu) menu_principal ;;
   archiver) archiver ;;
   derniere) d=$(derniere); [ -n "$d" ] && stat -c %Y "$d" ;;

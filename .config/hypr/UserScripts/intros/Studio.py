@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """🎛️ Studio d'intros SICA : une fenêtre pour fabriquer tes intros vidéo sans coder.
   Studio.py                  → le Studio (modèle, fond, éléments, couleurs, formats, son, aperçu, générer)
+  Studio.py titres           → ouvre directement l'onglet « Titres des démos » (textes et styles des titres des démos vidéo)
   Studio.py generer MODELE   → génère ce modèle avec tes réglages (fenêtre de progression, puis ouvre la vidéo)
   Studio.py generer --scene FICHIER.json"""
 import os, sys, json, subprocess, threading, time, signal, copy
@@ -156,7 +157,7 @@ def decrire(e):
     return nom
 
 
-def studio():
+def studio(onglet="intro"):
     Gtk, Gdk, GLib = gtk(); GLib.set_prgname("intros-sica"); style(Gtk, Gdk)
     os.makedirs(CACHE, exist_ok=True); os.makedirs(moteur.SCENES, exist_ok=True)
     sc = moteur.lire_json(moteur.SCENE_COURANTE, None)
@@ -211,7 +212,14 @@ def studio():
     haut.pack_end(lab_cava, False, False, 0); haut.pack_end(sw_cava, False, False, 0); haut.pack_end(lab("Suivre la couleur Cava"), False, False, 0)
     baide.connect("clicked", lambda *_: msg(moteur.AIDE, "❓  Comment ça marche ?"))
 
-    corps = Gtk.Box(spacing=0); racine.pack_start(corps, True, True, 0)
+    # ----- 2 onglets : l'intro (tout ce qui suit) et les titres des démos (TitresDemos.py) -----
+    pile = Gtk.Stack(); pile.set_transition_type(Gtk.StackTransitionType.CROSSFADE); racine.pack_start(pile, True, True, 0)
+    corps = Gtk.Box(spacing=0); pile.add_titled(corps, "intro", "🎞️  Intro")
+    try:
+        import TitresDemos; pile.add_titled(TitresDemos.page(), "titres", "🎬  Titres des démos")
+    except Exception as ex:
+        pile.add_titled(lab(f"Titres des démos indisponibles : {ex}", "muted", wrap=True), "titres", "🎬  Titres des démos")
+    choix_onglet = Gtk.StackSwitcher(); choix_onglet.set_stack(pile); haut.pack_start(choix_onglet, False, False, 12)
 
     # ----- colonne 1 : la scène -----
     c1 = Gtk.Box(orientation=V, spacing=12); c1.set_border_width(14); c1.set_size_request(300, -1)
@@ -654,13 +662,14 @@ def studio():
     # --- départ ---
     pose_scene(); reconstruire_liste(0 if E["sc"]["elements"] else -1)
     win.show_all(); remplir(); GLib.idle_add(lambda: (apercu(), False)[-1])
+    if onglet == "titres": pile.set_visible_child_name("titres")
     Gtk.main()
 
 
 def main(a):
     if a and a[0] == "generer": progression(a[1:]); return
     if deja_ouvert(): return
-    studio()
+    studio("titres" if a[:1] == ["titres"] else "intro")
 
 
 if __name__ == "__main__":

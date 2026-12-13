@@ -11,7 +11,7 @@ KIT="$HOME/.local/kitty.app/bin/kitty"; [ -x "$KIT" ] || KIT=kitty
 CONF="${XDG_CONFIG_HOME:-$HOME/.config}/clishe/config.json"
 SAUV="$HOME/.local/state/clishe"; mkdir -p "$SAUV"
 ZLIGNE='eval "$(clishe --init zsh)"   # clishe : Ctrl+G = phrase -> commande (jamais exécutée toute seule)'
-INSTALL='bash -c '"'"'command -v pipx >/dev/null || sudo apt install -y pipx; pipx ensurepath; pipx install clishe || pipx upgrade clishe; ~/.local/bin/clishe doctor'"'"
+INSTALL='bash -c '"'"'command -v pipx >/dev/null || sudo apt install -y pipx; pipx ensurepath; pipx install ~/Projet-sica/clishe-fr || pipx upgrade clishe-fr; ln -sf clishe-fr ~/.local/bin/clishe; ~/.local/bin/clishe doctor'"'"
 r() { rofi -dmenu -i -p "$1" "${TO[@]}" "${@:2}"; }
 notif() { notify-send -a "Clishe" "$1" "$2"; }
 term() { setsid -f "$KIT" --class clishe -T "🖥️ clishe" "$@" >/dev/null 2>&1; }

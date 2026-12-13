@@ -53,7 +53,7 @@ swww|swww|fond d'écran animé|0
 khal|khal|agenda|0
 zenity|zenity|choisir des fichiers|0
 fzf|fzf|menus terminal|0
-pipx|pipx|installer clishe|0
+pipx|pipx|installer clishe-fr|0
 ollama|ollama|IA locale|0
 LST
 if python3 -c "import gi; gi.require_version('Gtk','3.0'); from gi.repository import Gtk" 2>/dev/null; then ok "python3-gi (fenêtres Notes, Guide, IA…)"

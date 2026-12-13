@@ -336,7 +336,8 @@
 	"tooltip": false
 },
 
-"custom/cyber_menu": { "exec":"echo 🛡️", "interval":99999, "on-click":"/home/USER/.config/hypr/UserScripts/CyberMenu.sh", "tooltip-format":"Boîte à outils cyber" },
+"custom/mission": { "exec":"python3 /home/USER/.config/hypr/UserScripts/Mission.py statut", "return-type":"json", "interval":5, "signal":14, "on-click":"python3 /home/USER/.config/hypr/UserScripts/Mission.py", "tooltip":true },
+"custom/cyber_menu": { "exec":"echo 🛡️", "interval":99999, "on-click":"python3 /home/USER/.config/hypr/UserScripts/CyberConsole.py", "on-click-right":"/home/USER/.config/hypr/UserScripts/CyberMenu.sh", "tooltip-format":"Boîte à outils cyber (console) · clic droit = ancienne liste" },
 "custom/cyber_net": { "exec":"echo 📡", "interval":9999, "on-click":"kitty -e mtr 1.1.1.1", "on-click-right":"wireshark", "tooltip-format":"Réseau : clic=mtr, droit=Wireshark" },
 "custom/cyber_nord": { "exec":"echo '🟦 Nord'", "interval":99999, "on-click":"/home/USER/.config/hypr/UserScripts/CyberNord.sh", "tooltip-format":"NordVPN on/off" },
 "custom/cyber_thm": { "exec":"/home/USER/.config/hypr/UserScripts/CyberTHMStatus.sh", "return-type":"json", "interval":5, "signal":9, "on-click":"/home/USER/.config/hypr/UserScripts/CyberHub.sh", "on-click-right":"/home/USER/.config/hypr/UserScripts/CyberTHM.sh", "tooltip":true },

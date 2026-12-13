@@ -55,7 +55,7 @@ class Hud(Gtk.Window):
         ov = Gtk.Overlay(); racine.pack_start(ov, True, True, 0); ov.add(Gtk.Box())
         g = self.lbl(mot, "geant"); g.set_halign(Gtk.Align.END); g.set_valign(Gtk.Align.START); g.set_margin_top(4); g.set_margin_end(14)
         k = self.lbl("\n".join(kanji), "kanji"); k.set_halign(Gtk.Align.END); k.set_valign(Gtk.Align.CENTER); k.set_margin_end(18); k.set_justify(Gtk.Justification.CENTER)
-        self.geant = g
+        self.geant = g; self.kanji = k
         for w in (g, k): ov.add_overlay(w); ov.set_overlay_pass_through(w, True)
         sc = self.cls(Gtk.ScrolledWindow(), "transparent"); sc.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC); ov.add_overlay(sc)
         self.centre = Gtk.Box(orientation=V, spacing=14); self.centre.set_border_width(20); self.centre.set_margin_end(56); sc.add(self.centre)
